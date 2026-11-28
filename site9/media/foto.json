@@ -1,0 +1,442 @@
+[
+ {
+  "key": "melaka",
+  "name": "Melaka",
+  "images": [
+   {
+    "src": "media/p01-1.jpg",
+    "w": 960,
+    "h": 1280,
+    "md5": "f32ee2e27a15f3c6599940caf08d5731",
+    "commons": "https://commons.wikimedia.org/wiki/File:Malacca_1.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p01-2.jpg",
+    "w": 960,
+    "h": 1280,
+    "md5": "91403aed1e27f1ffae70bb71ed894559",
+    "commons": "https://commons.wikimedia.org/wiki/File:Melaka_(Malacca)_River.jpg",
+    "license": "CC0"
+   },
+   {
+    "src": "media/p01-3.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "1f6b7a8b897f26df44592c5fc3208ff2",
+    "commons": "https://commons.wikimedia.org/wiki/File:Malacca_Straights_Mosque.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p01-4.jpg",
+    "w": 958,
+    "h": 1277,
+    "md5": "d4a41d8ac75db19ae4a369cab72e57d0",
+    "commons": "https://commons.wikimedia.org/wiki/File:010189_00001_Christ_Church_Melaka_(Malaysia).jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p01-5.jpg",
+    "w": 960,
+    "h": 1280,
+    "md5": "e4166e61acb121984e54fd5d970c0d1f",
+    "commons": "https://commons.wikimedia.org/wiki/File:A_Famosa_Malacca_16th_Century_Portuguese_fortress_with_cannon_view.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p01-6.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "28621593c89c5e519806376bb50b8cd0",
+    "commons": "https://commons.wikimedia.org/wiki/File:The_replica_of_Malacca_Sultanate_Palace.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p01-7.jpg",
+    "w": 810,
+    "h": 1080,
+    "md5": "bcb3c2620d71482d6bb1ce1c63767555",
+    "commons": "https://commons.wikimedia.org/wiki/File:Jalan_Hang_Kasturi_during_Jonker_Street_Night_Market_in_Melaka,_Malaysia.jpg",
+    "license": "CC BY-SA 2.0"
+   }
+  ]
+ },
+ {
+  "key": "cameron",
+  "name": "Cameron Highlands",
+  "images": [
+   {
+    "src": "media/p02-1.jpg",
+    "w": 854,
+    "h": 1280,
+    "md5": "80ee46ed47143e58bdb9e52922ae1f8b",
+    "commons": "https://commons.wikimedia.org/wiki/File:Cameron_Bharat_Tea_Plantation,_Cameron_Highlands,_Malaysia,_20250829_1424_4025.jpg",
+    "license": "CC BY 4.0"
+   },
+   {
+    "src": "media/p02-2.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "4f4b47e32e14a7825a5ee391445ade63",
+    "commons": "https://commons.wikimedia.org/wiki/File:Cameron_tea_plantation.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p02-3.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "6439ab30a8de658e3179410c3c37779e",
+    "commons": "https://commons.wikimedia.org/wiki/File:Cameron_Highlands_Tea_Plantation_2012.JPG",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "src": "media/p02-4.jpg",
+    "w": 850,
+    "h": 1280,
+    "md5": "5b90df35173d0c6bfad083b679fb4024",
+    "commons": "https://commons.wikimedia.org/wiki/File:Cameron_Bharat_Tea_Plantation,_Cameron_Highlands,_Malaysia,_20250829_1503_4096.jpg",
+    "license": "CC BY 4.0"
+   },
+   {
+    "src": "media/p02-5.jpg",
+    "w": 1280,
+    "h": 854,
+    "md5": "c7dba64240ad620989759a6bb90c498e",
+    "commons": "https://commons.wikimedia.org/wiki/File:Tea_harvesting_at_Cameron_Bharat_Tea_Plantation,_Cameron_Highlands,_Malaysia,_20250829_1442_4060.jpg",
+    "license": "CC BY 4.0"
+   },
+   {
+    "src": "media/p02-6.jpg",
+    "w": 960,
+    "h": 1280,
+    "md5": "59209df6c11a0b33e2657d71673193c6",
+    "commons": "https://commons.wikimedia.org/wiki/File:Trees_of_the_misty,_Mossy_Forest,_Cameron_Highlands.jpg",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "key": "kinabalu",
+  "name": "Kinabalu",
+  "images": [
+   {
+    "src": "media/p03-1.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "fa22ab2106c2059245ba536ba7bf38f7",
+    "commons": "https://commons.wikimedia.org/wiki/File:Morning_view_of_Mount_Kinabalu_in_Malaysia,_with_its_peak_clearly_visible.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p03-2.jpg",
+    "w": 960,
+    "h": 1280,
+    "md5": "2a5eda1c5554b742e3172ade95080540",
+    "commons": "https://commons.wikimedia.org/wiki/File:St._John%27s_Peak_Mount_Kinabalu_4.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p03-3.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "0f6a9eb2cb1643b34b46adc8765cc0f5",
+    "commons": "https://commons.wikimedia.org/wiki/File:Victoria_Peak_Mount_Kinabalu_1.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p03-4.jpg",
+    "w": 960,
+    "h": 1280,
+    "md5": "1aafdb69fdbd7aaf9ec608328c5eebca",
+    "commons": "https://commons.wikimedia.org/wiki/File:Mt_Kinabalu_Sabah_Borneo_trail_1.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p03-5.jpg",
+    "w": 1280,
+    "h": 848,
+    "md5": "ae3ab56d9bd5ffb65bdd7016abbb72bc",
+    "commons": "https://commons.wikimedia.org/wiki/File:Gunung_Kinabalu_Sabah.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p03-6.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "315e8fde90f244f8bb9fba3d510fb4a7",
+    "commons": "https://commons.wikimedia.org/wiki/File:Kinabalu_Sabah_Borneo_Kampong_Kundasang_2.jpg",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "key": "kl",
+  "name": "Kuala Lumpur",
+  "images": [
+   {
+    "src": "media/p04-1.jpg",
+    "w": 960,
+    "h": 1280,
+    "md5": "0a450721e0b34eae9ddec3adfde633ab",
+    "commons": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Skyline_From_MK28.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p04-2.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "d962646f14a4c34714f41d412e226086",
+    "commons": "https://commons.wikimedia.org/wiki/File:57_Kuala_Lumpur_skyline_with_Mont_Kiara_and_Petronas_Towers_by_night.jpg",
+    "license": "CC BY 3.0"
+   },
+   {
+    "src": "media/p04-3.jpg",
+    "w": 853,
+    "h": 1280,
+    "md5": "30f55ba9de4bc3ebcc71601acd6da4e8",
+    "commons": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur._Jalan_Petaling._2019-12-07_15-24-49.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p04-4.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "e6ac4cf91bd4d0685289672645b0efc8",
+    "commons": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur._Jalan_Petaling._2019-12-10_21-31-56.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p04-5.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "f3f5994570f79d6ec3c6633aa9acb487",
+    "commons": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur._Jalan_Petaling._2019-12-10_21-46-21.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p04-6.jpg",
+    "w": 960,
+    "h": 1280,
+    "md5": "b706124728b569462a7173ec5d4e4fee",
+    "commons": "https://commons.wikimedia.org/wiki/File:Good_night,_Kuala_Lumpur_Malaysia_5_January_2025.jpg",
+    "license": "CC BY 2.0"
+   }
+  ]
+ },
+ {
+  "key": "penang",
+  "name": "George Town",
+  "images": [
+   {
+    "src": "media/p05-1.jpg",
+    "w": 853,
+    "h": 1280,
+    "md5": "3b7d37cce00f9bf3ecf1fd4143acb6f2",
+    "commons": "https://commons.wikimedia.org/wiki/File:Five_Foot_Way_in_George_Town_,_Penang.jpg",
+    "license": "CC BY 2.0"
+   },
+   {
+    "src": "media/p05-2.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "5513e5b7005efc4903bd8716b26ce8c1",
+    "commons": "https://commons.wikimedia.org/wiki/File:Penang.Shophouse_(VI).jpg",
+    "license": "CC BY 4.0"
+   },
+   {
+    "src": "media/p05-3.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "425e54d8885c1d80f3d0696fa2626032",
+    "commons": "https://commons.wikimedia.org/wiki/File:Clan_Jetties_of_Penang.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p05-4.jpg",
+    "w": 854,
+    "h": 1280,
+    "md5": "845ff45b257f05c036cf0101f13f7947",
+    "commons": "https://commons.wikimedia.org/wiki/File:Appeasing_the_spiritS_(50793959051).jpg",
+    "license": "CC BY 2.0"
+   },
+   {
+    "src": "media/p05-5.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "81ac38199682e3578b17dd19c9115780",
+    "commons": "https://commons.wikimedia.org/wiki/File:Colours_of_the_Morning_(50749771198).jpg",
+    "license": "CC BY 2.0"
+   },
+   {
+    "src": "media/p05-6.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "2f548e43beafd3b179a1a0f1492e5f0b",
+    "commons": "https://commons.wikimedia.org/wiki/File:Chew_Jetty,_Georgetown,_Penang,_Malaysia_(5257132429).jpg",
+    "license": "CC BY 2.0"
+   }
+  ]
+ },
+ {
+  "key": "langkawi",
+  "name": "Langkawi",
+  "images": [
+   {
+    "src": "media/p06-1.jpg",
+    "w": 853,
+    "h": 1280,
+    "md5": "8899a2b21923e3f622da54e3368c48fe",
+    "commons": "https://commons.wikimedia.org/wiki/File:Langkawi_Malaysia_Langkawi-Sky-Bridge-01.jpg",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "src": "media/p06-2.jpg",
+    "w": 1280,
+    "h": 854,
+    "md5": "b4b5c362ed28379b91f321bf2299fb2d",
+    "commons": "https://commons.wikimedia.org/wiki/File:Langkawi_Sky_Bridge_(November_2016).jpg",
+    "license": "CC0"
+   },
+   {
+    "src": "media/p06-3.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "10f9a8250fc1cd232a798aae40d2b213",
+    "commons": "https://commons.wikimedia.org/wiki/File:Langkawi_Pantai_Cenang_3.JPG",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "src": "media/p06-4.jpg",
+    "w": 1280,
+    "h": 854,
+    "md5": "04fed85074754405c94c4b34e8daa358",
+    "commons": "https://commons.wikimedia.org/wiki/File:Sunset_Beach_Lankawi.JPG",
+    "license": "CC BY-SA 2.5"
+   },
+   {
+    "src": "media/p06-5.jpg",
+    "w": 853,
+    "h": 1280,
+    "md5": "52ff6a86b5a212459a4741d96356edba",
+    "commons": "https://commons.wikimedia.org/wiki/File:MY-Langkawi-sky-bridge-sky-glide-1.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p06-6.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "8df6c16f044ee4ea21a54441f6270b02",
+    "commons": "https://commons.wikimedia.org/wiki/File:Cenang_Beach_view,_Langkawi.jpg",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "key": "terengganu",
+  "name": "Terengganu",
+  "images": [
+   {
+    "src": "media/p07-1.jpg",
+    "w": 847,
+    "h": 1280,
+    "md5": "f8e201d38b821751b57e00f2e8b78755",
+    "commons": "https://commons.wikimedia.org/wiki/File:Between_Boulders_-_Flickr_-_Shaun@KL.jpg",
+    "license": "CC BY-SA 2.0"
+   },
+   {
+    "src": "media/p07-2.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "d2dd8620fbb74dd4690fc03ef3e5e05c",
+    "commons": "https://commons.wikimedia.org/wiki/File:Kuala_Terengganu_-_drawbridge_at_sunrise_-_May_2024.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p07-3.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "c829b4217d9d1e615ba41b355679b5cc",
+    "commons": "https://commons.wikimedia.org/wiki/File:Pasir_Panjang.JPG",
+    "license": "Public domain"
+   },
+   {
+    "src": "media/p07-4.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "4850c7360f5a9ec02bdb69bc4a11c55d",
+    "commons": "https://commons.wikimedia.org/wiki/File:Perhentian_Islands,_Malaysia,_Afterglow.jpg",
+    "license": "CC BY 4.0"
+   },
+   {
+    "src": "media/p07-5.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "54f96ff6a76a8dc3642743429fe28603",
+    "commons": "https://commons.wikimedia.org/wiki/File:Perhentian_Islands,_Coastline,_Malaysia.jpg",
+    "license": "CC BY 4.0"
+   },
+   {
+    "src": "media/p07-6.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "2e3d586fe6231b7e63867f2e72752f54",
+    "commons": "https://commons.wikimedia.org/wiki/File:Perhentian_Islands,_Yellow_mangoes,_Malaysia.jpg",
+    "license": "CC BY 4.0"
+   }
+  ]
+ },
+ {
+  "key": "tamannegara",
+  "name": "Taman Negara",
+  "images": [
+   {
+    "src": "media/p08-1.jpg",
+    "w": 960,
+    "h": 1280,
+    "md5": "cb19d972e230fbf4c7d26d50088d374a",
+    "commons": "https://commons.wikimedia.org/wiki/File:Rainforest_hiking_trail_of_Taman_Negara.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p08-2.jpg",
+    "w": 1280,
+    "h": 848,
+    "md5": "ab88b233dc6131af199fa6942dd55147",
+    "commons": "https://commons.wikimedia.org/wiki/File:Floating_restaurants_(3108621542).jpg",
+    "license": "CC BY 2.0"
+   },
+   {
+    "src": "media/p08-3.jpg",
+    "w": 960,
+    "h": 1280,
+    "md5": "1a7f9d9f7abdf1868655eec86df58d4d",
+    "commons": "https://commons.wikimedia.org/wiki/File:Taman_Negara_Canopy_Walkway.JPG",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "src": "media/p08-4.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "f7df05c0eecd8fd625036e0f8d3259ff",
+    "commons": "https://commons.wikimedia.org/wiki/File:Taman_Negara,_Malaysia,_Tropical_sunset_2.jpg",
+    "license": "CC BY 4.0"
+   },
+   {
+    "src": "media/p08-5.jpg",
+    "w": 960,
+    "h": 1280,
+    "md5": "f8aa68d1cbe0a26c1c1c691c50cb7c5e",
+    "commons": "https://commons.wikimedia.org/wiki/File:Lubuk_Simpon_in_Taman_Negara.jpg",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "src": "media/p08-6.jpg",
+    "w": 1280,
+    "h": 853,
+    "md5": "a16816b822806f309547fb5f9a757706",
+    "commons": "https://commons.wikimedia.org/wiki/File:Taman_Negara,_Malaysia,_Panoramic_view_2.jpg",
+    "license": "CC BY 4.0"
+   }
+  ]
+ }
+]

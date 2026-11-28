@@ -1,0 +1,12 @@
+01.jpg	woman weaving loom	https://images.pexels.com/photos/33268650/pexels-photo-33268650/free-photo-of-elderly-woman-weaving-textile-on-traditional-loom.jpeg?auto=compress&cs=tinysrgb&w=1400
+02.jpg	handwoven fabric texture	https://images.pexels.com/photos/6276056/pexels-photo-6276056.jpeg?auto=compress&cs=tinysrgb&w=1400
+03.jpg	weaving loom	https://images.pexels.com/photos/4219650/pexels-photo-4219650.jpeg?auto=compress&cs=tinysrgb&w=1400
+04.jpg	weaving loom	https://images.pexels.com/photos/6634458/pexels-photo-6634458.jpeg?auto=compress&cs=tinysrgb&w=1400
+05.jpg	weaving loom	https://images.pexels.com/photos/18340831/pexels-photo-18340831.jpeg?auto=compress&cs=tinysrgb&w=1400
+06.jpg	batik fabric	https://images.pexels.com/photos/37883229/pexels-photo-37883229.jpeg?auto=compress&cs=tinysrgb&w=1400
+07.jpg	batik fabric	https://images.pexels.com/photos/35243720/pexels-photo-35243720.jpeg?auto=compress&cs=tinysrgb&w=1400
+08.jpg	batik fabric	https://images.pexels.com/photos/34161593/pexels-photo-34161593.jpeg?auto=compress&cs=tinysrgb&w=1400
+09.jpg	yarn spools	https://cdn.pixabay.com/photo/2015/09/21/01/15/yarn-949146_960_720.jpg
+10.jpg	yarn spools	https://cdn.pixabay.com/photo/2013/06/10/17/37/yarn-126963_1280.jpg
+11.jpg	silk yarn	https://cdn.pixabay.com/photo/2013/10/16/22/43/silk-196543_1280.jpg
+12.jpg	jute spool	https://cdn.pixabay.com/photo/2015/04/03/09/28/coil-704749_960_720.jpg

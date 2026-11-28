@@ -1,0 +1,43 @@
+# Sumber imej site7/img — semua dari Pexels (images.pexels.com CDN), lesen Pexels.
+# Format: fail | URL CDN dimuat turun | halaman foto | nota. 'ANGGARAN' = tiada padanan produk-atas-putih, guna yang paling dekat.
+# Nota kaedah: scraper Bing (site:pexels OR site:pixabay) pulangkan hasil tak berkaitan dari IP ini, dan pexels.com/pixabay.com/unsplash.com sekat (403/anti-bot).
+# ID foto Pexels didapati melalui carian web (domain pexels.com), imej dimuat turun terus dari images.pexels.com.
+# Proses: crop tengah 4:5 -> 1200x1500 JPEG q85 (lips: crop 4:3 sekitar bibir -> 1600x1200).
+g01.jpg | https://images.pexels.com/photos/6044127/pexels-photo-6044127.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/6044127/ | leather jacket flat lay on white
+g02.jpg | https://images.pexels.com/photos/6044143/pexels-photo-6044143.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/6044143/ | leather jacket flat lay on white (second angle)
+g03.jpg | https://images.pexels.com/photos/3998647/pexels-photo-3998647.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/3998647/ | jackets flat lay
+g04.jpg | https://images.pexels.com/photos/7026775/pexels-photo-7026775.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/7026775/ | puffer jacket + hoodie (on model) ANGGARAN
+g05.jpg | https://images.pexels.com/photos/9594679/pexels-photo-9594679.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/9594679/ | hoodies on rack ANGGARAN
+g06.jpg | https://images.pexels.com/photos/6311506/pexels-photo-6311506.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/6311506/ | black hoodie back, white studio (on model) ANGGARAN
+g07.jpg | https://images.pexels.com/photos/30095394/pexels-photo-30095394.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/30095394/ | black hoodie set, white studio (on model) ANGGARAN
+g08.jpg | https://images.pexels.com/photos/8217415/pexels-photo-8217415.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/8217415/ | white hoodie back, white studio (on model) ANGGARAN
+g09.jpg | https://images.pexels.com/photos/6311502/pexels-photo-6311502.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/6311502/ | black hoodie front, white studio (on model) ANGGARAN
+g10.jpg | https://images.pexels.com/photos/5704187/pexels-photo-5704187.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/5704187/ | knit sweater stack
+g11.jpg | https://images.pexels.com/photos/5475173/pexels-photo-5475173.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/5475173/ | knit sweater stack grey
+g12.jpg | https://images.pexels.com/photos/31961165/pexels-photo-31961165.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/31961165/ | sweatpants folded
+g13.jpg | https://images.pexels.com/photos/17630811/pexels-photo-17630811.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/17630811/ | jeans on white
+g14.jpg | https://images.pexels.com/photos/4210866/pexels-photo-4210866.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/4210866/ | jeans stack on white
+g15.jpg | https://images.pexels.com/photos/19461558/pexels-photo-19461558.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/19461558/ | grey cargo pants (on model, white studio) ANGGARAN
+g16.jpg | https://images.pexels.com/photos/4109797/pexels-photo-4109797.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/4109797/ | folded denim (for cargo pants) ANGGARAN
+g17.jpg | https://images.pexels.com/photos/8532616/pexels-photo-8532616.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/8532616/ | black tee on hanger
+g18.jpg | https://images.pexels.com/photos/8532638/pexels-photo-8532638.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/8532638/ | black tee on hanger close
+g19.jpg | https://images.pexels.com/photos/9558761/pexels-photo-9558761.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/9558761/ | oversized tee on rack, white
+g20.jpg | https://images.pexels.com/photos/11671964/pexels-photo-11671964.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/11671964/ | white tee on hanger
+g21.jpg | https://images.pexels.com/photos/12039633/pexels-photo-12039633.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/12039633/ | white tee on white
+g22.jpg | https://images.pexels.com/photos/7432216/pexels-photo-7432216.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/7432216/ | white v-neck tee (for longsleeve) ANGGARAN
+g23.jpg | https://images.pexels.com/photos/4554337/pexels-photo-4554337.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/4554337/ | denim shorts on white
+g24.jpg | https://images.pexels.com/photos/8346053/pexels-photo-8346053.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/8346053/ | black cap (on model, white studio) ANGGARAN
+g25.jpg | https://images.pexels.com/photos/9558709/pexels-photo-9558709.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/9558709/ | trucker cap (on model) ANGGARAN
+g26.jpg | https://images.pexels.com/photos/9775438/pexels-photo-9775438.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/9775438/ | bucket hat (on model) ANGGARAN
+g27.jpg | https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/2529148/ | sneakers floating on white
+g28.jpg | https://images.pexels.com/photos/14174467/pexels-photo-14174467.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/14174467/ | sneaker on white
+g29.jpg | https://images.pexels.com/photos/27274312/pexels-photo-27274312.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/27274312/ | black boots
+g30.jpg | https://images.pexels.com/photos/9869067/pexels-photo-9869067.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/9869067/ | canvas tote
+g31.jpg | https://images.pexels.com/photos/1214212/pexels-photo-1214212.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/1214212/ | black tote
+g32.jpg | https://images.pexels.com/photos/31323080/pexels-photo-31323080.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/31323080/ | leather belts
+g33.jpg | https://images.pexels.com/photos/45057/pexels-photo-45057.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/45057/ | leather gloves (for scarf, no clean scarf match) ANGGARAN
+g34.jpg | https://images.pexels.com/photos/31305965/pexels-photo-31305965.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/31305965/ | sunglasses on white
+g35.jpg | https://images.pexels.com/photos/9594142/pexels-photo-9594142.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/9594142/ | socks
+g36.jpg | https://images.pexels.com/photos/8408556/pexels-photo-8408556.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/8408556/ | clothes + boot flat lay on white
+hero.jpg | https://images.pexels.com/photos/16430970/pexels-photo-16430970.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/16430970/ | man in black puffer jacket, studio portrait
+lips.jpg | https://images.pexels.com/photos/8092988/pexels-photo-8092988.jpeg?auto=compress&cs=tinysrgb&w=2400 | https://www.pexels.com/photo/8092988/ | lips close-up

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tenun Tiga — Koleksi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* measured from assets/ref-spiral (see notes.md). No CSS transitions: every moving value is set from JS,
+     so the ?capture mode can render any time t deterministically. */
+  :root{ --bg:#141414; --ink:#EDEDEA; --muted:#6E6E6A; --olive:#9AAA55; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+  body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:13px;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab}
+  body.dragging{cursor:grabbing}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+  /* background: soft grey blobs + film grain + dark vortex that follows the cursor */
+  #bg{position:fixed;inset:0;overflow:hidden;z-index:0}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+  #vortex{position:absolute;left:0;top:0;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;will-change:transform;
+          background:radial-gradient(circle,rgba(0,0,0,.55) 0 24%,rgba(0,0,0,.3) 42%,rgba(130,130,126,.16) 56%,rgba(0,0,0,0) 70%);filter:blur(18px)}
+  #grain{position:absolute;inset:-64px;opacity:.42;mix-blend-mode:overlay;image-rendering:pixelated}
+
+  /* chrome */
+  header{position:fixed;left:0;right:0;top:0;height:64px;display:flex;align-items:flex-start;justify-content:space-between;padding:20px 22px;z-index:20}
+  .brand{font-weight:500;letter-spacing:.01em}
+  .mark{position:absolute;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;line-height:1.3;color:#cfcfca;font-size:12px}
+  .mark svg{width:30px;height:30px;opacity:.85}
+  .right{display:flex;gap:40px;align-items:center}
+  .right .s{display:flex;gap:8px;align-items:center}
+  .right .s i{width:7px;height:7px;background:var(--olive);display:inline-block}
+  .filters{position:fixed;left:18px;top:66px;z-index:20;display:flex;align-items:center;gap:0;background:rgba(20,20,20,.72);border-radius:7px;padding:9px 6px}
+  .filters span,.filters button{padding:0 9px;white-space:nowrap}
+  .filters .dim{color:#4a4a47}
+  .filters .sep{color:#bdbdb8;padding:0 6px}
+  .filters button{color:#9a9a95}
+  .filters button.on{color:var(--olive)}
+  .filters button.hov{color:#fff}
+  .filters .cats{display:flex;border-left:1px solid #2a2a28;margin-left:6px;padding-left:4px}
+
+  /* helix */
+  #warp{position:fixed;inset:0;z-index:5;pointer-events:none}
+  #helix{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+  .panel{position:absolute;transform-style:preserve-3d;pointer-events:auto}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#222}
+  .face img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+  .back{transform:rotateY(180deg)}
+  .back::after{content:"";position:absolute;inset:0;background:rgba(8,8,8,.72)}  /* inside of the ribbon ≈ 30–40% brightness */
+  .front::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1.5px var(--olive);opacity:var(--on,0)}
+
+  /* intro headline + footer */
+  #intro{position:fixed;left:0;right:0;top:0;text-align:center;font-size:clamp(48px,9vw,150px);font-weight:500;letter-spacing:-.04em;z-index:6;pointer-events:none;white-space:nowrap}
+  .foot{position:fixed;left:22px;bottom:20px;z-index:20;display:flex;gap:16px;align-items:baseline}
+  #title{display:inline-flex;overflow:hidden;height:1.35em;line-height:1.35;font-size:14px}
+  #title span{display:inline-block;white-space:pre}
+  #count{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+  <div id="bg">
+    <div class="blob" id="b0"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+    <div id="vortex"></div>
+    <div id="grain"></div>
+  </div>
+
+  <header>
+    <div class="brand">Tenun Tiga</div>
+    <div class="mark">
+      <svg viewBox="0 0 30 30" fill="none" stroke="#e8e8e4" stroke-width="1.6"><path d="M5 9 L15 4 L25 9 L25 21 L15 26 L5 21 Z"/><path d="M5 9 L15 14 L25 9 M15 14 L15 26"/><path d="M10 6.5 L20 11.5 M20 6.5 L10 11.5" opacity=".6"/></svg>
+      <div>Dari Kelantan,<br>ditenun tangan.</div>
+    </div>
+    <div class="right"><div class="s"><i></i>Studio&nbsp;&nbsp;Koleksi</div><div>Menu</div></div>
+  </header>
+
+  <div class="filters">
+    <span>Garis Masa</span><span class="sep">/</span><span>Senarai</span><span class="sep">/</span><span class="dim">Spiral</span>
+    <div class="cats" id="cats"></div>
+  </div>
+
+  <div id="intro">Ditenun, bukan dicetak.</div>
+  <div id="warp"><div id="helix"></div></div>
+
+  <div class="foot"><div id="title"></div><div id="count"></div></div>
+
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="tear" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap id="tearMap" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+<script>
+(() => {
+  // ---------- content (fictional)
+  const WORKS = [
+    ['Tenun tangan, Kelantan', 'songket'], ['Benang kapas', 'batik'], ['Pewarna akar', 'batik'], ['Songket benang emas', 'songket'],
+    ['Limar sutera', 'limar'], ['Pucuk rebung', 'songket'], ['Teluk berantai', 'songket'], ['Batik blok kayu', 'batik'],
+    ['Kain lepas', 'limar'], ['Tiga generasi', 'limar'], ['Celupan nila', 'batik'], ['Dari Kota Bharu', 'limar'],
+  ];
+  const CATS = [['semua', 'Semua'], ['songket', 'Songket'], ['limar', 'Limar'], ['batik', 'Batik']];
+  const src = i => `img/${String(i + 1).padStart(2, '0')}.jpg`;
+  const $ = id => document.getElementById(id);
+  const body = document.body;
+
+  // ---------- clock (virtual in ?capture)
+  const CAPTURE = /[?&]capture/.test(location.search);
+  let vnow = 0;
+  const nowS = () => CAPTURE ? vnow : performance.now() / 1000;
+
+  // ---------- helpers
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const easeIO = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const easeOut = k => 1 - Math.pow(1 - k, 3);
+  const easeIn = k => k * k * k;
+  const rnd = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  // ---------- build: filters, panels, grain
+  const catBtns = CATS.map(([k, label]) => { const b = document.createElement('button'); b.textContent = label; b.dataset.cat = k; $('cats').appendChild(b); return b; });
+  const NP = 36, PER_TURN = 12, STEP_DEG = 360 / PER_TURN;          // 3 turns of 12 panels (12 unique images repeat)
+  const panels = Array.from({ length: NP }, () => {
+    const el = document.createElement('div'); el.className = 'panel';
+    el.innerHTML = '<div class="face front"><img alt="" draggable="false"></div><div class="face back"><img alt="" draggable="false"></div>';
+    $('helix').appendChild(el);
+    const [fi, bi] = el.querySelectorAll('img');
+    return { el, fi, bi, img: -1 };
+  });
+  const grainFrames = [0, 1, 2, 3].map(f => {                           // seeded film grain, 4 frames
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d'), d = g.createImageData(256, 256), r = rnd(101 + f);
+    for (let p = 0; p < d.data.length; p += 4) { const v = r() * 255; d.data[p] = d.data[p + 1] = d.data[p + 2] = v; d.data[p + 3] = 255; }
+    g.putImageData(d, 0, 0); return `url(${c.toDataURL()})`;
+  });
+  const blobs = [0, 1, 2, 3].map(i => $('b' + i));
+
+  // ---------- state
+  let W, H, R, PW, PH, PITCH;
+  let cat = 'semua', set = WORKS.map((_, i) => i);
+  let s = 0, vel = 0, snap = null, dragging = false, idleFrom = 0;
+  let fold = null;                                                       // {t0, to}
+  let activeShown = -1, activeIdx = -1, activeSet = null, titleT = -1e9, shownKey = '';
+  let curX = 0, curY = 0, vx = 0, vy = 0;                                // cursor and smoothed vortex
+  const INTRO_T0 = 0.15, INTRO_DUR = 0.9;
+
+  function layout() {
+    W = innerWidth; H = innerHeight;
+    R = 0.30 * Math.min(W, H * 1.8);
+    PW = 2 * R * Math.sin(Math.PI / PER_TURN) * 0.985;                  // small seam between panels
+    PH = Math.min(0.415 * H, PW / 0.62);
+    PITCH = 0.8 * H;
+    $('warp').style.perspective = (4.5 * Math.max(W, 900)) + 'px';     // long lens: front panels ≈ 0.15W like the reference
+    panels.forEach(p => { p.el.style.width = PW + 'px'; p.el.style.height = PH + 'px'; p.el.style.left = -PW / 2 + 'px'; p.el.style.top = -PH / 2 + 'px'; });
+    vx = vx || W * .75; vy = vy || H * .7;
+  }
+
+  function setFilter(k) {
+    if (fold || k === cat) return;
+    fold = { t0: nowS(), to: k };
+  }
+  function foldAmount(t) {                                               // 0 = helix, 1 = collapsed vortex
+    if (t < INTRO_T0 + INTRO_DUR) return 1 - easeOut(clamp((t - INTRO_T0) / INTRO_DUR, 0, 1));
+    if (!fold) return 0;
+    const u = t - fold.t0;
+    if (u < 0.45) return easeIn(u / 0.45);
+    return 1 - easeOut(clamp((u - 0.45) / 0.8, 0, 1));
+  }
+
+  // ---------- simulation step (dt seconds)
+  function tick(t, dt) {
+    // fold: swap the set at the collapsed peak
+    if (fold && t - fold.t0 >= 0.45 && fold.to !== cat) {
+      cat = fold.to; set = WORKS.map((w, i) => [i, w[1]]).filter(([, c]) => cat === 'semua' || c === cat).map(([i]) => i);
+      s = Math.round(s); vel = 0; snap = null;
+    }
+    if (fold && t - fold.t0 >= 1.25) { fold = null; idleFrom = t; }
+
+    if (!dragging) {
+      if (snap) {
+        const k = clamp((t - snap.t0) / snap.dur, 0, 1);
+        s = lerp(snap.from, snap.to, easeIO(k));
+        if (k >= 1) { snap = null; idleFrom = t + 0.8; }
+      } else if (Math.abs(vel) > 0.08) {
+        s += vel * dt; vel *= Math.exp(-dt * 3.0);                       // inertia
+      } else if (vel !== 0) {
+        vel = 0; snap = { from: s, to: Math.round(s), t0: t, dur: 0.6 };  // settle on a panel, like the reference
+      } else if (t >= idleFrom && !fold && t > INTRO_T0 + INTRO_DUR) {
+        s += 0.2 * dt;                                                   // slow continuous rotation
+      }
+    }
+    // active panel + title clock live in the simulation, so seek(t) shows the right letter animation phase
+    const n = set.length, act = ((Math.round(s) % n) + n) % n;
+    if (act !== activeIdx || set !== activeSet) { activeIdx = act; activeSet = set; titleT = t; }
+    // vortex trails the cursor
+    const a = 1 - Math.exp(-dt * 5);
+    vx += (curX - vx) * a; vy += (curY - vy) * a;
+  }
+
+  // ---------- render (pure function of state + t)
+  function render(t) {
+    const f = foldAmount(t);
+    const n = set.length, base = Math.floor(s);
+    const slopeDeg = Math.atan(-(PITCH * (1 - .5 * f)) / (2 * Math.PI * R)) * 180 / Math.PI;
+    const bend = clamp(-vel * 5, -14, 14);
+    const active = activeIdx < 0 ? 0 : activeIdx;
+    panels.forEach((p, e) => {
+      const k = base - NP / 2 + e;                                       // ribbon slot
+      const th = (k - s) * STEP_DEG;
+      const img = set[((k % n) + n) % n];
+      if (img !== p.img) { p.img = img; p.fi.src = p.bi.src = src(img); }
+      const y = -(th / 360) * PITCH * (1 - .5 * f);
+      p.el.style.transform = `translateY(${y.toFixed(2)}px) rotateY(${th.toFixed(3)}deg) translateZ(${R.toFixed(1)}px) skewY(${slopeDeg.toFixed(3)}deg) skewX(${bend.toFixed(2)}deg)`;
+      const near = 1 - clamp(Math.abs(k - s) * 2, 0, 1);
+      p.el.style.setProperty('--on', (Math.round(s) === k ? near : 0).toFixed(3));
+    });
+    // fold: collapse into a small crumpled vortex (reference f14/f21), torn edges via displacement
+    const sc = 1 - 0.93 * Math.pow(f, 0.8);
+    $('helix').style.transform = `rotateX(-6deg) rotateZ(${(-28 * f).toFixed(2)}deg) scale(${sc.toFixed(4)}) rotateY(${(f * 420).toFixed(2)}deg) scaleY(${(1 - .55 * f).toFixed(3)})`;
+    $('tearMap').setAttribute('scale', (26 * Math.pow(f, 1.5)).toFixed(1));   // mild torn edge, strongest when collapsed
+    $('warp').style.filter = f > 0.01 ? 'url(#tear)' : 'none';
+
+    // background
+    blobs.forEach((b, i) => {
+      const r = [0.55, 0.45, 0.6, 0.35][i] * Math.max(W, H);
+      const x = W * (0.5 + 0.42 * Math.sin(t * (0.11 + i * 0.03) + i * 1.7)) - r / 2;
+      const y = H * (0.5 + 0.38 * Math.cos(t * (0.09 + i * 0.025) + i * 2.3)) - r / 2;
+      b.style.width = b.style.height = r + 'px';
+      b.style.background = `radial-gradient(circle, rgba(${[132, 104, 120, 92][i]},${[132, 104, 118, 92][i]},${[128, 100, 114, 88][i]},.62), rgba(0,0,0,0) 66%)`;
+      b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(1 + .12 * Math.sin(t * .4 + i)).toFixed(3)},${(0.7 + .1 * Math.cos(t * .33 + i)).toFixed(3)})`;
+    });
+    const fr = Math.floor(t * 24);
+    const g = $('grain'); g.style.backgroundImage = grainFrames[fr % 4];
+    g.style.backgroundPosition = `${(fr * 37) % 64}px ${(fr * 53) % 64}px`;
+    $('vortex').style.transform = `translate(${vx.toFixed(1)}px,${vy.toFixed(1)}px) scale(${(1 + Math.min(.6, Math.hypot(curX - vx, curY - vy) / 400)).toFixed(3)})`;
+
+    // intro headline slides up and out
+    const ik = easeIO(clamp((t - 0.05) / 0.7, 0, 1));
+    $('intro').style.transform = `translateY(${lerp(H * 0.38, -H * 0.12, ik).toFixed(1)}px)`;
+    $('intro').style.opacity = (1 - clamp((t - 0.35) / 0.4, 0, 1)).toFixed(3);
+
+    // title + counter (letters rise in when the active panel changes)
+    const key = active + ':' + set.join(',');
+    if (key !== shownKey) {
+      shownKey = key; activeShown = active;
+      $('title').innerHTML = WORKS[set[active]][0].split('').map(c => `<span>${c === ' ' ? ' ' : c}</span>`).join('');
+      $('count').textContent = `${String(active + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+    }
+    [...$('title').children].forEach((sp, i) => {
+      const k = easeOut(clamp((t - titleT - i * 0.016) / 0.35, 0, 1));
+      sp.style.transform = `translateY(${((1 - k) * 105).toFixed(1)}%)`;
+    });
+    const fo = f > 0.05 ? 1 - f : 1;
+    $('title').parentElement.style.opacity = fo.toFixed(3);
+    catBtns.forEach(b => b.classList.toggle('on', b.dataset.cat === cat));
+  }
+
+  // ---------- input (normal mode)
+  let last = null;
+  addEventListener('pointermove', e => {
+    curX = e.clientX; curY = e.clientY;
+    if (!dragging || !last) return;
+    const dx = e.clientX - last.x, dt = Math.max(1, e.timeStamp - last.t) / 1000;
+    s -= dx / PW; vel = vel * .5 + (-dx / PW / dt) * .5; last = { x: e.clientX, t: e.timeStamp };
+  });
+  addEventListener('pointerdown', e => {
+    if (CAPTURE) return;
+    const b = e.target.closest('#cats button'); if (b) { setFilter(b.dataset.cat); return; }
+    if (e.target.closest('header, .filters')) return;
+    dragging = true; snap = null; vel = 0; last = { x: e.clientX, t: e.timeStamp }; body.classList.add('dragging');
+  });
+  addEventListener('pointerup', () => { if (!dragging) return; dragging = false; body.classList.remove('dragging'); idleFrom = nowS() + 1.2; if (Math.abs(vel) <= .08) { vel = 0; snap = { from: s, to: Math.round(s), t0: nowS(), dur: .6 }; } });
+  addEventListener('wheel', e => { if (!fold) { snap = null; vel += (e.deltaY + e.deltaX) * 0.004; idleFrom = nowS() + 1.2; } }, { passive: true });
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { snap = { from: s, to: Math.round(s) + (e.key === 'ArrowRight' ? 1 : -1), t0: nowS(), dur: .8 }; vel = 0; idleFrom = nowS() + 1.5; }
+  });
+  addEventListener('resize', () => { layout(); render(nowS()); });
+
+  layout();
+  if (!CAPTURE) {
+    let prev = performance.now();
+    const loop = tm => { const dt = Math.min(.05, (tm - prev) / 1000); prev = tm; tick(tm / 1000, dt); render(tm / 1000); requestAnimationFrame(loop); };
+    idleFrom = performance.now() / 1000; requestAnimationFrame(loop);
+  }
+
+  // ---------- ?capture : deterministic 12s timeline driven by window.seek(t)
+  if (CAPTURE) {
+    const STEP = 1 / 240;
+    const cur = document.createElement('div');
+    cur.style.cssText = 'position:fixed;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;z-index:99;pointer-events:none;' +
+      'box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 0 0 7px rgba(255,255,255,.08)';
+    body.appendChild(cur);
+    const btnC = k => () => { const r = catBtns.find(b => b.dataset.cat === k).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+    // cursor glides (target may be live), drags, clicks
+    const GLIDES = [
+      { s0: 0.6, s1: 2.6, to: () => [W * .7, H * .62] },
+      { s0: 2.7, s1: 3.0, to: () => [W * .69, H * .56] },
+      { s0: 3.0, s1: 3.8, to: () => [W * .69 - 340, H * .58], drag: true },    // drag left → next panels
+      { s0: 4.2, s1: 5.2, to: btnC('songket') },
+      { s0: 6.8, s1: 8.4, to: () => [W * .33, H * .38] },
+      { s0: 8.5, s1: 8.9, to: btnC('semua') },
+      { s0: 9.9, s1: 10.3, to: () => [W * .38, H * .6] },
+      { s0: 10.4, s1: 11.3, to: () => [W * .38 + 230, H * .6], drag: true },   // drag right → previous panels
+      { s0: 11.4, s1: 12.0, to: () => [W * .55, H * .78] },
+    ];
+    const CLICKS = [3.0, 5.4, 9.0, 10.4];
+    const EVENTS = [
+      { t: 5.4, fn: () => setFilter('songket') },
+      { t: 9.0, fn: () => setFilter('semua') },
+    ];
+    let gl, ev, inited = false, dragPrev = null;
+    function reset() {
+      vnow = 0; cat = 'semua'; set = WORKS.map((_, i) => i); s = 0; vel = 0; snap = null; dragging = false; idleFrom = 0; fold = null;
+      activeShown = -1; activeIdx = -1; activeSet = null; shownKey = ''; titleT = -1e9; curX = W * .98; curY = H * .96; vx = W * .75; vy = H * .7; gl = GLIDES.map(() => null); ev = 0; dragPrev = null;
+      catBtns.forEach(b => b.classList.remove('hov'));
+      tick(0, 0);
+    }
+    function step() {
+      vnow = Math.round((vnow + STEP) * 240) / 240;
+      while (ev < EVENTS.length && EVENTS[ev].t <= vnow + 1e-9) EVENTS[ev++].fn();
+      let draggingNow = false;
+      GLIDES.forEach((g, k) => {
+        if (vnow < g.s0 - 1e-9) return;
+        if (!gl[k]) gl[k] = { x0: curX, y0: curY, done: false };
+        if (gl[k].done) return;
+        const u = clamp((vnow - g.s0) / (g.s1 - g.s0), 0, 1), e = g.drag ? u : easeIO(u);   // drags move at steady speed
+        const [tx, ty] = g.to();
+        curX = gl[k].x0 + (tx - gl[k].x0) * e; curY = gl[k].y0 + (ty - gl[k].y0) * e;
+        if (g.drag) draggingNow = vnow < g.s1 - 1e-9;
+        if (u >= 1) gl[k].done = true;
+      });
+      // drag physics mirrors the pointer handlers
+      if (draggingNow) {
+        if (!dragging) { dragging = true; snap = null; vel = 0; dragPrev = curX; }
+        const dx = curX - dragPrev; s -= dx / PW; vel = vel * .5 + (-dx / PW / STEP) * .5; dragPrev = curX;
+      } else if (dragging) {
+        dragging = false; idleFrom = vnow + 1.2; dragPrev = null;
+        if (Math.abs(vel) <= .08) { vel = 0; snap = { from: s, to: Math.round(s), t0: vnow, dur: .6 }; }
+      }
+      tick(vnow, STEP);
+    }
+    function drawCursor() {
+      let sc = 1;
+      for (const c of CLICKS) if (vnow >= c && vnow < c + .2) sc = 1 - .25 * Math.sin(Math.PI * (vnow - c) / .2);
+      if (dragging) sc = .75;
+      cur.style.transform = `translate(${curX}px,${curY}px) scale(${sc})`;
+      cur.style.background = dragging || sc < 1 ? 'rgba(255,255,255,.28)' : 'rgba(255,255,255,.12)';
+      const el = document.elementFromPoint(curX, curY);
+      catBtns.forEach(b => b.classList.toggle('hov', !!el && el.closest('button') === b));
+    }
+    const raf2 = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    window.seek = async function (t) {
+      const target = Math.round(t * 240) / 240;
+      if (!inited || target < vnow - 1e-9) { reset(); inited = true; }
+      while (vnow < target - 1e-9) step();
+      render(vnow); drawCursor();
+      await document.fonts.ready;
+      await Promise.all([...document.images].filter(i => i.getAttribute('src')).map(i => i.decode().catch(() => {})));
+      await raf2();
+      return { t: vnow, cat, active: activeShown + 1, of: set.length, fold: +foldAmount(vnow).toFixed(3), s: +s.toFixed(3) };
+    };
+    window.DURATION = 12;
+  }
+  window.__spiral = { setFilter, get s() { return s; } };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serum Malam — SERAI</title>
+<!-- SERAI — product page. Layout/motion cloned from assets/ref-product (runway PDP):
+     ticker + centred logo header, numbered range index (left), product card with soft shadow,
+     detail column (pill counter, italic serif title, mono price, size pills, full-width pill CTA),
+     CTA turns accent "in bag ✓", basket drawer slides from the right over a dimmed + blurred page
+     while the product panel stays sharp.
+     Every animated value is computed in JS from state + timestamps (no CSS transitions), so
+     ?capture + window.seek(t) renders any time t deterministically. -->
+<style>
+  @font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}
+  @font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
+  @font-face{font-family:Inter;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2) format('woff2')}
+  @font-face{font-family:Mono;font-weight:400;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/instrument-serif-italic.woff2) format('woff2')}
+  @font-face{font-family:"Instrument Serif";font-style:normal;src:url(fonts/instrument-serif-regular.woff2) format('woff2')}
+  :root{--cream:#F2EDE4;--paper:#F8F5EE;--ink:#1A1A1A;--accent:#C8452B;--mute:rgba(26,26,26,.5);--line:rgba(26,26,26,.14);--top:94px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:radial-gradient(120% 90% at 40% 52%,#F7F3EC 0%,var(--cream) 46%,#E8E0D3 100%) fixed;color:var(--ink);
+    font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;overflow:hidden}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit}
+  .mono{font-family:Mono,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.14em;font-size:10.5px}
+  :focus-visible{outline:1.5px solid var(--accent);outline-offset:3px}
+  body.cap *{cursor:none!important}
+
+  /* ticker + header */
+  #ticker{position:fixed;left:0;right:0;top:0;height:30px;background:var(--ink);color:var(--cream);overflow:hidden;z-index:12}
+  #tickRow{position:absolute;top:0;left:0;height:30px;display:flex;align-items:center;white-space:nowrap;will-change:transform}
+  #tickRow span{padding:0 22px}
+  #tickRow i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);vertical-align:middle}
+  header{position:fixed;left:0;right:0;top:30px;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;border-bottom:1px solid var(--line);z-index:12}
+  .nav{display:flex;align-items:center;gap:26px}
+  .nav .grid{display:grid;grid-template-columns:7px 7px;gap:3px}
+  .nav .grid b{width:7px;height:7px;background:var(--ink)}
+  .logo{position:absolute;left:50%;transform:translateX(-50%) skewX(-9deg);font-weight:800;font-size:25px;letter-spacing:.02em}
+  .logo i{color:var(--accent);font-style:normal}
+  .icons{display:flex;gap:22px;align-items:center}
+  .icons svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.6;display:block}
+  .bag{position:relative}
+  #badge{position:absolute;right:-8px;top:-8px;min-width:16px;height:16px;border-radius:8px;background:var(--accent);color:#fff;font:600 10px/16px Inter;text-align:center;transform:scale(0)}
+
+  /* stage */
+  #stage{position:absolute;left:0;right:0;top:var(--top);bottom:0}
+  #index{position:absolute;left:4.6%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:13px;color:rgba(26,26,26,.42)}
+  #index li{list-style:none;display:flex;gap:12px}
+  #index li.on{color:var(--ink)}
+  #index li small{display:block;margin-top:5px;font-size:10px;letter-spacing:.1em}
+  #ghost{position:absolute;left:37%;top:calc(50% - min(33vh,29vw) - .05em);transform:translate(-50%,-58%);font:italic clamp(90px,11.5vw,210px)/1 "Instrument Serif",Georgia,serif;
+    color:rgba(26,26,26,.075);white-space:nowrap;pointer-events:none}
+  .glayer{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex}
+  .glayer span{display:inline-block;white-space:pre}
+  #ghostSizer{visibility:hidden}
+
+  #pwrap{position:absolute;left:37%;top:50%;height:min(66vh,58vw);aspect-ratio:4/5;transform:translate(-50%,-50%);z-index:35}
+  #panel{position:absolute;inset:0;overflow:hidden;box-shadow:0 40px 70px -30px rgba(40,25,15,.45),0 12px 30px -16px rgba(40,25,15,.25)}
+  .pcol{position:absolute;inset:0}
+  #photo{position:absolute;left:6%;right:6%;top:5%;bottom:11%;overflow:hidden;box-shadow:0 18px 40px -18px rgba(30,15,5,.5)}
+  #photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity,filter}
+  #cap{position:absolute;left:6%;right:6%;bottom:0;height:11%;display:flex;align-items:center;justify-content:space-between;color:rgba(26,26,26,.72)}
+  #cap .serif{font:italic 20px "Instrument Serif",Georgia,serif;letter-spacing:0;text-transform:none}
+
+  #details{position:absolute;left:58.5%;width:min(440px,30vw);top:50%;transform:translateY(-50%)}
+  .st{will-change:transform,opacity}
+  .toprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+  .pill{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(26,26,26,.35);border-radius:99px;height:28px;padding:0 12px}
+  .circ{width:28px;height:28px;border:1px solid rgba(26,26,26,.35);border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1}
+  .eyebrow{color:rgba(26,26,26,.75)}
+  h1{font:italic clamp(40px,3.5vw,58px)/1.05 "Instrument Serif",Georgia,serif;font-weight:400;margin:12px 0 14px;overflow:hidden;padding-bottom:.08em}
+  h1 span{display:inline-block}
+  #price{font-size:12px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .desc{margin:20px 0 26px;color:rgba(26,26,26,.68);line-height:1.55;font-size:13.5px;max-width:390px}
+  hr{border:0;border-top:1px solid var(--line);margin-bottom:20px}
+  .lrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:rgba(26,26,26,.6)}
+  .lrow b{font-weight:400;color:var(--ink);margin-left:10px;display:inline-block;position:relative;overflow:hidden;vertical-align:bottom;height:1.4em;line-height:1.4em}
+  .lrow b span{display:block;white-space:nowrap;width:max-content}
+  .lrow b span+span{position:absolute;left:0;top:0}
+  .lrow a{text-decoration:underline;text-underline-offset:3px}
+  #shades{display:flex;gap:14px;margin-bottom:26px}
+  .sh{position:relative;width:36px;height:36px;border-radius:50%}
+  .sh .dot{position:absolute;inset:6px;border-radius:50%}
+  .sh>span,.sz,#slider{will-change:transform,opacity}
+  .sh .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--ink)}
+  .sh .hring{position:absolute;inset:2px;border-radius:50%;border:1px solid rgba(26,26,26,.35)}
+  .sh .tip{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:4px 7px;border-radius:4px;font-size:9.5px;z-index:2;will-change:transform,opacity;white-space:nowrap;opacity:0;pointer-events:none}
+  #sizes{position:relative;display:inline-flex;border:1px solid rgba(26,26,26,.35);border-radius:99px;padding:3px;margin-bottom:12px}
+  #slider{position:absolute;top:3px;bottom:3px;left:0;border-radius:99px;background:var(--ink)}
+  .sz{position:relative;height:30px;padding:0 22px;border-radius:99px;font-family:Mono;font-size:11px;letter-spacing:.1em}
+  .note{color:rgba(26,26,26,.55);margin-bottom:26px;text-transform:none;letter-spacing:.04em}
+  #cta{position:relative;width:100%;height:52px;border-radius:99px;background:var(--ink);color:var(--cream);overflow:hidden;display:block}
+  #cta .fill{position:absolute;inset:0;background:var(--accent)}
+  #cta .rip{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(255,255,255,.28);transform:scale(0)}
+  #cta .in{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+  #cta .lbl{position:relative;height:1.4em;overflow:hidden;flex:1;text-align:left}
+  #cta .lbl span{position:absolute;left:0;top:0;white-space:nowrap;line-height:1.4em}
+  #cta .amt{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+  .meta{margin-top:18px;color:rgba(26,26,26,.65)}
+
+  /* drawer */
+  #veil{position:fixed;inset:0;z-index:30;background:rgba(26,26,26,0);pointer-events:none}
+  #veil.on{pointer-events:auto}
+  #drawer{position:fixed;top:0;bottom:0;right:-48px;width:calc(min(520px,max(380px,32vw)) + 48px);padding-right:48px;background:var(--paper);z-index:40;
+    transform:translateX(100%);box-shadow:-30px 0 60px -30px rgba(0,0,0,.35);display:flex;flex-direction:column}
+  .dr{padding:0 28px}
+  .dhead{display:flex;justify-content:space-between;align-items:center;height:72px}
+  .dhead h3{font-weight:600;font-size:18px}
+  .dhead h3 span{color:rgba(26,26,26,.45);font-weight:400}
+  .ship{color:rgba(26,26,26,.7);margin-top:4px}
+  .bar{height:3px;background:rgba(26,26,26,.1);margin:12px 0 26px;border-radius:2px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+  .item{display:flex;gap:16px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+  .item .th{width:82px;height:104px;object-fit:cover;flex:none}
+  .item .nm{font-weight:600;font-size:14px}
+  .item .sub{color:rgba(26,26,26,.55);font-size:12px;margin-top:6px}
+  .qty{display:inline-flex;gap:16px;align-items:center;border:1px solid rgba(26,26,26,.35);border-radius:99px;height:28px;padding:0 12px;margin-top:16px;font-size:12px}
+  .item .pr{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+  .pair{margin:24px 0 14px;color:rgba(26,26,26,.6)}
+  .ucard{display:flex;gap:14px;border:1px solid var(--line);background:#fff;padding:12px;width:86%}
+  .ucard img{width:70px;height:88px;object-fit:cover}
+  .ucard .sel{border:1px solid rgba(26,26,26,.25);font-size:11px;padding:4px 8px;margin:8px 0;width:150px;color:rgba(26,26,26,.7)}
+  .ucard .add{margin-left:auto;align-self:flex-end;background:var(--ink);color:var(--cream);border-radius:99px;padding:6px 12px;font-family:Mono;font-size:9.5px;letter-spacing:.12em}
+  .dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+  .dots i{width:5px;height:5px;border-radius:50%;background:rgba(26,26,26,.2)}.dots i:first-child{background:var(--ink)}
+  .dfoot{margin-top:auto;padding-bottom:30px}
+  .subt{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+  .subt span:last-child{font-variant-numeric:tabular-nums}
+  .small{color:rgba(26,26,26,.5);font-size:11px;margin:6px 0 18px}
+  #checkout{width:100%;height:50px;border-radius:99px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px}
+  .keep{display:block;text-align:center;margin-top:16px;text-decoration:underline;text-underline-offset:3px;color:rgba(26,26,26,.6)}
+
+  #cursor{position:fixed;left:0;top:0;z-index:99;pointer-events:none;display:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+  #clickRing{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1.5px solid var(--ink);z-index:98;pointer-events:none;opacity:0}
+  body.cap #cursor{display:block}
+
+  @media (max-width:900px){
+    body{overflow:auto}
+    header .nav span{display:none}
+    #stage{position:relative;top:0;padding:110px 20px 40px}
+    #index,#ghost{display:none}
+    #pwrap{position:relative;left:auto;top:auto;transform:none;width:100%;height:auto;z-index:1}
+    #details{position:relative;left:auto;top:auto;transform:none;width:100%;margin-top:28px}
+  }
+</style>
+</head>
+<body>
+<div id="ticker"><div id="tickRow" class="mono"></div></div>
+<header>
+  <nav class="nav mono"><div class="grid"><b></b><b></b><b></b><b></b></div><span>Kulit</span><span>Bibir</span><span>Ritual</span><span>Jurnal</span></nav>
+  <div class="logo">SERAI<i>.</i></div>
+  <div class="icons">
+    <svg viewBox="0 0 24 24" aria-label="Cari"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    <svg viewBox="0 0 24 24" aria-label="Akaun"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg>
+    <button class="bag" id="bagBtn" aria-label="Beg"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="badge">1</span></button>
+  </div>
+</header>
+
+<main id="stage">
+  <ul id="index" class="mono">
+    <li><span>01</span><span>Pembersih Serai</span></li>
+    <li><span>02</span><span>Toner Embun</span></li>
+    <li class="on"><span>03</span><span>Serum Malam<small id="idxPrice">RM 89.00</small></span></li>
+    <li><span>04</span><span>Cushion Kabus</span></li>
+    <li><span>05</span><span>Lip Tint Senja</span></li>
+  </ul>
+  <div id="ghost" aria-hidden="true"><span id="ghostSizer">Kayu Manis</span><div class="glayer" id="gA"></div><div class="glayer" id="gB"></div></div>
+  <div id="pwrap">
+    <div id="panel">
+      <div class="pcol" id="pc0"></div><div class="pcol" id="pc1"></div>
+      <div id="photo"></div>
+      <div id="cap" class="mono"><span id="capL">Rona 01 / 03</span><span class="serif" id="capR">Mawar</span></div>
+    </div>
+  </div>
+
+  <section id="details">
+    <div class="toprow st"><span class="pill mono"><span>‹</span><span>03 / 05</span><span>›</span></span><span class="circ">×</span></div>
+    <p class="eyebrow mono st">Ritual malam · Serum bertona</p>
+    <h1 class="st"><span id="titleIn">Serum Malam</span></h1>
+    <p id="price" class="mono st">RM 89.00</p>
+    <p class="desc st">Serum ringan bertona dengan minyak serai, bakuchiol dan niasinamid. Kulit tenang, sekata dan berseri menjelang pagi.</p>
+    <hr class="st">
+    <div class="lrow mono st"><span>Rona<b id="shadeLbl"><span></span><span></span></b></span><a href="#" onclick="return false">Panduan rona</a></div>
+    <div id="shades" class="st"></div>
+    <div class="lrow mono st"><span>Saiz<b id="sizeLbl"><span>30ml</span></b></span></div>
+    <div class="st"><div id="sizes"><div id="slider"></div><button class="sz" data-h="size0" data-size="0">30ml</button><button class="sz" data-h="size1" data-size="1">50ml</button></div></div>
+    <p class="note mono st">Botol kaca bertitis · tahan 8–10 minggu</p>
+    <div class="st"><button id="cta" data-h="cta"><span class="fill"></span><span class="rip"></span>
+      <span class="in mono"><span class="lbl"><span id="lblA">Tambah ke beg · 30ml</span><span id="lblB">Dalam beg ✓</span></span><span class="amt"><span id="ctaAmt">RM 89.00</span><span id="ctaArrow">→</span></span></span></button></div>
+    <p class="meta mono st">Bahan &amp; cara guna</p>
+  </section>
+</main>
+
+<div id="veil"></div>
+<aside id="drawer" aria-label="Beg">
+  <div class="dr dhead"><h3>Beg anda <span>(1)</span></h3><button class="circ" id="dClose" data-h="dclose" aria-label="Tutup">×</button></div>
+  <div class="dr di"><p class="ship mono">Penghantaran percuma dibuka ✓</p><div class="bar"><i id="barFill"></i></div></div>
+  <div class="dr di"><div class="item"><img class="th" id="dThumb" alt=""><div><p class="nm">Serum Malam</p><p class="sub" id="dSub">Rona: Mawar · 30ml</p><span class="qty"><span>−</span><span>1</span><span>+</span></span></div><span class="pr" id="dPrice">RM 89.00</span></div></div>
+  <div class="dr di"><p class="pair mono">Padankan dengan</p>
+    <div class="ucard"><img src="img/04.jpg" alt=""><div><p class="nm" style="font-weight:600;font-size:13px">Set Ritual Malam</p><div class="sel">Lengkap / 4 item ⌄</div><p style="font-size:12px">RM 149.00</p></div><span class="add">Tambah</span></div>
+    <div class="dots"><i></i><i></i><i></i><i></i></div></div>
+  <div class="dr dfoot di"><div class="subt"><span>Subjumlah</span><span id="dTotal">RM 89.00 MYR</span></div><p class="small">Cukai dan penghantaran dikira semasa pembayaran.</p>
+    <button id="checkout" data-h="checkout" class="mono"><span>Bayar dengan selamat</span><span id="coArrow">→</span></button><a class="keep mono" href="#" id="keep" data-h="keep">Teruskan membeli-belah</a></div>
+</aside>
+
+<svg id="cursor" width="28" height="28" viewBox="0 0 28 28"><path d="M4 3v19.5l5.2-4.9 3.7 8 3.3-1.5-3.7-7.9h7.2z" fill="#111" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg>
+<div id="clickRing"></div>
+
+<script>
+(() => {
+  const SHADES = [
+    { name: 'Mawar', img: 'img/01.jpg', panel: '#D7B0A7', dot: '#9C4A55' },
+    { name: 'Madu', img: 'img/02.jpg', panel: '#E0BD88', dot: '#C0812F' },
+    { name: 'Kayu Manis', img: 'img/03.jpg', panel: '#B88565', dot: '#77422A' },
+  ];
+  const SIZES = [{ ml: '30ml', price: 89 }, { ml: '50ml', price: 129 }];
+  const TICK = ['Penghantaran percuma atas RM120', 'Serum Malam kini dalam 3 rona', 'Dibuat di Kuala Lumpur', 'Sertai senarai tetamu', 'Bebas kekejaman · halal'];
+  const $ = id => document.getElementById(id), body = document.body;
+  const CAPTURE = /[?&]capture/.test(location.search);
+  if (CAPTURE) body.classList.add('cap');
+
+  // ---------- math
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const seg = (t, t0, d) => clamp((t - t0) / d, 0, 1);
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const easeIO = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const easeOut = k => 1 - Math.pow(1 - k, 3);
+  const expo = k => k >= 1 ? 1 : 1 - Math.pow(2, -10 * k);
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, k) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], k))).join(',')})`; };
+  const rm = v => 'RM ' + v.toFixed(2);
+  // press micro-feedback: quick dip then damped rebound
+  const press = (t, t0, amp) => { const u = t - t0; if (t0 == null || u < 0) return 1; if (u < .08) return 1 - amp * easeOut(u / .08); return 1 - amp * Math.exp(-(u - .08) * 13) * Math.cos((u - .08) * 26); };
+
+  // ---------- build
+  $('tickRow').innerHTML = [0, 1].map(() => TICK.map(s => `<span>${s}</span><i></i>`).join('')).join('');
+  const photos = SHADES.map(s => { const im = new Image(); im.src = s.img; im.alt = 'Serum Malam — ' + s.name; im.draggable = false; $('photo').appendChild(im); return im; });
+  const shadeBtns = SHADES.map((s, i) => {
+    const b = document.createElement('button'); b.className = 'sh'; b.dataset.h = 'shade' + i; b.dataset.shade = i; b.setAttribute('aria-label', 'Rona ' + s.name);
+    b.innerHTML = `<span class="hring"></span><span class="ring"></span><span class="dot" style="background:${s.dot}"></span><span class="tip mono">${s.name}</span>`;
+    $('shades').appendChild(b); return b;
+  });
+  const szBtns = [...document.querySelectorAll('.sz')];
+  const stEls = [...document.querySelectorAll('#details .st')];
+  const idxEls = [...document.querySelectorAll('#index li')];
+  const dEls = [...document.querySelectorAll('#drawer .di')];
+  const HKEYS = ['shade0', 'shade1', 'shade2', 'size0', 'size1', 'cta', 'checkout', 'dclose', 'keep'];
+
+  // ---------- clock
+  let vnow = 0;
+  const nowS = () => CAPTURE ? vnow : performance.now() / 1000;
+
+  // ---------- state
+  let T0, shade, shadeFrom, shadeT, size, sizeFrom, sizeT, added, addT, ripX, ripY;
+  let drawerTarget, drawerOpenT, dr, slider, hv, hoverKey, pressT, curX, curY, tickW = 1000;
+  function initState(t) {
+    T0 = t; shade = 0; shadeFrom = -1; shadeT = t + .45; size = 0; sizeFrom = 0; sizeT = -1e9; added = false; addT = null; ripX = ripY = 0;
+    drawerTarget = 0; drawerOpenT = null; dr = { x: 0, v: 0 }; const g0 = szGeom(0); slider = { x: g0.x, v: 0, w: g0.w, wv: 0 }; hv = {}; HKEYS.forEach(k => hv[k] = 0); hoverKey = ''; pressT = {};
+    curX = innerWidth * .93; curY = innerHeight * 1.06;
+  }
+
+  // ---------- actions
+  function setShade(i, t) { if (i === shade) { pressT['shade' + i] = t; return; } shadeFrom = shade; shade = i; shadeT = t; pressT['shade' + i] = t; }
+  function setSize(i, t) { pressT['size' + i] = t; if (i === size) return; sizeFrom = size; size = i; sizeT = t; }
+  function addToBag(t, x, y) {
+    pressT.cta = t; const r = $('cta').getBoundingClientRect(); ripX = x - r.left; ripY = y - r.top;
+    if (!added) { added = true; addT = t; }
+    drawerOpenT = t + .42;
+  }
+  function closeDrawer(t) { drawerTarget = 0; drawerOpenT = null; }
+
+  function szGeom(i) { const b = szBtns[i]; return { x: b.offsetLeft, w: b.offsetWidth }; }
+
+  // ---------- simulation step (fixed dt in capture; sub-stepped in live mode)
+  function tick(t, dt) {
+    if (drawerOpenT != null && t >= drawerOpenT) { drawerTarget = 1; drawerOpenT = null; }
+    // drawer spring (ζ≈0.68: a visible ~4% overshoot, settles in ~0.7s)
+    const K = 230, C = 20.5;
+    dr.v += (K * (drawerTarget - dr.x) - C * dr.v) * dt; dr.x += dr.v * dt;
+    // size slider spring
+    const g = szGeom(size);
+    slider.v += (300 * (g.x - slider.x) - 26 * slider.v) * dt; slider.x += slider.v * dt;
+    slider.wv += (300 * (g.w - slider.w) - 26 * slider.wv) * dt; slider.w += slider.wv * dt;
+    // hover amounts follow the pointer
+    const el = document.elementFromPoint(curX, curY);
+    const h = el && el.closest('[data-h]'); hoverKey = h ? h.dataset.h : '';
+    const a = 1 - Math.exp(-dt * 16);
+    HKEYS.forEach(k => hv[k] += ((hoverKey === k ? 1 : 0) - hv[k]) * a);
+  }
+
+  // ---------- render (pure function of state + t)
+  let shownGhost = '', shownLbl = '';
+  function letters(el, s) { el.innerHTML = s.split('').map(c => `<span>${c === ' ' ? ' ' : c}</span>`).join(''); }
+  function render(t) {
+    const ti = t - T0, W = innerWidth;
+    // ticker + header intro
+    $('tickRow').style.transform = `translateX(${(-((ti * 42) % tickW)).toFixed(1)}px)`;
+    const hk = easeOut(seg(ti, .05, .6));
+    document.querySelector('header').style.opacity = hk.toFixed(3);
+    document.querySelector('header').style.transform = `translateY(${((1 - hk) * -10).toFixed(1)}px)`;
+    idxEls.forEach((li, i) => { const k = easeOut(seg(ti, .55 + i * .05, .55)); li.style.opacity = k.toFixed(3); li.style.transform = `translateX(${((1 - k) * -14).toFixed(1)}px)`; });
+
+    // panel wipe-in (intro) + colour panel wipe on shade change
+    const pin = easeIO(seg(ti, .1, .95));
+    $('panel').style.clipPath = `inset(${((1 - pin) * 100).toFixed(2)}% 0 0 0)`;
+    const sk = shadeFrom < 0 ? 1 : easeIO(seg(t, shadeT, .85));
+    $('pc0').style.background = SHADES[shadeFrom < 0 ? shade : shadeFrom].panel;
+    $('pc1').style.background = SHADES[shade].panel;
+    $('pc1').style.clipPath = `inset(${((1 - sk) * 100).toFixed(2)}% 0 0 0)`;
+    // photo crossfade: incoming layer rises from blur + slight zoom, outgoing drifts back underneath
+    const introZoom = 1 + .16 * (1 - expo(seg(ti, .1, 1.6)));
+    photos.forEach((im, i) => {
+      let op = 0, sc = 1, bl = 0, z = 0;
+      if (i === shade) {
+        const k = shadeFrom < 0 ? 1 : easeOut(seg(t, shadeT + .1, .7));
+        const zk = shadeFrom < 0 ? 1 : expo(seg(t, shadeT + .05, 1.3));
+        op = k; sc = (1.07 - .07 * zk) * introZoom; bl = 7 * (1 - k); z = 2;
+      } else if (i === shadeFrom && t < shadeT + .85) {
+        const k = seg(t, shadeT, .85); op = 1; sc = 1 + .035 * easeOut(k); z = 1;
+      }
+      im.style.opacity = op.toFixed(3); im.style.zIndex = z;
+      im.style.transform = `scale(${sc.toFixed(4)})`;
+      im.style.filter = bl > .05 ? `blur(${bl.toFixed(2)}px)` : 'none';
+    });
+    $('capL').textContent = `Rona 0${shade + 1} / 03`; $('capR').textContent = SHADES[shade].name;
+    $('cap').style.opacity = easeOut(seg(ti, .7, .5)).toFixed(3);
+
+    // ghost word behind panel + shade label in details: letters swap (out up, in from below)
+    const gk = SHADES[shade].name + '|' + (shadeFrom < 0 ? '' : SHADES[shadeFrom].name);
+    if (gk !== shownGhost) { shownGhost = gk; letters($('gB'), SHADES[shade].name); letters($('gA'), shadeFrom < 0 ? '' : SHADES[shadeFrom].name); }
+    const g0 = shadeFrom < 0 ? Math.max(shadeT, T0 + .45) : shadeT;
+    [...$('gA').children].forEach((s, i) => { const k = easeIO(seg(t, g0 + i * .025, .55)); s.style.transform = `translateY(${(-35 * k).toFixed(1)}%)`; s.style.opacity = (1 - k).toFixed(3); });
+    [...$('gB').children].forEach((s, i) => { const k = easeOut(seg(t, g0 + .18 + i * .035, .8)); s.style.transform = `translateY(${(45 * (1 - k)).toFixed(1)}%)`; s.style.opacity = k.toFixed(3); });
+    const lk = shade + '|' + shadeFrom;
+    const [la, lb] = $('shadeLbl').children;
+    if (lk !== shownLbl) { shownLbl = lk; la.textContent = shadeFrom < 0 ? '' : SHADES[shadeFrom].name; lb.textContent = SHADES[shade].name; $('shadeLbl').style.width = Math.max(la.offsetWidth, lb.offsetWidth) + 'px'; }
+    const lkk = shadeFrom < 0 ? 1 : easeIO(seg(t, shadeT, .5));
+    la.style.transform = `translateY(${(-100 * lkk).toFixed(1)}%)`; lb.style.transform = `translateY(${(100 * (1 - lkk)).toFixed(1)}%)`;
+
+    // details stagger in
+    stEls.forEach((el, i) => { const k = easeOut(seg(ti, .35 + i * .045, .65)); el.style.opacity = k.toFixed(3); el.style.transform = `translateY(${((1 - k) * 18).toFixed(1)}px)`; });
+    $('titleIn').style.transform = `translateY(${((1 - expo(seg(ti, .4, 1.0))) * 105).toFixed(1)}%)`;
+
+    // shade swatches: selected ring grows in, hover ring + tooltip, press dip
+    shadeBtns.forEach((b, i) => {
+      const [hring, ring, dot, tip] = b.children;
+      const on = i === shade ? (shadeFrom < 0 ? 1 : easeOut(seg(t, shadeT, .45))) : (i === shadeFrom ? 1 - easeOut(seg(t, shadeT, .3)) : 0);
+      ring.style.opacity = on.toFixed(3); ring.style.transform = `scale(${(.7 + .3 * on).toFixed(3)})`;
+      const h = hv['shade' + i];
+      hring.style.transform = `scale(${(1 + .14 * h).toFixed(3)})`; hring.style.opacity = (h * (1 - on)).toFixed(3);
+      dot.style.transform = `scale(${(press(t, pressT['shade' + i], .22) * (1 + .06 * h)).toFixed(4)})`;
+      tip.style.opacity = h.toFixed(3); tip.style.transform = `translate(-50%,${((1 - h) * -5).toFixed(1)}px)`;
+    });
+
+    // size segmented control: spring slider, label colour follows overlap
+    $('slider').style.transform = `translateX(${slider.x.toFixed(2)}px)`; $('slider').style.width = slider.w.toFixed(2) + 'px';
+    szBtns.forEach((b, i) => {
+      const g = szGeom(i), ov = clamp(1 - Math.abs(slider.x - g.x) / g.w, 0, 1);
+      b.style.color = mix('#1A1A1A', '#F2EDE4', ov);
+      b.style.transform = `scale(${press(t, pressT['size' + i], .08).toFixed(4)})`;
+      b.style.background = i !== size ? `rgba(26,26,26,${(.06 * hv['size' + i]).toFixed(3)})` : 'transparent';
+    });
+    $('sizeLbl').firstChild.textContent = SIZES[size].ml;
+
+    // price roll
+    const pk = easeOut(seg(t, sizeT, .55)), price = lerp(SIZES[sizeFrom].price, SIZES[size].price, pk);
+    const priceTxt = rm(Math.round(price));
+    $('price').textContent = priceTxt; $('idxPrice').textContent = priceTxt; $('ctaAmt').textContent = priceTxt;
+
+    // CTA: hover lift + arrow, press dip, ripple, accent fill sweep, label swap
+    const ch = hv.cta, cta = $('cta');
+    cta.style.background = mix('#1A1A1A', '#000000', ch);
+    cta.style.transform = `scale(${press(t, pressT.cta, .035).toFixed(4)})`;
+    $('ctaArrow').style.transform = `translateX(${(4 * ch).toFixed(2)}px)`;
+    const fillK = added ? easeIO(seg(t, addT + .06, .5)) : 0;
+    cta.querySelector('.fill').style.clipPath = `inset(0 ${((1 - fillK) * 100).toFixed(2)}% 0 0 round 99px)`;
+    const rp = pressT.cta != null ? seg(t, pressT.cta, .6) : 1;
+    const rip = cta.querySelector('.rip');
+    rip.style.left = ripX + 'px'; rip.style.top = ripY + 'px';
+    rip.style.transform = `scale(${(easeOut(rp) * 22).toFixed(2)})`; rip.style.opacity = (rp < 1 ? (1 - rp) : 0).toFixed(3);
+    $('lblA').textContent = `Tambah ke beg · ${SIZES[size].ml}`;
+    const sw = added ? easeIO(seg(t, addT + .18, .45)) : 0;
+    $('lblA').style.transform = `translateY(${(-110 * sw).toFixed(1)}%)`; $('lblB').style.transform = `translateY(${(110 * (1 - sw)).toFixed(1)}%)`;
+
+    // bag badge pop
+    const bk = added ? seg(t, addT + .3, .5) : 0;
+    $('badge').style.transform = `scale(${(bk <= 0 ? 0 : 1 + .35 * Math.exp(-bk * 6) * Math.sin(bk * 9) - (1 - easeOut(Math.min(1, bk * 3)))).toFixed(3)})`;
+
+    // drawer + veil (page dims + blurs; product panel stays sharp above the veil like the reference)
+    const p = dr.x, pv = clamp(p, 0, 1);
+    $('drawer').style.transform = `translateX(${((1 - p) * 100).toFixed(3)}%)`;
+    $('drawer').style.visibility = p < .001 && drawerTarget === 0 ? 'hidden' : 'visible';
+    $('veil').style.background = `rgba(26,26,26,${(.34 * pv).toFixed(3)})`;
+    $('veil').style.backdropFilter = pv > .01 ? `blur(${(5 * pv).toFixed(2)}px)` : 'none';
+    $('veil').classList.toggle('on', drawerTarget === 1);
+    const openedAt = added ? addT + .42 : 1e9;
+    dEls.forEach((el, i) => { const k = drawerTarget ? easeOut(seg(t, openedAt + .2 + i * .07, .55)) : pv; el.style.opacity = k.toFixed(3); el.style.transform = `translateX(${((1 - k) * 26).toFixed(1)}px)`; });
+    $('barFill').style.transform = `scaleX(${(drawerTarget ? easeIO(seg(t, openedAt + .45, .9)) : pv).toFixed(4)})`;
+    if ($('dThumb').getAttribute('src') !== SHADES[shade].img) $('dThumb').src = SHADES[shade].img;
+    $('dSub').textContent = `Rona: ${SHADES[shade].name} · ${SIZES[size].ml}`;
+    $('dPrice').textContent = rm(SIZES[size].price); $('dTotal').textContent = rm(SIZES[size].price) + ' MYR';
+    $('checkout').style.background = mix('#C8452B', '#A9361F', hv.checkout);
+    $('coArrow').style.transform = `translateX(${(5 * hv.checkout).toFixed(2)}px)`;
+  }
+
+  function layout() { tickW = $('tickRow').scrollWidth / 2; }
+
+  // ---------- live mode
+  if (!CAPTURE) {
+    initState(performance.now() / 1000);
+    addEventListener('pointermove', e => { curX = e.clientX; curY = e.clientY; });
+    document.addEventListener('click', e => {
+      const t = nowS(), b = e.target.closest('[data-shade],[data-size],#cta,#dClose,#keep,#veil,#bagBtn');
+      if (!b) return;
+      if (b.dataset.shade != null) setShade(+b.dataset.shade, t);
+      else if (b.dataset.size != null) setSize(+b.dataset.size, t);
+      else if (b.id === 'cta') addToBag(t, e.clientX, e.clientY);
+      else if (b.id === 'bagBtn') { if (added) drawerTarget = 1; }
+      else { e.preventDefault(); closeDrawer(t); }
+    });
+    addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(nowS()); });
+    addEventListener('resize', layout);
+    let prev = performance.now() / 1000;
+    const loop = () => {
+      const t = performance.now() / 1000; let dt = Math.min(.1, t - prev); prev = t;
+      while (dt > 1e-6) { const h = Math.min(dt, 1 / 240); tick(t - dt + h, h); dt -= h; }
+      render(t); requestAnimationFrame(loop);
+    };
+    document.fonts.ready.then(() => { layout(); slider.x = szGeom(0).x; slider.w = szGeom(0).w; });
+    layout(); requestAnimationFrame(loop);
+  }
+
+  // ---------- ?capture : deterministic 10s timeline driven by window.seek(t)
+  if (CAPTURE) {
+    const STEP = 1 / 240;
+    const ctr = (el, fx = .5, fy = .5) => () => { const r = el.getBoundingClientRect(); return [r.left + r.width * fx, r.top + r.height * fy]; };
+    const GLIDES = [
+      { s0: .75, s1: 1.75, to: ctr(shadeBtns[1]) },                 // hover Madu
+      { s0: 2.45, s1: 3.05, to: ctr(shadeBtns[2]) },                // hover Kayu Manis
+      { s0: 3.75, s1: 4.5, to: ctr(szBtns[1]) },                    // 50ml
+      { s0: 5.2, s1: 6.05, to: ctr($('cta'), .63, .55) },           // Tambah ke beg
+      { s0: 8.05, s1: 9.0, to: ctr($('checkout'), .56, .55) },      // into the drawer, rest on checkout
+    ];
+    const EVENTS = [
+      { t: 2.0, fn: t => setShade(1, t) },
+      { t: 3.35, fn: t => setShade(2, t) },
+      { t: 4.8, fn: t => setSize(1, t) },
+      { t: 6.45, fn: t => addToBag(t, curX, curY) },
+    ];
+    const CLICKS = EVENTS.map(e => e.t);
+    let gl, ev, inited = false;
+    function reset() {
+      vnow = 0; initState(0); layout();
+      const g = szGeom(0); slider.x = g.x; slider.w = g.w;
+      gl = GLIDES.map(() => null); ev = 0; shownGhost = shownLbl = '';
+      render(0); tick(0, 0);
+    }
+    function step() {
+      vnow = Math.round((vnow + STEP) * 240) / 240;
+      GLIDES.forEach((g, k) => {
+        if (vnow < g.s0 - 1e-9) return;
+        if (!gl[k]) gl[k] = { x0: curX, y0: curY, done: false };
+        if (gl[k].done) return;
+        const u = seg(vnow, g.s0, g.s1 - g.s0), e = easeIO(u), [tx, ty] = g.to();
+        // slight arc so paths read as a hand, not a ruler
+        const nx = -(ty - gl[k].y0), ny = tx - gl[k].x0, nl = Math.hypot(nx, ny) || 1, bow = Math.sin(Math.PI * e) * Math.min(40, nl * .08);
+        curX = lerp(gl[k].x0, tx, e) + nx / nl * bow; curY = lerp(gl[k].y0, ty, e) + ny / nl * bow;
+        if (u >= 1) gl[k].done = true;
+      });
+      while (ev < EVENTS.length && EVENTS[ev].t <= vnow + 1e-9) EVENTS[ev++].fn(vnow);
+      tick(vnow, STEP);
+    }
+    function drawCursor() {
+      let sc = 1, ring = null;
+      for (const c of CLICKS) { if (vnow >= c && vnow < c + .22) sc = 1 - .14 * Math.sin(Math.PI * (vnow - c) / .22); if (vnow >= c && vnow < c + .5) ring = vnow - c; }
+      $('cursor').style.transform = `translate(${(curX - 4).toFixed(2)}px,${(curY - 3).toFixed(2)}px) scale(${sc.toFixed(3)})`;
+      $('cursor').style.transformOrigin = '4px 3px';
+      const cr = $('clickRing');
+      if (ring == null) cr.style.opacity = 0;
+      else { const k = ring / .5; cr.style.opacity = (.55 * (1 - k)).toFixed(3); cr.style.transform = `translate(${curX.toFixed(1)}px,${curY.toFixed(1)}px) scale(${(.4 + .9 * easeOut(k)).toFixed(3)})`; }
+    }
+    const raf2 = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    window.seek = async function (t) {
+      if (!inited) { await document.fonts.ready; await Promise.all(photos.map(i => i.decode().catch(() => {}))); }
+      const target = Math.round(t * 240) / 240;
+      if (!inited || target < vnow - 1e-9) { reset(); inited = true; }
+      // hover hit-tests read the rendered DOM, so catch-up renders on every 1/60 s boundary exactly like
+      // frame-by-frame capture does: seek(t) gives the same pixels whatever was seeked before
+      while (vnow < target - 1e-9) { step(); if (Math.round(vnow * 240) % 4 === 0 && vnow < target - 1e-9) render(vnow); }
+      render(vnow); drawCursor();
+      await Promise.all([...document.images].filter(i => i.getAttribute('src')).map(i => i.decode().catch(() => {})));
+      await raf2();
+      return { t: vnow, shade: SHADES[shade].name, size: SIZES[size].ml, added, drawer: +dr.x.toFixed(3), hover: hoverKey };
+    };
+    window.DURATION = 10;
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+[
+ {
+  "path": "media/pasar/01.jpg",
+  "subject": "Chestnut",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Chestnut%201/0_100.jpg",
+  "md5": "4baa9543c98eb08154d6c87068bc7154"
+ },
+ {
+  "path": "media/pasar/02.jpg",
+  "subject": "Dates",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Dates%201/0_100.jpg",
+  "md5": "bb14d7f61f04fe1f871e86f3a2de21d1"
+ },
+ {
+  "path": "media/pasar/03.jpg",
+  "subject": "Hazelnut",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Hazelnut%201/0_100.jpg",
+  "md5": "2a58d0c9b7d2cb573a2c4df7651b0754"
+ },
+ {
+  "path": "media/pasar/04.jpg",
+  "subject": "Nut Pecan",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Nut%20Pecan%201/0_100.jpg",
+  "md5": "85be0afc2a885b1616545a1e9c758bf1"
+ },
+ {
+  "path": "media/pasar/06.jpg",
+  "subject": "Walnut",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Walnut%201/0_100.jpg",
+  "md5": "2791d1183ed805dd975e24e378728927"
+ },
+ {
+  "path": "media/pasar/08.jpg",
+  "subject": "Lychee",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Lychee%201/0_100.jpg",
+  "md5": "16feb921a142a29896ccb774c50792d5"
+ },
+ {
+  "path": "media/pasar/10.jpg",
+  "subject": "Banana",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Banana%201/0_100.jpg",
+  "md5": "57388ce74ad2ef2d5cea9eec50af856f"
+ },
+ {
+  "path": "media/pasar/11.jpg",
+  "subject": "Banana Lady Finger",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Banana%20Lady%20Finger%201/0_100.jpg",
+  "md5": "a992c4fe75cccad1bc7ca7ece7730365"
+ },
+ {
+  "path": "media/pasar/12.jpg",
+  "subject": "Mango",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Mango%201/r_0_100.jpg",
+  "md5": "c1e28dd321ad1a9cb7da0a9ccb4341c6"
+ },
+ {
+  "path": "media/pasar/13.jpg",
+  "subject": "Mango Red",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Mango%20Red%201/r_0_100.jpg",
+  "md5": "bcc3bb976f21d53df3c828d338abae81"
+ },
+ {
+  "path": "media/pasar/14.jpg",
+  "subject": "Rambutan",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Rambutan%201/0_100.jpg",
+  "md5": "33428cae56e66d213c5f506fee1d4e67"
+ },
+ {
+  "path": "media/pasar/15.jpg",
+  "subject": "Mangostan",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Mangostan%201/0_100.jpg",
+  "md5": "05941b02cdef929537e99ecb301312fb"
+ },
+ {
+  "path": "media/pasar/16.jpg",
+  "subject": "Salak",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Salak%201/0_100.jpg",
+  "md5": "fde376fb1fd417d6dd3a63e5dd22449a"
+ },
+ {
+  "path": "media/pasar/17.jpg",
+  "subject": "Papaya",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Papaya%201/0_100.jpg",
+  "md5": "5be1e2aa2c9ff2cca0acafe884cae585"
+ },
+ {
+  "path": "media/pasar/18.jpg",
+  "subject": "Pineapple",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Pineapple%201/0_100.jpg",
+  "md5": "03c516399dbb83663eeca56f43bdecb4"
+ },
+ {
+  "path": "media/pasar/19.jpg",
+  "subject": "Carambola",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Carambola%201/0_100.jpg",
+  "md5": "450454c31f531ef9e207b2f94262bd14"
+ },
+ {
+  "path": "media/pasar/20.jpg",
+  "subject": "Pitahaya Red",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Pitahaya%20Red%201/r_0_100.jpg",
+  "md5": "52564180f02b025f7dcc144a850a74a0"
+ },
+ {
+  "path": "media/pasar/21.jpg",
+  "subject": "Guava",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Guava%201/0_100.jpg",
+  "md5": "e31ab4d956542746aea2cb8adde16f5b"
+ },
+ {
+  "path": "media/pasar/22.jpg",
+  "subject": "Cocos",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Cocos%201/r_0_100.jpg",
+  "md5": "069863d12bf4b04a27b8a0485cfdc760"
+ },
+ {
+  "path": "media/pasar/23.jpg",
+  "subject": "Avocado",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Avocado%201/0_100.jpg",
+  "md5": "629cb1cd9decde37f7d928310d2fc2ea"
+ },
+ {
+  "path": "media/pasar/25.jpg",
+  "subject": "Passion Fruit",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Passion%20Fruit%201/0_100.jpg",
+  "md5": "df0e4d6234c5fb2cbcbae216779f93dd"
+ },
+ {
+  "path": "media/pasar/26.jpg",
+  "subject": "Maracuja",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Maracuja%201/r_0_100.jpg",
+  "md5": "673f1c09262f0ace08bae021bbcd6942"
+ },
+ {
+  "path": "media/pasar/28.jpg",
+  "subject": "Granadilla",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Granadilla%201/0_100.jpg",
+  "md5": "7fb316f3aefa2246e3f6b7d2264c0598"
+ },
+ {
+  "path": "media/pasar/29.jpg",
+  "subject": "Cactus fruit",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Cactus%20fruit%201/0_100.jpg",
+  "md5": "cd2f1577fd81756d6832909dd74eebc1"
+ },
+ {
+  "path": "media/pasar/30.jpg",
+  "subject": "Orange",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Orange%201/0_100.jpg",
+  "md5": "1597189879435f2af5a9a38cd70c0764"
+ },
+ {
+  "path": "media/pasar/31.jpg",
+  "subject": "Limes",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Limes%201/0_100.jpg",
+  "md5": "4bbbb3ca5a394dd46b7d91cb2c17da7a"
+ },
+ {
+  "path": "media/pasar/32.jpg",
+  "subject": "Lemon",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Lemon%201/0_100.jpg",
+  "md5": "6c5734b07bedbb5aa2049182b5302260"
+ },
+ {
+  "path": "media/pasar/33.jpg",
+  "subject": "Kumquats",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Kumquats%201/10_100.jpg",
+  "md5": "5025afc0faa85a3686b99c0ffddd0b08"
+ },
+ {
+  "path": "media/pasar/34.jpg",
+  "subject": "Clementine",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Clementine%201/r_0_100.jpg",
+  "md5": "2b2bdeb48680347106e2f0e3e2ae8104"
+ },
+ {
+  "path": "media/pasar/35.jpg",
+  "subject": "Grapefruit Pink",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Grapefruit%20Pink%201/0_100.jpg",
+  "md5": "54ea8106a46dfac28127da4418516308"
+ },
+ {
+  "path": "media/pasar/36.jpg",
+  "subject": "Mandarine",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Mandarine%201/0_100.jpg",
+  "md5": "4dfd910acdab552010a0046397bd8a93"
+ },
+ {
+  "path": "media/pasar/37.jpg",
+  "subject": "Pomelo Sweetie",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Pomelo%20Sweetie%201/0_100.jpg",
+  "md5": "c8e29b8f1b8319db8961a06369e07eac"
+ },
+ {
+  "path": "media/pasar/38.jpg",
+  "subject": "Tangelo",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Tangelo%201/0_100.jpg",
+  "md5": "46d4149745e6c9f72d2b28901ac11549"
+ },
+ {
+  "path": "media/pasar/39.jpg",
+  "subject": "Kaki",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Kaki%201/r_0_100.jpg",
+  "md5": "e99fe09bb96b9085f5d7d7ff21409111"
+ },
+ {
+  "path": "media/pasar/40.jpg",
+  "subject": "Eggplant",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Eggplant%201/0_100.jpg",
+  "md5": "241208b96cbdee9ff3b7b53c3d18b977"
+ },
+ {
+  "path": "media/pasar/44.jpg",
+  "subject": "Pepper Red",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Pepper%20Red%201/r_0_100.jpg",
+  "md5": "9800068e7317e89b3b43ab030908c4b1"
+ },
+ {
+  "path": "media/pasar/45.jpg",
+  "subject": "Pepper Green",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Pepper%20Green%201/0_100.jpg",
+  "md5": "27bdd9a04548882421fde260ab5d87a7"
+ },
+ {
+  "path": "media/pasar/46.jpg",
+  "subject": "Pepper Yellow",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Pepper%20Yellow%201/0_100.jpg",
+  "md5": "7a088738b841f912ebfeff2489a080c7"
+ },
+ {
+  "path": "media/pasar/48.jpg",
+  "subject": "Corn",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Corn%201/0_100.jpg",
+  "md5": "0b2a2f40a21c788e2a6d3736bb969ae4"
+ },
+ {
+  "path": "media/pasar/49.jpg",
+  "subject": "Corn Husk",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Corn%20Husk%201/r_0_100.jpg",
+  "md5": "79ce319a092e57dfe89ea033baa78017"
+ },
+ {
+  "path": "media/pasar/50.jpg",
+  "subject": "Ginger",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Ginger%201/r_0_100.jpg",
+  "md5": "c34f7b4da371db2ead56957b2cfc2ef7"
+ },
+ {
+  "path": "media/pasar/52.jpg",
+  "subject": "Onion Red",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Onion%20Red%201/r_0_100.jpg",
+  "md5": "f59dc1803ca270a5f76e750f44188a01"
+ },
+ {
+  "path": "media/pasar/53.jpg",
+  "subject": "Onion White",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Onion%20White%201/0_100.jpg",
+  "md5": "599209b239d02b91a27b333674019c30"
+ },
+ {
+  "path": "media/pasar/54.jpg",
+  "subject": "Potato Sweet",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Potato%20Sweet%201/0_100.jpg",
+  "md5": "9acaf4af5d4411dab3efbf2033c34d10"
+ },
+ {
+  "path": "media/pasar/55.jpg",
+  "subject": "Potato Red",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Potato%20Red%201/0_100.jpg",
+  "md5": "2d9dce970e804f240a3ec112d62a64dd"
+ },
+ {
+  "path": "media/pasar/56.jpg",
+  "subject": "Beetroot",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Beetroot%201/0_100.jpg",
+  "md5": "adfc952b0e25e90bb0bb02f08edca9f1"
+ },
+ {
+  "path": "media/pasar/57.jpg",
+  "subject": "Cauliflower",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Cauliflower%201/0_100.jpg",
+  "md5": "c927344d1213a705e5f7adf2e1b6b308"
+ },
+ {
+  "path": "media/pasar/60.jpg",
+  "subject": "Strawberry",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Strawberry%201/0_100.jpg",
+  "md5": "c37de368e6f5cf6b00eaba5d7b74cf2c"
+ },
+ {
+  "path": "media/pasar/62.jpg",
+  "subject": "Blueberry",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Blueberry%201/0_100.jpg",
+  "md5": "b058244f439a2572905b052fdf2fde0c"
+ },
+ {
+  "path": "media/pasar/63.jpg",
+  "subject": "Cherry",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Cherry%201/0_100.jpg",
+  "md5": "daffb3e4c664a8a4c30f38e0c6ac2396"
+ },
+ {
+  "path": "media/pasar/64.jpg",
+  "subject": "Grape Blue",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Grape%20Blue%201/0_100.jpg",
+  "md5": "ca3c7e72a68e0a715d3bdbdcd03cd801"
+ },
+ {
+  "path": "media/pasar/65.jpg",
+  "subject": "Fig",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Fig%201/0_100.jpg",
+  "md5": "3879975ba59fd1276fd16ed7bef3167a"
+ },
+ {
+  "path": "media/pasar/66.jpg",
+  "subject": "Pomegranate",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Pomegranate%201/0_100.jpg",
+  "md5": "547ce7f804ff4d11b86f59e551f3c65c"
+ },
+ {
+  "path": "media/pasar/67.jpg",
+  "subject": "Tomato Heart",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Tomato%20Heart%201/r_0_100.jpg",
+  "md5": "f3b73adbb8168f541c241dd76ea60206"
+ },
+ {
+  "path": "media/pasar/68.jpg",
+  "subject": "Pear",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Pear%201/0_100.jpg",
+  "md5": "5733ff0f2be2975a3833513ed72e90a1"
+ },
+ {
+  "path": "media/pasar/69.jpg",
+  "subject": "Apricot",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Apricot%201/0_100.jpg",
+  "md5": "56571fe231fe9cde4f658ad586196e84"
+ },
+ {
+  "path": "media/pasar/70.jpg",
+  "subject": "Peach",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Peach%201/0_100.jpg",
+  "md5": "33813388535f6b6dba07859aee7a051a"
+ },
+ {
+  "path": "media/pasar/71.jpg",
+  "subject": "Plum",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Plum%201/0_100.jpg",
+  "md5": "e93b45f799d68e7f030689795791cb00"
+ },
+ {
+  "path": "media/pasar/72.jpg",
+  "subject": "Kiwi",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Kiwi%201/0_100.jpg",
+  "md5": "564de66f25343e120ebbe7f3f9d71918"
+ },
+ {
+  "path": "media/pasar/73.jpg",
+  "subject": "Melon Piel de Sapo",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Melon%20Piel%20de%20Sapo%201/10_100.jpg",
+  "md5": "ef850c9d0f9638aca57f6ba81791e81d"
+ },
+ {
+  "path": "media/pasar/74.jpg",
+  "subject": "Watermelon",
+  "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/main/Training/Watermelon%201/0_100.jpg",
+  "md5": "b2f5b49126e340c87cd54408b128c7f6"
+ }
+]

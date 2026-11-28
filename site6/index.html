@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JALANAN — kedai jalanan, Kuala Lumpur</title>
+<!-- site6 / JALANAN (fiksyen). Klon design + motion dari assets/ref-cloud (lihat NOTES.md):
+     grid daftar + garis merah penanda, kad hero 4:3, awan produk (bulatan kelabu + garis rangkaian, hover magnify),
+     panel produk (bulatan hitam "Tambah ke beg" + saiz atas lengkok), poster merah dengan bibir B/W.
+     ?capture + window.seek(t) render mana-mana masa t secara deterministik. -->
+<style>
+  @font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400}
+  @font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500}
+  @font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
+  @font-face{font-family:Inter;src:url(fonts/inter-latin-800-normal.woff2) format('woff2');font-weight:800}
+  @font-face{font-family:JBMono;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2');font-weight:400}
+  @font-face{font-family:JBMono;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2');font-weight:500}
+  @font-face{font-family:InstrSerif;src:url(fonts/instrument-serif-regular.woff2) format('woff2');font-style:normal}
+  @font-face{font-family:InstrSerif;src:url(fonts/instrument-serif-italic.woff2) format('woff2');font-style:italic}
+  @font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-900.woff2) format('woff2');font-weight:900}
+  :root{--bg:#FAFAF8;--ink:#111110;--red:#E63329;--bub:#EFEFEC;--gray:#8C8C87;--line:#E2E2DD;--mute:#B9B9B3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:auto;background:var(--bg)}
+  body{background:var(--bg);color:var(--ink);font:400 13px/1.25 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  img{display:block}
+  .mono{font-family:JBMono,ui-monospace,monospace;letter-spacing:.02em}
+  body.cap *{cursor:none!important}
+
+  /* ---------- registration hairlines (ref: centre top/bottom + edge middle) */
+  .reg{position:fixed;background:#D8D8D3;z-index:40;pointer-events:none}
+  .reg.t{left:50%;top:0;width:1px;height:28px}.reg.b{left:50%;bottom:0;width:1px;height:28px}
+  .reg.l{left:0;top:50%;width:28px;height:1px}.reg.r{right:0;top:50%;width:28px;height:1px}
+
+  /* ---------- nav: mono, centred pills (ref: item/model | all | cart 23) */
+  #nav{position:fixed;left:0;right:0;top:0;height:64px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 28px;pointer-events:none}
+  #nav>*{pointer-events:auto}
+  .brand{display:flex;flex-direction:column;gap:2px}
+  .brand b{font:800 13px/1 Inter;letter-spacing:.14em}
+  .brand span{font-size:12px;color:var(--gray)}
+  .pills{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(239,239,236,.78);backdrop-filter:blur(8px)}
+  .pill{font:500 11px/1 JBMono,monospace;letter-spacing:.04em;text-transform:lowercase;height:26px;padding:0 13px;border-radius:99px;display:flex;align-items:center;color:#3a3a37}
+  a.pill{text-decoration:none}
+  .pill.on{background:var(--ink);color:#fff}
+  .bag{display:flex;align-items:center;gap:5px}
+  .bag .pill{background:var(--ink);color:#fff}
+  .cnt{width:26px;height:26px;border-radius:50%;background:var(--bub);display:grid;place-items:center;font:500 11px/1 JBMono,monospace;color:#333}
+
+  /* ---------- index label (ref: number, red marker line, black title + grey sub) */
+  .lbl{position:absolute;padding-left:7px;white-space:nowrap}
+  .lbl .n{font-size:13px;margin-bottom:20px;display:block}
+  .lbl b{font-weight:500;font-size:13px;display:block}
+  .lbl span{color:var(--gray);font-size:12.5px;display:block;margin-top:1px}
+  .lbl i{position:absolute;left:0;top:-4px;width:1px;height:calc(100% + 6px);background:var(--red);transform-origin:top}
+  .lbl.g i{background:#D8D8D3}
+
+  /* ---------- hero */
+  #hero{position:relative;height:100vh;overflow:hidden}
+  .nums{position:absolute;left:0;right:0;top:20.5vh;height:20px}
+  .nums span{position:absolute;font-size:13px;transform:translateX(7px)}
+  #heroLbl{left:50%;top:20.5vh}
+  #card{position:absolute;left:50%;top:53vh;width:34vw;aspect-ratio:4/3;transform:translate(-50%,-50%);background:#EEEEEB;overflow:hidden}
+  #card .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.06)}
+  #card .ui{position:absolute;font:500 9px/1 Inter;color:#2b2b29}
+  #card .ui.hl::after{content:'';position:absolute;left:-6px;right:-70px;top:-6px;border-top:1px solid rgba(0,0,0,.13)}
+  #card .x{position:absolute;width:26px;height:26px}
+  #card .x::before,#card .x::after{content:'';position:absolute;background:#333;opacity:.7}
+  #card .x::before{left:12.5px;top:0;width:1px;height:26px}#card .x::after{top:12.5px;left:0;height:1px;width:26px}
+  #card .bar{position:absolute;left:0;bottom:21%;width:7%;height:2px;background:#111}
+  .htitle{position:absolute;top:53vh;font:400 8.4vw/.9 InstrSerif,serif;letter-spacing:-.02em;transform:translateY(-50%);white-space:nowrap}
+  .htitle .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .12em}
+  .htitle .w>span{display:inline-block}
+  #hL{right:calc(50% + 17vw + 2.2vw)}#hR{left:calc(50% + 17vw + 2.2vw);font-style:italic}
+  .hsub{position:absolute;font:500 10.5px/1.5 JBMono,monospace;letter-spacing:.06em;text-transform:uppercase;color:#4b4b47}
+  #hsL{right:calc(50% + 17vw + 2.4vw);top:calc(53vh + 5.6vw);text-align:right}
+  #hsR{left:calc(50% + 17vw + 2.4vw);top:calc(53vh + 5.6vw)}
+  #heroNext{left:50%;top:84vh}
+  #heroNext2{left:50%;top:97vh}
+  .scrollhint{position:absolute;left:28px;bottom:26px;font:500 10.5px/1 JBMono,monospace;letter-spacing:.08em;color:#55554f}
+
+  /* ---------- cloud */
+  #cloud{position:relative;height:320vh}
+  .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+  #cloudLbl{left:28px;top:84px}
+  .glass{position:absolute;top:128px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:13px;
+         background:radial-gradient(circle at 70% 35%,#fff 0,#e9e9e6 38%,#d9d9d5 100%)}
+  #gA{left:28px}#gB{left:92px;background:radial-gradient(circle at 30% 60%,#fff 0,#ececea 45%,#dadad6 100%)}
+  .zdots{position:absolute;left:calc(28px + 21px);top:36vh;display:flex;flex-direction:column;gap:9px}
+  .zdots i{width:16px;height:16px;border-radius:50%;background:#E6E6E2;position:relative}
+  .zdots i::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--ink);transform:scale(var(--k,0))}
+  #cloudBox{position:absolute;left:50%;top:54%;width:0;height:0}
+  #links{position:absolute;left:0;top:0;overflow:visible}
+  #links line{stroke:var(--line);stroke-width:1.3;vector-effect:non-scaling-stroke}
+  .it{position:absolute;left:0;top:0;border-radius:50%;cursor:zoom-in;will-change:transform}
+  .it .bub{position:absolute;inset:0;border-radius:50%;background:var(--bub)}
+  .it img{position:absolute;left:13%;top:11%;width:74%;height:74%;border-radius:50%;object-fit:cover;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.12) brightness(1.04)}
+  .it.acc img{filter:saturate(1.15) contrast(1.05)}
+  .it .pr{position:absolute;left:0;right:0;top:86%;text-align:center;font:500 7.5px/1 JBMono,monospace;color:#555;opacity:0}
+  .it .cap{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);white-space:nowrap;text-align:center;font:800 8.5px/1.25 Inter;letter-spacing:.01em;opacity:0;pointer-events:none}
+  .it .cap em{font-style:normal;font-family:JBMono,monospace;font-weight:500;display:block}
+  .chint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font:500 10.5px/1 JBMono,monospace;letter-spacing:.08em;color:#55554f;white-space:nowrap}
+
+  /* ---------- product sheet (spring) */
+  #veil{position:fixed;inset:0;z-index:60;background:rgba(250,250,248,0);pointer-events:none}
+  #veil.on{pointer-events:auto}
+  #sheet{position:fixed;left:2.2vw;right:2.2vw;bottom:0;height:88vh;z-index:61;background:#FDFDFB;border-radius:22px 22px 0 0;
+         box-shadow:0 -1px 0 rgba(0,0,0,.05),0 -30px 80px rgba(0,0,0,.08);transform:translateY(105%);visibility:hidden;overflow:hidden}
+  .sbar{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+  .sbar .mid{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px}
+  .sbar .th{width:30px;height:30px;border-radius:50%;background:var(--bub);overflow:hidden}
+  .sbar .th img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.1)}
+  .pill.gr{background:var(--bub)}
+  #pImgWrap{position:absolute;left:50%;top:52%;width:min(58vh,36vw);aspect-ratio:1;transform:translate(-50%,-50%)}
+  #pImgWrap .bub{position:absolute;inset:0;border-radius:50%;background:var(--bub)}
+  #pImg{position:absolute;left:9%;top:9%;width:82%;height:82%;border-radius:50%;object-fit:cover;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.1) brightness(1.04)}
+  #pInfo{position:absolute;right:calc(50% + min(29vh,18vw) + 3.4vw);top:28%;text-align:right}
+  #pName{font:500 21px/1.2 Inter;letter-spacing:-.01em}
+  #pPrice{font:500 21px/1.2 Inter;margin-top:2px}
+  #pMeta{margin-top:22px;font:400 10.5px/1.75 JBMono,monospace;color:#6b6b66;text-transform:uppercase;letter-spacing:.05em}
+  #approved{position:absolute;left:50%;bottom:4.2%;transform:translateX(-50%);font:500 10px/1 JBMono,monospace;letter-spacing:.14em;color:#3d3d39;white-space:nowrap;display:flex;align-items:center;gap:8px}
+  #approved i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+  #buy{position:absolute;left:calc(50% + min(29vh,18vw) + 4.2vw);top:24%;width:150px;height:150px}
+  #cta{position:absolute;inset:0;border-radius:50%;background:var(--ink);color:#fff;font:500 13.5px/1.2 Inter;overflow:hidden}
+  #cta .rip{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:var(--red);transform:scale(0)}
+  #cta .l{position:absolute;inset:0;display:grid;place-items:center}
+  .sz{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--bub);font:500 10.5px/1 JBMono,monospace;display:grid;place-items:center;text-transform:lowercase}
+  .sz .f{position:absolute;inset:0;border-radius:50%;background:var(--ink);transform:scale(0)}
+  .sz span{position:relative}
+  #szLbl{position:absolute;left:0;top:calc(100% + 62px);font:400 10.5px/1.7 JBMono,monospace;color:#6b6b66;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+  #fly{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--bub);overflow:hidden;z-index:70;pointer-events:none;opacity:0}
+  #fly img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:grayscale(1)}
+
+  /* ---------- red poster */
+  #poster{position:relative;height:260vh}
+  #posterLbl{left:50%;top:7.5vh}
+  #pcard{position:absolute;left:50%;top:53%;width:min(46vw,66vh);aspect-ratio:4/3;transform:translate(-50%,-50%);overflow:hidden;background:var(--red)}
+  .band{position:absolute;left:0;right:0;overflow:hidden}
+  #bTop{top:0;height:40%;background:var(--red)}
+  #bMid{top:40%;height:46%;background:#0c0c0c}
+  #bBot{top:86%;height:14%;background:var(--red)}
+  #lips{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:grayscale(1) contrast(1.85) brightness(1.08)}
+  #bMid::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(0,0,0,.55) 100%)}
+  .ptitle{position:absolute;left:0;right:0;bottom:5%;text-align:center;font:900 calc(min(46vw,66vh) * .092)/.8 Bodoni,serif;color:#140606;letter-spacing:-.01em}
+  .ptitle .ln{display:block;overflow:hidden;padding-top:.06em}
+  .ptitle .ln span{display:inline-block;transform:scaleX(1.32);transform-origin:50% 100%}
+  #emb{position:absolute;left:50%;top:7%;width:7%;transform:translateX(-50%)}
+  .lamp{position:absolute;top:50%;width:calc(min(46vw,66vh)*.045);aspect-ratio:1;border-radius:50%;border:3px solid #ff6b5c;box-shadow:0 0 10px 2px rgba(255,60,40,.7),inset 0 0 6px rgba(255,80,60,.8);transform:translateY(-50%)}
+  .pmono{position:absolute;top:50%;transform:translateY(-50%);font:500 9px/1 JBMono,monospace;letter-spacing:.12em;color:#1a0505}
+  #pcap{left:50%;top:91vh}
+  #psideL,#psideR{position:absolute;top:53%;transform:translateY(-50%);font:500 10.5px/1.6 JBMono,monospace;letter-spacing:.06em;text-transform:uppercase;color:#4b4b47}
+  #psideL{right:calc(50% + min(23vw,33vh) + 4vw);text-align:right}#psideR{left:calc(50% + min(23vw,33vh) + 4vw)}
+
+  /* ---------- footer */
+  #about{position:relative;min-height:100vh;padding:22vh 28px 40px;display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+  #about h2{font:400 5.2vw/.95 InstrSerif,serif;letter-spacing:-.02em}
+  #about h2 em{font-style:italic;color:var(--red)}
+  #about p{font-size:15px;line-height:1.55;max-width:34em;color:#2f2f2c}
+  #about .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;font:400 11px/1.9 JBMono,monospace;text-transform:uppercase;letter-spacing:.05em;color:#55554f}
+  #about .cols b{color:var(--ink);font-weight:500;display:block;margin-bottom:6px}
+  #blob{position:fixed;right:28px;bottom:24px;width:32px;height:32px;z-index:45}
+
+  #cursor{position:fixed;left:0;top:0;z-index:99;pointer-events:none;display:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+  #cursor .zm{opacity:0}
+  #clickRing{position:fixed;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);z-index:98;pointer-events:none;opacity:0;display:none}
+  body.cap #cursor,body.cap #clickRing{display:block}
+</style>
+</head>
+<body>
+<i class="reg t"></i><i class="reg b"></i><i class="reg l"></i><i class="reg r"></i>
+
+<header id="nav">
+  <div class="brand"><b>JALANAN</b><span>kedai jalanan, kuala lumpur</span></div>
+  <nav class="pills" aria-label="Utama"><a class="pill on" href="#cloud">shop</a><a class="pill" href="#poster">koleksi</a><a class="pill" href="#about">tentang</a></nav>
+  <div class="bag"><button class="pill" id="bagBtn">bag</button><span class="cnt" id="navCnt">2</span></div>
+</header>
+
+<section id="hero">
+  <div class="nums" id="nums"><span style="left:calc(50% - 25vw)">00</span><span style="left:50%">01</span><span style="left:calc(50% + 25vw)">02</span><span style="left:calc(50% + 50vw)">03</span></div>
+  <div class="lbl" id="heroLbl"><i></i><span class="n" style="color:var(--ink);font-size:13px;margin-top:0">&nbsp;</span><b>Jaket Ribut KL-01</b><span>teknikal, kalis air, SS26</span></div>
+  <h1 class="htitle" id="hL"><span class="w"><span>Jalanan</span></span></h1>
+  <div class="htitle" id="hR"><span class="w"><span>hujan</span></span></div>
+  <div class="hsub" id="hsL">Koleksi 01 — SS26<br>36 item, dibuat di KL</div>
+  <div class="hsub" id="hsR">Shell 3 lapis · 20k mm<br>RM 489</div>
+  <div id="card">
+    <img class="ph" id="heroImg" src="img/hero.svg" alt="Model memakai jaket teknikal hitam JALANAN">
+    <span class="ui" style="left:3.5%;top:3.2%">Tentang</span>
+    <span class="ui" style="right:6%;top:4%;width:22%;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:5px">Cari</span>
+    <span class="ui hl" style="left:7%;top:41%">Butiran</span>
+    <span class="ui hl" style="right:12%;top:41%">Bahan</span>
+    <i class="x" style="left:66%;top:28%"></i>
+    <i class="bar"></i>
+    <span class="ui" style="left:2%;bottom:11%">S&nbsp;&nbsp;&nbsp;&nbsp;M&nbsp;&nbsp;&nbsp;&nbsp;L&nbsp;&nbsp;&nbsp;&nbsp;XL</span>
+    <span class="ui" style="left:2%;bottom:3.5%">Jaket Ribut · RM 489</span>
+    <span class="ui" style="right:3%;bottom:3.5%">Penghantaran &amp; Pulangan</span>
+  </div>
+  <div class="lbl g" id="heroNext"><i></i><b>Awan Produk</b><span>36 item, skrol untuk zum</span></div>
+  <div class="lbl g" id="heroNext2"><i></i><b>Kempen 03 — Telan Bulat-Bulat</b><span>foto, arah seni, grafik</span></div>
+  <div class="scrollhint">SKROL ↓</div>
+</section>
+
+<section id="cloud">
+  <div class="stage" id="cloudStage">
+    <div class="lbl" id="cloudLbl"><i></i><b>02 — Awan Produk</b><span>36 item, koleksi SS26</span></div>
+    <div class="glass" id="gA">semua</div><div class="glass" id="gB">info</div>
+    <div class="zdots" id="zdots"><i></i><i></i><i></i></div>
+    <div id="cloudBox"><svg id="links" width="1" height="1"></svg></div>
+    <div class="chint" id="chint">KLIK ITEM UNTUK BUKA</div>
+  </div>
+</section>
+
+<section id="poster">
+  <div class="stage" id="posterStage">
+    <div class="lbl" id="posterLbl"><i></i><span class="n">03</span><b>Kempen — Telan Bulat-Bulat</b><span>foto, arah seni, grafik</span></div>
+    <div id="psideL">Kempen 03<br>Malam Jumaat<br>Chow Kit</div>
+    <div id="psideR">Drop 12.12<br>Edisi 300 helai<br>RM 129 — 489</div>
+    <div id="pcard">
+      <div class="band" id="bMid"><img id="lips" src="img/lips.svg" alt="Bibir, close-up hitam putih"></div>
+      <div class="band" id="bTop">
+        <svg id="emb" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 1 38 7v18c0 13-8 21-18 26C10 46 2 38 2 25V7z" fill="#140606"/><path d="M15 14h11v15c0 6-3 9-8 9" fill="none" stroke="#E63329" stroke-width="3.2"/></svg>
+        <div class="ptitle"><span class="ln"><span id="pt1">TELAN</span></span><span class="ln"><span id="pt2">BULAT-BULAT</span></span></div>
+      </div>
+      <div class="band" id="bBot">
+        <i class="lamp" style="left:4%"></i><i class="lamp" style="left:10.5%"></i>
+        <span class="pmono" style="left:50%;transform:translate(-50%,-50%)">JALANAN ✕ MALAM — 03</span>
+        <i class="lamp" style="right:10.5%"></i><i class="lamp" style="right:4%"></i>
+      </div>
+    </div>
+    <div class="lbl g" id="pcap"><i></i><b>Lihat kempen</b><span>12 gambar, 1 filem pendek</span></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>Pakaian untuk <em>jalan</em><br>yang tak pernah tidur.</h2>
+  <div>
+    <p>JALANAN ialah jenama fiksyen dari Kuala Lumpur: jaket teknikal untuk hujan petang, tee berat untuk panas tengah hari, dan seluar kargo untuk komuter malam. Setiap drop dihadkan, dijahit di Shah Alam.</p>
+    <div class="cols"><div><b>Kedai</b>Jalan Tun Perak<br>Selasa — Ahad<br>12:00 — 22:00</div><div><b>Bantuan</b>Penghantaran<br>Pulangan 14 hari<br>Saiz</div><div><b>Ikut</b>Instagram<br>TikTok<br>Senarai tetamu</div></div>
+  </div>
+</section>
+
+<svg id="blob" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c7 0 13 5 13 12 0 4-1 6-3 8 1 3-1 7-5 7-2 0-3-1-5-1-3 1-5 2-8 0-4-2-5-6-4-10C3 9 8 2 16 2z" fill="#111"/><path d="M11 12c2-3 7-3 9 0s-1 7-4 6m-4 4c1 1 3 1 4 0" fill="none" stroke="#FAFAF8" stroke-width="2.2" stroke-linecap="round"/></svg>
+
+<div id="veil"></div>
+<aside id="sheet" aria-label="Produk">
+  <div class="sbar">
+    <button class="pill gr" id="close">← kembali</button>
+    <div class="mid"><span class="th"><img id="sThumb" alt=""></span><span class="pill gr">info</span></div>
+    <div class="bag"><span class="pill" style="background:var(--ink);color:#fff">bag</span><span class="cnt" id="sCnt">2</span></div>
+  </div>
+  <div id="pInfo"><div id="pName">—</div><div id="pPrice">—</div><div id="pMeta">—</div></div>
+  <div id="pImgWrap"><i class="bub"></i><img id="pImg" alt=""></div>
+  <div id="buy">
+    <button id="cta"><i class="rip"></i><span class="l" id="ctaA">Tambah ke beg</span><span class="l" id="ctaB">Ditambah ✓</span></button>
+    <button class="sz" data-size="0"><i class="f"></i><span>s</span></button><button class="sz" data-size="1"><i class="f"></i><span>m</span></button>
+    <button class="sz" data-size="2"><i class="f"></i><span>l</span></button><button class="sz" data-size="3"><i class="f"></i><span>xl</span></button>
+    <div id="szLbl">Saiz: M · stok 6<br>Pos percuma atas RM200</div>
+  </div>
+  <div id="approved"><i></i>DILULUSKAN OLEH KRU JALANAN</div>
+</aside>
+<div id="fly"><img id="flyImg" alt=""></div>
+
+<svg id="cursor" width="30" height="30" viewBox="0 0 30 30"><g class="ar"><path d="M4 3v19.5l5.2-4.9 3.7 8 3.3-1.5-3.7-7.9h7.2z" fill="#111" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></g>
+  <g class="zm"><circle cx="12" cy="12" r="8" fill="#fff" stroke="#111" stroke-width="2.4"/><path d="M12 8v8M8 12h8" stroke="#111" stroke-width="2.2"/><path d="M18 18l7 7" stroke="#111" stroke-width="3.2" stroke-linecap="round"/></g></svg>
+<i id="clickRing"></i>
+
+<script>
+(() => {
+  // ---------- data (36 item; img/g01..g36.svg — sumber dalam img/SOURCES.txt)
+  const P = [
+    { name: "Beg Galas Komuter", price: 219, kind: "Beg galas 22L", mat: "Nilon balistik, zip kalis air", img: "img/g01.svg" },
+    { name: "Cermin Mata Senja", price: 139, kind: "Cermin mata hitam", mat: "Bingkai asetat, kanta UV400", img: "img/g02.svg" },
+    { name: "Jam Tangan Subuh", price: 259, kind: "Jam analog", mat: "Keluli tahan karat, tali kulit", img: "img/g03.svg" },
+    { name: "Tali Pinggang Lorong", price: 89, kind: "Tali pinggang", mat: "Kulit lembu, kepala logam hitam", img: "img/g04.svg" },
+    { name: "Beg Tote Pasar", price: 69, kind: "Beg tote", mat: "Kanvas 16oz, jahitan berganda", img: "img/g05.svg" },
+    { name: "Jaket Ribut KL-01", price: 489, kind: "Jaket puffer teknikal", mat: "Shell 3 lapis, 20k mm", img: "img/g06.svg", hero: 1 },
+    { name: "Jaket Kulit Kolong", price: 529, kind: "Jaket kulit", mat: "Kulit kambing, lapik satin", img: "img/g07.svg" },
+    { name: "Jaket Denim Chow Kit", price: 269, kind: "Jaket denim", mat: "Denim 14oz, basuh batu", img: "img/g08.svg" },
+    { name: "Hoodie Lorong", price: 229, kind: "Hoodie berat", mat: "Kapas 420gsm, brushed", img: "img/g09.svg" },
+    { name: "Jaket Angin Komuter", price: 319, kind: "Jaket windbreaker", mat: "Nilon ripstop, hud lipat", img: "img/g10.svg" },
+    { name: "Vest Utiliti Pudu", price: 249, kind: "Vest utiliti", mat: "Kapas kanvas, 8 poket", img: "img/g11.svg" },
+    { name: "Hoodie Kabus", price: 229, kind: "Hoodie zip", mat: "Kapas 400gsm, garment-dyed", img: "img/g12.svg" },
+    { name: "Sweater Embun", price: 199, kind: "Sweater kait", mat: "Bulu domba campuran", img: "img/g13.svg" },
+    { name: "Sweater Tengah Malam", price: 199, kind: "Crewneck", mat: "Fleece 380gsm", img: "img/g14.svg" },
+    { name: "Kemeja Pejabat Lewat", price: 179, kind: "Kemeja butang", mat: "Poplin kapas, potongan longgar", img: "img/g15.svg" },
+    { name: "Polo Mamak", price: 149, kind: "Polo", mat: "Pique kapas 240gsm", img: "img/g16.svg" },
+    { name: "Tee Simpang Hitam", price: 99, kind: "Tee berat", mat: "Kapas 280gsm, boxy", img: "img/g17.svg" },
+    { name: "Tee Simpang Putih", price: 99, kind: "Tee berat", mat: "Kapas 280gsm, boxy", img: "img/g18.svg" },
+    { name: "Tee Lampu Merah", price: 109, kind: "Tee berat — edisi merah", mat: "Kapas 280gsm, celup merah", img: "img/g19.svg", acc: 1 },
+    { name: "Jeans Kolong", price: 259, kind: "Jeans lebar", mat: "Denim selvedge 13.5oz", img: "img/g20.svg" },
+    { name: "Seluar Jalan Raya", price: 219, kind: "Seluar chino", mat: "Twill kapas, potongan lurus", img: "img/g21.svg" },
+    { name: "Seluar Kargo Pasar", price: 239, kind: "Seluar kargo", mat: "Ripstop, 6 poket", img: "img/g22.svg" },
+    { name: "Jeans Basuh Hujan", price: 249, kind: "Jeans lurus", mat: "Denim 12oz, basuh pudar", img: "img/g23.svg" },
+    { name: "Seluar Pendek Petang", price: 129, kind: "Seluar pendek", mat: "Nilon, pinggang tali", img: "img/g24.svg" },
+    { name: "Seluar Pendek Kargo", price: 139, kind: "Seluar pendek kargo", mat: "Kapas kanvas", img: "img/g25.svg" },
+    { name: "Seluar Trek Malam", price: 189, kind: "Seluar trek", mat: "Poliester terkitar semula", img: "img/g26.svg" },
+    { name: "Topi Lima Panel", price: 89, kind: "Topi", mat: "Kapas twill, tali logam", img: "img/g27.svg" },
+    { name: "Beanie Kabus", price: 69, kind: "Beanie", mat: "Akrilik rusuk", img: "img/g28.svg" },
+    { name: "Topi Baldi Hujan", price: 99, kind: "Topi baldi", mat: "Nilon kalis air", img: "img/g29.svg" },
+    { name: "Topi Lorong", price: 89, kind: "Topi besbol", mat: "Kapas berus", img: "img/g30.svg" },
+    { name: "Skarf Angin Utara", price: 119, kind: "Skarf", mat: "Bulu biri-biri", img: "img/g31.svg" },
+    { name: "Sarung Tangan Motor", price: 109, kind: "Sarung tangan", mat: "Kulit sintetik", img: "img/g32.svg" },
+    { name: "Kasut Tar", price: 389, kind: "Kasut sneakers", mat: "Suede + mesh, tapak getah", img: "img/g33.svg" },
+    { name: "But Monsun", price: 459, kind: "But", mat: "Kulit kalis air, tapak lug", img: "img/g34.svg" },
+    { name: "Stokin Jalanan (3)", price: 39, kind: "Stokin 3 pasang", mat: "Kapas sikat", img: "img/g35.svg" },
+    { name: "Kasut Lantai Konkrit", price: 349, kind: "Kasut sneakers", mat: "Kanvas, tapak vulkan", img: "img/g36.svg" },
+  ];
+  const ACC = P.findIndex(p => p.acc);
+  const SIZES = ['s', 'm', 'l', 'xl'];
+  const $ = id => document.getElementById(id), body = document.body;
+  const CAPTURE = /[?&]capture/.test(location.search);
+  if (CAPTURE) body.classList.add('cap');
+
+  // ---------- math
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const seg = (t, t0, d) => clamp((t - t0) / d, 0, 1);
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const easeIO = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const sine = k => .5 - .5 * Math.cos(Math.PI * k);
+  const easeOut = k => 1 - Math.pow(1 - k, 3);
+  const expo = k => k >= 1 ? 1 : 1 - Math.pow(2, -10 * k);
+  const rmf = v => 'RM ' + v;
+  const press = (t, t0, amp) => { const u = t - t0; if (t0 == null || u < 0) return 1; if (u < .08) return 1 - amp * easeOut(u / .08); return 1 - amp * Math.exp(-(u - .08) * 13) * Math.cos((u - .08) * 26); };
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // ---------- build cloud
+  const ROWS = [5, 7, 7, 7, 6, 4];
+  const box = $('cloudBox'), svg = $('links');
+  const items = P.map((p, i) => {
+    const el = document.createElement('div'); el.className = 'it' + (p.acc ? ' acc' : ''); el.dataset.i = i;
+    el.innerHTML = `<i class="bub"></i><img src="${p.img}" alt="${p.name}" draggable="false"><span class="pr">${rmf(p.price)}</span><span class="cap">${p.name}<em>${rmf(p.price)}</em></span>`;
+    box.appendChild(el);
+    return { el, bub: el.children[0], im: el.children[1], pr: el.children[2], cap: el.children[3], x: 0, y: 0, d: 0, z: 0, f: 0, ph: 0, dl: 0, px: 0, py: 0 };
+  });
+  const LINKS = []; // [a,b,line]
+  const imgs = [...document.images];
+
+  // ---------- geometry
+  let W, H, SX, cloudTop, cloudLen, posterTop, posterLen, heroH;
+  function layout() {
+    W = innerWidth; H = innerHeight;
+    SX = Math.min(W * .53 / 7, H * .66 / (6 * .86));
+    const SY = SX * .86;
+    seed = 7; let k = 0;
+    ROWS.forEach((n, r) => {
+      for (let c = 0; c < n; c++, k++) {
+        const it = items[k];
+        it.x = (c - (n - 1) / 2) * SX + (r % 2 ? SX * .22 : -SX * .12) + (rnd() - .5) * SX * .3;
+        it.y = (r - 2.5) * SY + (rnd() - .5) * SY * .22;
+        it.f = .7 + rnd() * .42; it.d = SX * .82 * it.f;
+        it.z = rnd() * 2 - 1; it.ph = rnd() * 6.283;
+        it.el.style.width = it.el.style.height = it.d.toFixed(1) + 'px';
+      }
+    });
+    const maxR = Math.max(...items.map(it => Math.hypot(it.x, it.y * 1.3)));
+    items.forEach(it => { it.dl = .42 * Math.hypot(it.x, it.y * 1.3) / maxR + .08 * rnd(); });
+    // network: each item -> nearest 1–2 in next row, + some same-row neighbours
+    if (!LINKS.length) {
+      let s = 0; const rowsIdx = ROWS.map(n => { const a = []; for (let i = 0; i < n; i++) a.push(s + i); s += n; return a; });
+      rowsIdx.forEach((row, r) => row.forEach((a, ci) => {
+        if (rowsIdx[r + 1]) {
+          const nx = rowsIdx[r + 1].map(b => [b, Math.hypot(items[b].x - items[a].x, items[b].y - items[a].y)]).sort((p, q) => p[1] - q[1]);
+          LINKS.push([a, nx[0][0]]); if (rnd() < .45 && nx[1]) LINKS.push([a, nx[1][0]]);
+        }
+        if (row[ci + 1] != null && rnd() < .55) LINKS.push([a, row[ci + 1]]);
+      }));
+      svg.innerHTML = LINKS.map(() => '<line/>').join('');
+      [...svg.children].forEach((ln, i) => LINKS[i][2] = ln);
+    }
+    heroH = $('hero').offsetHeight;
+    cloudTop = $('cloud').offsetTop; cloudLen = $('cloud').offsetHeight - H;
+    posterTop = $('poster').offsetTop; posterLen = $('poster').offsetHeight - H;
+    // size buttons on an arc around the CTA (ref: s at 3 o'clock, curling down-left)
+    const R = 75 + 30;
+    document.querySelectorAll('.sz').forEach((b, i) => { const a = (-4 + i * 27) * Math.PI / 180; b.style.left = (75 + Math.cos(a) * R).toFixed(1) + 'px'; b.style.top = (75 + Math.sin(a) * R).toFixed(1) + 'px'; });
+  }
+
+  // ---------- clock + state
+  let vnow = 0;
+  let T0, sel, size, sizeFrom, sizeT, added, addT, bag, openT, closeT, dr, hv, hoverIdx, hoverKey, pressT, curX, curY, sy;
+  function initState(t) {
+    T0 = t; sel = 0; size = 1; sizeFrom = 1; sizeT = -1e9; added = false; addT = null; bag = 2; openT = null; closeT = null;
+    dr = { x: 0, v: 0, target: 0 }; hv = items.map(() => 0); hoverIdx = -1; hoverKey = ''; pressT = {};
+    curX = W * .9; curY = H * 1.08; sy = 0;
+  }
+  const nowS = () => CAPTURE ? vnow : performance.now() / 1000;
+
+  // ---------- actions
+  function openProduct(i, t) {
+    sel = i; size = 1; sizeFrom = 1; sizeT = -1e9; added = false; addT = null; openT = t; dr.target = 1; pressT['it' + i] = t;
+    const p = P[i];
+    $('pName').textContent = p.name; $('pPrice').textContent = rmf(p.price);
+    $('pMeta').innerHTML = `${p.kind}<br>${p.mat}<br>Kod JLN-${String(i + 1).padStart(3, '0')}`;
+    $('pImg').src = p.img; $('sThumb').src = p.img; $('flyImg').src = p.img;
+  }
+  function setSize(i, t) { pressT['sz' + i] = t; if (i === size) return; sizeFrom = size; size = i; sizeT = t; }
+  function addToBag(t) { pressT.cta = t; if (added) return; added = true; addT = t; }
+  function closeProduct(t) { if (dr.target === 0) return; dr.target = 0; closeT = t; pressT.close = t; }
+
+  // ---------- simulation (fixed dt in capture; sub-stepped live)
+  function tick(t, dt) {
+    // sheet spring: ζ≈0.62 opening (visible ~6% overshoot, settles ~0.75s); stiffer + more damped on close
+    const K = dr.target ? 210 : 260, C = dr.target ? 18 : 30;
+    dr.v += (K * (dr.target - dr.x) - C * dr.v) * dt; dr.x += dr.v * dt;
+    if (added && bag === 2 && t >= addT + .95) bag = 3;
+    // hover follows the pointer (cloud items + buttons)
+    const el = dr.x < .02 && dr.target === 0 ? document.elementFromPoint(curX, curY) : null;
+    const it = el && el.closest('.it');
+    hoverIdx = it ? +it.dataset.i : -1;
+    const a = 1 - Math.exp(-dt * 11);
+    for (let i = 0; i < hv.length; i++) hv[i] += ((i === hoverIdx ? 1 : 0) - hv[i]) * a;
+    const el2 = dr.x > .5 ? document.elementFromPoint(curX, curY) : null;
+    const b = el2 && el2.closest('#cta,.sz,#close'); hoverKey = b ? (b.id || 'sz' + b.dataset.size) : '';
+  }
+
+  // ---------- render (pure function of state + t + scroll)
+  function render(t) {
+    const ti = t - T0;
+    const Y = CAPTURE ? sy : scrollY;
+    // hero intro + scroll-out
+    const heroOut = clamp(Y / H, 0, 1);
+    const cin = expo(seg(ti, .15, 1.25));
+    $('card').style.clipPath = `inset(${((1 - cin) * 100).toFixed(2)}% 0 0 0)`;
+    $('heroImg').style.transform = `scale(${(1.14 - .14 * expo(seg(ti, .15, 1.8)) + .06 * heroOut).toFixed(4)}) translateY(${(heroOut * 3).toFixed(2)}%)`;
+    $('card').style.transform = `translate(-50%,calc(-50% + ${(-heroOut * H * .12).toFixed(1)}px))`;
+    [['hL', .35], ['hR', .5]].forEach(([id, d]) => {
+      const k = expo(seg(ti, d, 1.1));
+      $(id).firstChild.firstChild.style.transform = `translateY(${((1 - k) * 105).toFixed(1)}%)`;
+      $(id).style.transform = `translate(${((id === 'hL' ? -1 : 1) * heroOut * W * .06).toFixed(1)}px,-50%)`;
+    });
+    ['hsL', 'hsR'].forEach((id, i) => { const k = easeOut(seg(ti, .8 + i * .1, .7)); $(id).style.opacity = k.toFixed(3); $(id).style.transform = `translateY(${((1 - k) * 10).toFixed(1)}px)`; });
+    const lk = easeIO(seg(ti, .4, .7));
+    $('heroLbl').querySelector('i').style.transform = `scaleY(${lk.toFixed(3)})`;
+    $('heroLbl').style.opacity = easeOut(seg(ti, .5, .6)).toFixed(3);
+    $('nums').style.opacity = easeOut(seg(ti, .25, .8)).toFixed(3);
+    $('nums').style.transform = `translateX(${((1 - expo(seg(ti, .25, 1.2))) * 60).toFixed(1)}px)`;
+    $('nav').style.opacity = easeOut(seg(ti, .05, .6)).toFixed(3);
+    ['heroNext', 'heroNext2'].forEach((id, i) => $(id).style.opacity = easeOut(seg(ti, .9 + i * .12, .7)).toFixed(3));
+
+    // ---------- cloud: scroll progress
+    const pIn = clamp((Y - (cloudTop - H)) / H, 0, 1);
+    const p = clamp((Y - cloudTop) / cloudLen, 0, 1);
+    const zk = sine(clamp(p / .72, 0, 1));
+    const S = 1 + .18 * zk;                                   // (1) awan membesar 1.00 -> 1.18
+    box.style.transform = `translateY(${((1 - easeOut(pIn)) * 60 - zk * 10).toFixed(1)}px) scale(${S.toFixed(4)})`;
+    const priceK = clamp((S - 1.07) / .08, 0, 1);
+    const pos = items.map((it, i) => {
+      const ink = easeOut(seg(pIn, it.dl, .55));
+      // parallax by depth: near items (z>0) drift outward & lag, far ones drift inward — items "keluar masuk"
+      const rad = .085 * zk * it.z;
+      let x = it.x * (1 + rad) + Math.sin(ti * .7 + it.ph) * 2.2;
+      let y = it.y * (1 + rad) + (.5 - p) * it.z * 46 + (1 - ink) * (40 + 30 * it.z) + Math.cos(ti * .6 + it.ph) * 2.2;
+      return [x, y, ink];
+    });
+    // hover magnify + push neighbours away (ref f020)
+    for (let i = 0; i < items.length; i++) {
+      let [x, y] = pos[i];
+      for (let j = 0; j < items.length; j++) {
+        if (j === i || hv[j] < .002) continue;
+        const dx = pos[i][0] - pos[j][0], dy = pos[i][1] - pos[j][1], dd = Math.hypot(dx, dy) || 1;
+        const f = hv[j] * SX * .26 * clamp(1 - dd / (SX * 2.5), 0, 1);
+        x += dx / dd * f; y += dy / dd * f;
+      }
+      items[i].px = x; items[i].py = y;
+    }
+    items.forEach((it, i) => {
+      const ink = pos[i][2], h = hv[i];
+      const sc = (.55 + .45 * ink) * (1 + .42 * h) * press(t, pressT['it' + i], .06);
+      it.el.style.transform = `translate(${(it.px - it.d / 2).toFixed(2)}px,${(it.py - it.d / 2).toFixed(2)}px) scale(${sc.toFixed(4)})`;
+      it.el.style.opacity = ink.toFixed(3);
+      it.el.style.zIndex = h > .05 ? 5 : 1;
+      it.im.style.transform = `scale(${(1 + .06 * h).toFixed(4)})`;
+      it.pr.style.opacity = (priceK * (1 - h) * .9).toFixed(3);
+      it.cap.style.opacity = h.toFixed(3);
+      it.cap.style.transform = `translate(-50%,${((1 - h) * -4).toFixed(1)}px) scale(${(1 / (1 + .42 * h)).toFixed(4)})`;
+    });
+    LINKS.forEach(([a, b, ln]) => {
+      ln.setAttribute('x1', items[a].px.toFixed(1)); ln.setAttribute('y1', items[a].py.toFixed(1));
+      ln.setAttribute('x2', items[b].px.toFixed(1)); ln.setAttribute('y2', items[b].py.toFixed(1));
+      ln.style.opacity = Math.min(pos[a][2], pos[b][2]).toFixed(3);
+    });
+    [...$('zdots').children].forEach((d, i) => d.style.setProperty('--k', clamp(1 - Math.abs((S - 1) / .09 - i), 0, 1).toFixed(3)));
+    const ck = easeOut(seg(pIn, .55, .45));
+    ['cloudLbl', 'gA', 'gB', 'zdots', 'chint'].forEach(id => $(id).style.opacity = ck.toFixed(3));
+    $('cloudLbl').querySelector('i').style.transform = `scaleY(${ck.toFixed(3)})`;
+
+    // ---------- poster: (2) zoom masuk (0.84 -> 1.2) then out as it leaves
+    const qIn = clamp((Y - (posterTop - H)) / H, 0, 1);
+    const q = clamp((Y - posterTop) / posterLen, 0, 1);
+    const qOut = clamp((Y - (posterTop + posterLen)) / H, 0, 1);
+    const pz = (.84 + .16 * easeOut(qIn)) * (1 + .2 * sine(clamp(q / .85, 0, 1))) * (1 - .12 * sine(qOut));
+    $('pcard').style.transform = `translate(-50%,-50%) scale(${pz.toFixed(4)})`;
+    $('lips').style.transform = `scale(${(1.16 - .16 * easeOut(qIn) + .08 * sine(q)).toFixed(4)}) translateY(${((.5 - q) * 3).toFixed(2)}%)`;
+    const tk = expo(seg(qIn, .45, .55));
+    $('pt1').style.transform = `translateY(${((1 - tk) * 110).toFixed(1)}%) scaleX(1.32)`;
+    $('pt2').style.transform = `translateY(${((1 - expo(seg(qIn, .55, .45))) * 110).toFixed(1)}%) scaleX(1.32)`;
+    const sideK = easeOut(seg(q, .05, .35));
+    $('psideL').style.opacity = $('psideR').style.opacity = sideK.toFixed(3);
+    $('psideL').style.transform = `translate(${((1 - sideK) * -16 - (pz - 1) * W * .2).toFixed(1)}px,-50%)`;
+    $('psideR').style.transform = `translate(${((1 - sideK) * 16 + (pz - 1) * W * .2).toFixed(1)}px,-50%)`;
+    $('posterLbl').style.opacity = easeOut(seg(qIn, .6, .4)).toFixed(3);
+    $('posterLbl').querySelector('i').style.transform = `scaleY(${easeOut(seg(qIn, .6, .4)).toFixed(3)})`;
+    $('pcap').style.opacity = (easeOut(seg(q, .1, .3)) * (1 - seg(pz, 1.12, .05))).toFixed(3);
+
+    // ---------- (3) product sheet spring
+    const s = dr.x, sv = clamp(s, 0, 1);
+    $('sheet').style.visibility = s < .001 && dr.target === 0 ? 'hidden' : 'visible';
+    $('sheet').style.transform = `translateY(${((1 - s) * 105).toFixed(3)}%)`;
+    $('veil').style.background = `rgba(250,250,248,${(.62 * sv).toFixed(3)})`;
+    $('veil').style.backdropFilter = sv > .01 ? `blur(${(7 * sv).toFixed(2)}px)` : 'none';
+    $('veil').classList.toggle('on', dr.target === 1);
+    const o0 = openT == null ? -1e9 : openT;
+    const st = (d, dur = .6) => dr.target ? easeOut(seg(t, o0 + d, dur)) : sv;
+    const ik = st(.12, .8);
+    $('pImgWrap').style.transform = `translate(-50%,-50%) scale(${(.86 + .14 * ik).toFixed(4)})`;
+    $('pImg').style.transform = `scale(${(1.12 - .12 * expo(dr.target ? seg(t, o0 + .1, 1.1) : 1)).toFixed(4)}) rotate(${((1 - ik) * -4).toFixed(2)}deg)`;
+    [['pInfo', .2, -18], ['buy', .28, 18], ['approved', .4, 0]].forEach(([id, d, dx]) => {
+      const k = st(d); $(id).style.opacity = k.toFixed(3);
+      $(id).style.translate = `${((1 - k) * dx).toFixed(1)}px ${((1 - k) * 14).toFixed(1)}px`;
+    });
+    // sizes: pop in along the arc, selected fills black
+    document.querySelectorAll('.sz').forEach((b, i) => {
+      const k = dr.target ? easeOut(seg(t, o0 + .42 + i * .06, .45)) : sv;
+      const on = i === size ? (sizeT < 0 ? 1 : easeOut(seg(t, sizeT, .35))) : (i === sizeFrom && sizeT > 0 ? 1 - easeOut(seg(t, sizeT, .3)) : 0);
+      const hov = hoverKey === 'sz' + i ? 1.12 : 1;
+      b.style.transform = `scale(${(k * hov * press(t, pressT['sz' + i], .16)).toFixed(4)})`;
+      b.firstChild.style.transform = `scale(${on.toFixed(3)})`;
+      b.lastChild.style.color = on > .5 ? '#fff' : '#222';
+    });
+    $('szLbl').innerHTML = `Saiz: ${SIZES[size].toUpperCase()} · stok ${[4, 6, 3, 2][size]}<br>Pos percuma atas RM200`;
+    // CTA: hover grow, press dip, red ripple fill + label swap
+    const ch = hoverKey === 'cta' ? 1 : 0;
+    $('cta').style.transform = `scale(${((1 + .04 * ch) * press(t, pressT.cta, .07)).toFixed(4)})`;
+    const rk = added ? easeIO(seg(t, addT + .04, .55)) : 0;
+    $('cta').querySelector('.rip').style.transform = `scale(${(rk * 1.05).toFixed(4)})`;
+    const lw = added ? easeIO(seg(t, addT + .2, .4)) : 0;
+    $('ctaA').style.transform = `translateY(${(-lw * 22).toFixed(1)}px)`; $('ctaA').style.opacity = (1 - lw).toFixed(3);
+    $('ctaB').style.transform = `translateY(${((1 - lw) * 22).toFixed(1)}px)`; $('ctaB').style.opacity = lw.toFixed(3);
+    $('close').style.transform = `scale(${press(t, pressT.close, .08).toFixed(4)})`;
+    // fly to bag along an arc, then count pops
+    const fk = added ? seg(t, addT + .35, .6) : 0;
+    if (fk > 0 && fk < 1) {
+      const a = $('cta').getBoundingClientRect(), b = $('sCnt').getBoundingClientRect();
+      const ax = a.left + a.width / 2, ay = a.top + a.height / 2, bx = b.left + b.width / 2, by = b.top + b.height / 2, e = easeIO(fk);
+      $('fly').style.opacity = (Math.min(1, fk * 6) * (1 - seg(fk, .85, .15))).toFixed(3);
+      $('fly').style.transform = `translate(${lerp(ax, bx, e).toFixed(1)}px,${(lerp(ay, by, e) - Math.sin(Math.PI * e) * 120).toFixed(1)}px) scale(${(1 - .45 * e).toFixed(3)})`;
+    } else $('fly').style.opacity = 0;
+    const bk = added ? seg(t, addT + .95, .55) : 0;
+    const pop = bk <= 0 ? 1 : 1 + .45 * Math.exp(-bk * 5) * Math.sin(bk * 11);
+    ['navCnt', 'sCnt'].forEach(id => {
+      $(id).textContent = bag; $(id).style.transform = `scale(${pop.toFixed(3)})`;
+      $(id).style.background = bk > 0 && bk < 1 ? `rgba(230,51,41,${(1 - bk).toFixed(3)})` : '';
+      $(id).style.color = bk > 0 && bk < .6 ? '#fff' : '';
+    });
+  }
+
+  // ---------- live mode
+  if (!CAPTURE) {
+    layout(); initState(performance.now() / 1000);
+    addEventListener('pointermove', e => { curX = e.clientX; curY = e.clientY; });
+    document.addEventListener('click', e => {
+      const t = nowS(), b = e.target.closest('.it,.sz,#cta,#close,#veil');
+      if (!b) return;
+      if (b.classList.contains('it')) openProduct(+b.dataset.i, t);
+      else if (b.classList.contains('sz')) setSize(+b.dataset.size, t);
+      else if (b.id === 'cta') addToBag(t);
+      else closeProduct(t);
+    });
+    addEventListener('keydown', e => { if (e.key === 'Escape') closeProduct(nowS()); });
+    addEventListener('resize', layout);
+    document.fonts.ready.then(layout);
+    let prev = performance.now() / 1000;
+    const loop = () => {
+      const t = performance.now() / 1000; let dt = Math.min(.1, t - prev); prev = t;
+      while (dt > 1e-6) { const h = Math.min(dt, 1 / 240); tick(t - dt + h, h); dt -= h; }
+      render(t); requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
+  // ---------- ?capture : deterministic 16s timeline driven by window.seek(t)
+  if (CAPTURE) {
+    const STEP = 1 / 240;
+    const HOV = P.findIndex(p => p.hero);         // item the cursor opens
+    // scroll keyframes [t, y(px)] eased like a smooth-wheel scroller (sine in/out per leg)
+    const SK = () => [[0, 0], [1.5, 0], [4.5, cloudTop + cloudLen * .74], [10.95, cloudTop + cloudLen * .74], [13.7, posterTop + posterLen * .62], [16, posterTop + posterLen * .93]];
+    function scrollAt(t) {
+      const k = SK();
+      for (let i = 0; i < k.length - 1; i++) if (t <= k[i + 1][0]) { const u = seg(t, k[i][0], k[i + 1][0] - k[i][0]); return lerp(k[i][1], k[i + 1][1], i === k.length - 2 ? Math.sin(u * Math.PI / 2) : sine(u)); }
+      return k[k.length - 1][1];
+    }
+    const ctr = (el, fx = .5, fy = .5) => () => { const r = el.getBoundingClientRect(); return [r.left + r.width * fx, r.top + r.height * fy]; };
+    const fixed = (x, y) => () => [W * x, H * y];
+    const GLIDES = [
+      { s0: .9, s1: 2.0, to: fixed(.7, .62) },                         // enter, rest beside the hero card
+      { s0: 3.6, s1: 4.6, to: fixed(.66, .52) },                       // drift while the cloud grows
+      { s0: 4.75, s1: 5.55, to: () => ctr(items[HOV].el, .52, .48)() },// hover the jacket
+      { s0: 6.65, s1: 7.35, to: () => ctr(document.querySelector('.sz[data-size="2"]'))() }, // size L
+      { s0: 7.75, s1: 8.45, to: ctr($('cta'), .46, .54) },            // Tambah ke beg
+      { s0: 9.55, s1: 10.2, to: ctr($('close'), .55, .5) },            // kembali
+      { s0: 10.9, s1: 12.2, to: fixed(.8, .7) },                       // out of the way for the poster
+    ];
+    const EVENTS = [
+      { t: 5.8, fn: t => openProduct(HOV, t) },
+      { t: 7.5, fn: t => setSize(2, t) },
+      { t: 8.6, fn: t => addToBag(t) },
+      { t: 10.35, fn: t => closeProduct(t) },
+    ];
+    const CLICKS = EVENTS.map(e => e.t);
+    let gl, ev, inited = false;
+    function reset() {
+      vnow = 0; layout(); initState(0); curX = W * 1.04; curY = H * .78;
+      gl = GLIDES.map(() => null); ev = 0; sy = 0; scrollTo(0, 0); render(0);
+    }
+    function step() {
+      vnow = Math.round((vnow + STEP) * 240) / 240;
+      const ny = Math.round(scrollAt(vnow) * 4) / 4;
+      if (ny !== sy) { sy = ny; scrollTo(0, sy); }
+      GLIDES.forEach((g, k) => {
+        if (vnow < g.s0 - 1e-9) return;
+        if (!gl[k]) gl[k] = { x0: curX, y0: curY, done: false };
+        if (gl[k].done) return;
+        const u = seg(vnow, g.s0, g.s1 - g.s0), e = easeIO(u), [tx, ty] = g.to();
+        const nx = -(ty - gl[k].y0), ny2 = tx - gl[k].x0, nl = Math.hypot(nx, ny2) || 1, bow = Math.sin(Math.PI * e) * Math.min(36, nl * .07);
+        curX = lerp(gl[k].x0, tx, e) + nx / nl * bow; curY = lerp(gl[k].y0, ty, e) + ny2 / nl * bow;
+        if (u >= 1) gl[k].done = true;
+      });
+      while (ev < EVENTS.length && EVENTS[ev].t <= vnow + 1e-9) EVENTS[ev++].fn(vnow);
+      tick(vnow, STEP);
+    }
+    function drawCursor() {
+      let sc = 1, ring = null;
+      for (const c of CLICKS) { if (vnow >= c && vnow < c + .22) sc = 1 - .14 * Math.sin(Math.PI * (vnow - c) / .22); if (vnow >= c && vnow < c + .5) ring = vnow - c; }
+      const zm = hoverIdx >= 0 ? clamp(hv[hoverIdx] * 1.6, 0, 1) : 0;
+      $('cursor').querySelector('.zm').style.opacity = zm.toFixed(3);
+      $('cursor').querySelector('.ar').style.opacity = (1 - zm).toFixed(3);
+      const ox = zm > .5 ? 12 : 4, oy = zm > .5 ? 12 : 3;
+      $('cursor').style.transform = `translate(${(curX - ox).toFixed(2)}px,${(curY - oy).toFixed(2)}px) scale(${sc.toFixed(3)})`;
+      $('cursor').style.transformOrigin = `${ox}px ${oy}px`;
+      const cr = $('clickRing');
+      if (ring == null) cr.style.opacity = 0;
+      else { const k = ring / .5; cr.style.opacity = (.55 * (1 - k)).toFixed(3); cr.style.transform = `translate(${curX.toFixed(1)}px,${curY.toFixed(1)}px) scale(${(.4 + .9 * easeOut(k)).toFixed(3)})`; }
+    }
+    const raf2 = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    window.seek = async function (t) {
+      if (!inited) { await document.fonts.ready; await Promise.all(imgs.map(i => i.decode().catch(() => {}))); }
+      const target = Math.round(t * 240) / 240;
+      if (!inited || target < vnow - 1e-9) { reset(); inited = true; }
+      // hover hit-tests read the rendered DOM: render on every 1/60 s boundary during catch-up, exactly like
+      // frame-by-frame capture, so seek(t) gives the same pixels whatever was seeked before
+      while (vnow < target - 1e-9) { step(); if (Math.round(vnow * 240) % 4 === 0 && vnow < target - 1e-9) render(vnow); }
+      render(vnow); drawCursor();
+      await Promise.all([...document.images].filter(i => i.getAttribute('src')).map(i => i.decode().catch(() => {})));
+      await raf2();
+      return { t: vnow, y: sy, hover: hoverIdx, sheet: +dr.x.toFixed(3), size: SIZES[size], bag, scale: +(1 + .18 * sine(clamp(clamp((sy - cloudTop) / cloudLen, 0, 1) / .72, 0, 1))).toFixed(3) };
+    };
+    window.DURATION = 16;
+  }
+})();
+</script>
+</body>
+</html>

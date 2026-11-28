@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arca Nusa — Galeri Seni Bina Malaysia</title>
+<meta name="description" content="Arca Nusa: galeri pusaran sepuluh mercu tanda seni bina Malaysia, dari Selat Melaka hingga Kota Kinabalu.">
+<meta name="theme-color" content="#0f0e11">
+<link rel="preload" href="fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-roledescription="karusel" aria-label="Arca Nusa — galeri seni bina Malaysia">
+  <div id="comp"><div id="ring"></div></div>
+  <nav id="nav" aria-label="Navigasi galeri">
+    <button id="prev" type="button" aria-label="Foto sebelumnya">
+      <svg viewBox="0 0 14 10" aria-hidden="true"><path d="M13 5H1.6M5.4 1.1 1.5 5l3.9 3.9"/></svg>
+    </button>
+    <p id="count" aria-live="polite"><b id="cur">01</b><span class="sl">/</span><span id="tot">10</span></p>
+    <button id="next" type="button" aria-label="Foto seterusnya">
+      <svg viewBox="0 0 14 10" aria-hidden="true"><path d="M1 5h11.4M8.6 1.1 12.5 5 8.6 8.9"/></svg>
+    </button>
+  </nav>
+</main>
+<div id="cursor" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>

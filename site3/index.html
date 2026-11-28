@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warisan Kopi — Koleksi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* All sizes are measured from the 1154x720 reference and scaled by --k (= vw / 11.54) */
+  :root{ --bg:#131313; --k:calc(100vw / 1154); --kh:calc(100vh / 720); }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:#fff;overflow:hidden}
+  body{font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;touch-action:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+  nav{position:fixed;top:calc(24 * var(--kh));left:50%;transform:translateX(-50%);display:flex;gap:calc(31 * var(--k));
+      font-size:calc(12 * var(--k));letter-spacing:.005em;z-index:10}
+  nav a{color:#6B6B6B;text-decoration:none;transition:color .25s}
+  nav a.on,nav a:hover{color:#fff}
+  /* scrim: keeps nav + counter legible over bright imagery */
+  .topscrim{position:fixed;top:0;left:0;right:0;height:120px;pointer-events:none;z-index:5;
+    background:linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,0))}
+  nav{z-index:6}
+  nav a{text-shadow:0 1px 8px rgba(0,0,0,.35)}
+
+  .tile,.hero{position:fixed;left:0;top:0;overflow:hidden;will-change:transform,width,height;background:#1c1c1c}
+  .tile{z-index:3;cursor:pointer}
+  .tile img,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+  .hero{z-index:2;display:none;cursor:pointer}
+  .hero img{transition:opacity .6s ease}
+  .hero .shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+  .tile{transition:opacity .3s}
+
+  /* detail caption: large, centred over the media. Mask slide-up on open, 400ms crossfade between slides */
+  .cap{position:fixed;left:50%;top:50%;width:min(62vw,1000px);transform:translateX(-50%);z-index:6;pointer-events:none;text-align:center;
+       font-size:clamp(26px,4.45vw,72px);font-weight:400;letter-spacing:-.01em;line-height:1.12}
+  .cap .line{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);overflow:hidden;padding-bottom:.08em;opacity:0;transition:opacity .4s ease}
+  .cap .line.in{opacity:1}
+  .cap .line span{display:block;transform:translateY(110%);transition:transform .55s cubic-bezier(.2,.75,.1,1)}
+  .cap .line.in span{transform:translateY(0)}
+  .cap .line.out span{transform:translateY(-110%);transition-duration:.35s}
+  body.detail .cap .line span{transform:none;transition:none}          /* in detail: pure crossfade */
+
+  /* carousel caption: current slide, centred under the strip of tiles */
+  .ccap{position:fixed;left:0;right:0;text-align:center;z-index:6;pointer-events:none;font-size:clamp(13px,calc(13 * var(--k)),17px);color:#E6E6E6;letter-spacing:.005em;
+        transition:opacity .3s}
+  .ccap span{position:absolute;left:0;right:0;opacity:0;transition:opacity .4s ease}
+  .ccap span.on{opacity:1}
+  body:not(.carousel) .ccap{opacity:0}
+
+  /* filmstrip: 8 thumbs 56x40, gap 6, bottom right, active 1 / others .45, auto-scrolls to keep active in view */
+  .strip{position:fixed;right:max(16px,calc(23 * var(--k)));bottom:max(16px,calc(26 * var(--kh)));width:min(490px,calc(100vw - 32px));overflow:hidden;z-index:8}
+  .strip .rail{display:flex;gap:6px;width:max-content;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+  .strip button{flex:none;width:56px;height:40px;padding:0;opacity:.45;transition:opacity .3s;overflow:hidden}
+  .strip button.on,.strip button:hover{opacity:1}
+  .strip img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  body.opening .strip,body.closing .strip{opacity:0}
+  .strip{transition:opacity .25s}
+
+  /* crosshairs */
+  .plus{position:fixed;top:50%;width:calc(28 * var(--k));height:calc(28 * var(--k));margin:calc(-14 * var(--k)) 0 0 calc(-14 * var(--k));z-index:7;
+        opacity:0;transition:opacity .35s;pointer-events:none}
+  .plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;background:#fff;transform:translate(-50%,-50%)}
+  .plus::before{width:calc(14 * var(--k));height:1px}
+  .plus::after{width:1px;height:calc(14 * var(--k))}
+  .plus.center{left:50%}
+  .plus.l{left:calc(50% - 383 * var(--k))}
+  .plus.r{left:calc(50% + 383 * var(--k))}
+  body.carousel .plus.center{opacity:1}
+  body.detail .plus.l,body.detail .plus.r{opacity:.9;pointer-events:auto;cursor:pointer}
+  .plus.l:hover,.plus.r:hover{opacity:1}
+
+  /* counter with rolling digit */
+  .count{position:fixed;left:50%;bottom:calc(24 * var(--kh));transform:translateX(-50%);z-index:10;
+         font-size:calc(11.5 * var(--k));color:#E6E6E6;display:flex;gap:.45em;align-items:center;font-variant-numeric:tabular-nums;line-height:1.2}
+  .num{position:relative;display:inline-block;overflow:hidden;height:1.2em;width:.7em;text-align:center}
+  .num i{position:absolute;left:0;right:0;font-style:normal;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+
+  /* phones: the strip spans the width, so lift the counter above it; nav/counter keep a readable size */
+  @media (max-width:700px){
+    nav{font-size:13px;gap:26px;top:20px}
+    .count{font-size:12px;bottom:calc(16px + 40px + 14px)}
+    .plus.l{left:9%}.plus.r{left:91%}
+  }
+</style>
+</head>
+<body class="carousel">
+  <div class="topscrim"></div>
+  <nav><a href="#" class="on">Koleksi</a><a href="#">Tentang</a></nav>
+
+  <div class="hero" id="hero"><img id="heroA" alt=""><img id="heroB" alt="" style="opacity:0"><div class="shade" id="shade"></div></div>
+  <div id="tiles"></div>
+
+  <div class="cap" id="cap"></div>
+  <div class="ccap" id="ccap"></div>
+  <div class="strip" id="strip"><div class="rail" id="rail"></div></div>
+  <div class="plus center"></div>
+  <button class="plus l" id="prev" aria-label="Sebelumnya"></button>
+  <button class="plus r" id="next" aria-label="Seterusnya"></button>
+
+  <div class="count"><span class="num" id="num"><i>1</i></span><span>—</span><span id="total">8</span></div>
+
+<script>
+(() => {
+  const CAPS = ['Dari Kebun ke Cawan', 'Disangrai Setiap Pagi', 'Liberika dari Johor', 'Dikisar Batu, Bukan Blade',
+                'Gula Melaka, Bukan Sirap', 'Ais Batu Besar', 'Dibungkus Tangan', 'Warisan Kopi, Ipoh'];
+  const N = CAPS.length;
+  const SITE_MEDIA_V = 5;
+  const src = i => `img/kopi${String(i + 1).padStart(2, '0')}.jpg?v=${SITE_MEDIA_V}`;
+  const $ = id => document.getElementById(id);
+  const body = document.body;
+
+  // ---------- clock: real time normally; a virtual clock driven by window.seek() in ?capture mode
+  const CAPTURE = /[?&]capture/.test(location.search);
+  let vnow = 0, timers = [];                                    // virtual seconds, pending virtual timeouts
+  const now = () => CAPTURE ? vnow * 1000 : performance.now();
+  const later = (fn, ms) => CAPTURE ? timers.push({ at: vnow * 1000 + ms, fn }) : setTimeout(fn, ms);
+
+  // ---------- easing / tween helpers
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const expoInOut = k => k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? Math.pow(2, 20 * k - 10) / 2 : (2 - Math.pow(2, -20 * k + 10)) / 2;
+  const quartOut = k => 1 - Math.pow(1 - k, 4);
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const lerpRect = (a, b, k) => ({ x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), w: lerp(a.w, b.w, k), h: lerp(a.h, b.h, k) });
+  function place(el, r) {
+    el.style.width = r.w + 'px'; el.style.height = r.h + 'px';
+    el.style.transform = `translate3d(${r.x}px,${r.y}px,0)`;
+  }
+
+  // ---------- layout measured from the reference (1154x720)
+  let W, H, L;
+  function layout() {
+    W = innerWidth; H = innerHeight;
+    const k = W / 1154, kh = H / 720;
+    const th = 362 * kh, tw = th * (253 / 362), gap = 22 * kh;
+    L = { cx: W / 2, cy: H / 2, tw, th, pitch: tw + gap,
+          fw: 55 * k, fh: 32 * k, fg: 3 * k, fr: 23 * k, fb: 26 * kh };
+  }
+  const carRect = (i, p, s = 1) => {
+    const w = L.tw * s, h = L.th * s;
+    return { x: L.cx + (i - p) * L.pitch - w / 2, y: L.cy - h / 2, w, h };
+  };
+  // target rect of thumb i (uses the rail's target offset, not its mid-transition position)
+  const filmRect = i => { const r = $('strip').getBoundingClientRect(); return { x: r.left + i * 62 - railX, y: r.top, w: 56, h: 40 }; };
+  let railX = 0;
+  const fullRect = () => ({ x: 0, y: 0, w: W, h: H });
+
+  // ---------- build
+  const tiles = CAPS.map((c, i) => {
+    const el = document.createElement('div');
+    el.className = 'tile'; el.dataset.i = i;
+    el.innerHTML = `<img src="${src(i)}" alt="${c}" draggable="false">`;
+    $('tiles').appendChild(el);
+    return { el, i, rect: null, anim: null, s: 1 };
+  });
+  const hero = { el: $('hero'), rect: null, anim: null };
+  const capEl = $('cap');
+  const capLines = CAPS.map(c => { const d = document.createElement('div'); d.className = 'line'; d.innerHTML = `<span>${c}</span>`; capEl.appendChild(d); return d; });
+  $('total').textContent = N;
+
+  // filmstrip + carousel caption
+  const thumbs = CAPS.map((c, i) => {
+    const b = document.createElement('button'); b.setAttribute('aria-label', c); b.dataset.i = i;
+    b.innerHTML = `<img src="${src(i)}" alt="" draggable="false">`;
+    $('rail').appendChild(b); return b;
+  });
+  const ccaps = CAPS.map(c => { const s = document.createElement('span'); s.textContent = c; $('ccap').appendChild(s); return s; });
+  let stripOn = -1;
+  function setStrip(i) {
+    if (i === stripOn) return; stripOn = i;
+    thumbs.forEach((b, k) => b.classList.toggle('on', k === i));
+    ccaps.forEach((s, k) => s.classList.toggle('on', k === i));
+    const view = $('strip').clientWidth, step = 62, full = N * step - 6;
+    const x = Math.min(Math.max(0, full - view), Math.max(0, i * step + 28 - view / 2));
+    railX = x; $('rail').style.transform = `translateX(${-x}px)`;
+  }
+  function placeCcap() { $('ccap').style.top = (L.cy + L.th / 2 + Math.max(14, 18 * H / 720)) + 'px'; }
+
+  // ---------- state
+  let mode = 'carousel', active = 0, pos = 0, vel = 0, posAnim = null, shown = 0;
+
+  function tween(obj, from, to, dur, delay = 0, ease = expoInOut, done) {
+    obj.anim = { from, to, t0: now() + delay, dur, ease, done };
+  }
+  function stepAnim(obj, now) {
+    const a = obj.anim; if (!a) return false;
+    const k = clamp((now - a.t0) / a.dur, 0, 1);
+    obj.rect = lerpRect(a.from, a.to, a.ease(k));
+    if (k >= 1) { obj.anim = null; a.done && a.done(); }
+    return true;
+  }
+
+  // ---------- counter roll
+  function setCounter(n) {
+    if (n === shown) return;
+    const box = $('num'), dir = n > shown ? 1 : -1;
+    const old = box.querySelector('i:last-child');
+    const nu = document.createElement('i'); nu.textContent = n + 1;
+    nu.style.transform = `translateY(${dir * 110}%)`; box.appendChild(nu);
+    void nu.offsetWidth;
+    nu.style.transform = 'translateY(0)';
+    if (old) { old.style.transform = `translateY(${-dir * 110}%)`; later(() => old.remove(), 380); }
+    shown = n;
+  }
+
+  // ---------- caption
+  function showCaption(i) {
+    capLines.forEach((l, k) => {
+      if (k === i) { l.classList.remove('out'); l.classList.add('in'); }
+      else if (l.classList.contains('in')) { l.classList.remove('in'); l.classList.add('out'); later(() => l.classList.remove('out'), 400); }
+    });
+  }
+  function hideCaption() { capLines.forEach(l => { if (l.classList.contains('in')) { l.classList.remove('in'); l.classList.add('out'); later(() => l.classList.remove('out'), 400); } }); }
+
+  // ---------- open / close (FLIP between carousel, hero and filmstrip)
+  const OPEN = 1000, CLOSE = 900;
+  function open(i) {
+    if (mode !== 'carousel') return;
+    mode = 'opening'; active = i; vel = 0; posAnim = null;
+    body.className = 'opening';
+    $('heroA').src = src(i); $('heroA').style.opacity = 1; $('heroB').style.opacity = 0;
+    hero.el.style.display = 'block';
+    hero.rect = { ...tiles[i].rect };
+    tween(hero, hero.rect, fullRect(), OPEN);
+    setStrip(i);
+    tiles.forEach(t => {
+      if (t.i === i) { t.el.style.visibility = 'hidden'; return; }
+      tween(t, { ...t.rect }, filmRect(t.i), OPEN - 60, 40 * Math.abs(t.i - i));
+    });
+    setCounter(i);
+    later(() => showCaption(i), OPEN * .7);
+    later(() => {
+      mode = 'detail'; body.className = 'detail';
+      tiles.forEach(t => { t.el.style.visibility = 'hidden'; });   // the real filmstrip takes over
+    }, OPEN);
+  }
+  function close() {
+    if (mode !== 'detail') return;
+    mode = 'closing'; body.className = 'closing';
+    hideCaption();
+    pos = active; posAnim = null; vel = 0;
+    tiles.forEach(t => { t.s = 1; t.el.classList.remove('on'); });
+    tween(hero, { ...hero.rect }, carRect(active, pos), CLOSE);
+    tiles.forEach(t => {
+      if (t.i === active) { t.el.style.visibility = 'hidden'; t.anim = null; t.rect = carRect(t.i, pos); return; }
+      t.rect = filmRect(t.i); t.el.style.visibility = '';
+      tween(t, { ...t.rect }, carRect(t.i, pos), CLOSE - 60, 35 * Math.abs(t.i - active));
+    });
+    later(() => {
+      tiles[active].el.style.visibility = ''; hero.el.style.display = 'none';
+      mode = 'carousel'; body.className = 'carousel';
+    }, CLOSE);
+  }
+  function go(j) {                                   // switch inside detail
+    if (mode !== 'detail') return;
+    j = (j + N) % N; if (j === active) return;
+    const a = $('heroA'), b = $('heroB');
+    const top = a.style.opacity === '0' ? a : b, bottom = top === a ? b : a;
+    top.src = src(j); top.style.opacity = 1; bottom.style.opacity = 0;
+    active = j;
+    setStrip(j);
+    showCaption(j); setCounter(j);
+  }
+
+  // ---------- input
+  let drag = null;
+  addEventListener('pointerdown', e => {
+    if (e.target.closest('nav')) return;
+    drag = { x: e.clientX, last: e.clientX, t: performance.now(), moved: 0, target: e.target };
+    if (mode === 'carousel') { posAnim = null; vel = 0; }
+  });
+  addEventListener('pointermove', e => {
+    if (!drag || mode !== 'carousel') return;
+    const dx = e.clientX - drag.last, now = performance.now(), dt = Math.max(1, now - drag.t) / 1000;
+    drag.moved += Math.abs(dx);
+    pos -= dx / L.pitch;
+    vel = vel * .5 + (-dx / L.pitch / dt) * .5;
+    drag.last = e.clientX; drag.t = now;
+  });
+  addEventListener('pointerup', e => {
+    if (!drag) return;
+    const wasClick = drag.moved < 6, tgt = drag.target; drag = null;
+    if (!wasClick) return;
+    const th = tgt.closest('.strip button');
+    if (mode === 'carousel') {
+      if (th) glideTo(+th.dataset.i, 700);
+      else { const t = tgt.closest('.tile'); if (t) open(+t.dataset.i); }
+    } else if (mode === 'detail') {
+      if (tgt.closest('#prev')) go(active - 1);
+      else if (tgt.closest('#next')) go(active + 1);
+      else if (th) go(+th.dataset.i);
+      else close();
+    }
+  });
+  addEventListener('wheel', e => { if (mode === 'carousel') { posAnim = null; vel += (e.deltaY + e.deltaX) * 0.0045; } }, { passive: true });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') close();
+    if (e.key === 'Enter' && mode === 'carousel') open(clamp(Math.round(pos), 0, N - 1));
+    if (e.key === 'ArrowRight') mode === 'detail' ? go(active + 1) : glideTo(clamp(Math.round(pos) + 1, 0, N - 1), 700);
+    if (e.key === 'ArrowLeft') mode === 'detail' ? go(active - 1) : glideTo(clamp(Math.round(pos) - 1, 0, N - 1), 700);
+  });
+  function glideTo(target, dur) { posAnim = { from: pos, to: target, t0: now(), dur }; }
+
+  // ---------- frame loop
+  addEventListener('resize', () => {
+    layout(); placeCcap(); const a = stripOn; stripOn = -1; setStrip(Math.max(0, a));
+    if (mode === 'detail') { hero.rect = fullRect(); tiles.forEach(t => t.rect = filmRect(t.i)); }
+  });
+  layout(); placeCcap(); setStrip(0);
+  tiles.forEach(t => t.rect = carRect(t.i, 0));
+  let prev = performance.now();
+  function frame(t) {
+    const dt = Math.min(.05, (t - prev) / 1000); prev = t;
+    tick(t, dt);
+    requestAnimationFrame(frame);
+  }
+  function tick(now, dt) {
+    if (mode === 'carousel') {
+      if (posAnim) {
+        const k = clamp((now - posAnim.t0) / posAnim.dur, 0, 1), p0 = pos;
+        pos = lerp(posAnim.from, posAnim.to, expoInOut(k));
+        vel = (pos - p0) / Math.max(dt, 1e-3);
+        if (k >= 1) { posAnim = null; vel = 0; }
+      } else if (!drag) {
+        pos += vel * dt;
+        vel *= Math.exp(-dt * 3.2);                                  // inertia, no snapping (as in the reference)
+        const lo = 0, hi = N - 1;                                    // rubber-band at the ends
+        if (pos < lo) { pos += (lo - pos) * (1 - Math.exp(-dt * 9)); vel *= .8; }
+        if (pos > hi) { pos += (hi - pos) * (1 - Math.exp(-dt * 9)); vel *= .8; }
+      }
+      setCounter(clamp(Math.round(pos), 0, N - 1));
+      setStrip(clamp(Math.round(pos), 0, N - 1));
+      tiles.forEach(t => {
+        if (t.anim) return;
+        // tiles shrink with speed; each one lags a little more the further it is from centre
+        const target = 1 - Math.min(.1, Math.abs(vel) * .035);
+        const rate = Math.max(3, 10 - Math.abs(t.i - pos) * 1.6);
+        t.s += (target - t.s) * (1 - Math.exp(-dt * rate));
+        t.rect = carRect(t.i, pos, t.s);
+      });
+    }
+    tiles.forEach(t => stepAnim(t, now));
+    if (stepAnim(hero, now) || hero.el.style.display === 'block') {
+      place(hero.el, hero.rect);
+      const k = clamp((hero.rect.w - L.tw) / (W - L.tw), 0, 1);       // shade grows with size
+      $('shade').style.opacity = (.22 * k).toFixed(3);
+    }
+    tiles.forEach(t => place(t.el, t.rect));
+  }
+  if (!CAPTURE) requestAnimationFrame(frame);
+
+  // ---------- ?capture : deterministic frame-by-frame rendering for video
+  // window.seek(t) puts the page in the exact state of the scripted 10s timeline at time t (seconds).
+  // Everything runs on a virtual clock stepped on a fixed 1/240s grid from 0, CSS transitions are paused
+  // and their currentTime set from that clock, so seek(t) gives the same frame however you got there.
+  if (CAPTURE) {
+    const STEP = 1 / 240;
+    const cur = document.createElement('div');
+    cur.style.cssText = 'position:fixed;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;' +
+      'box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 0 0 7px rgba(20,20,18,.14);pointer-events:none;z-index:2147483647';
+    body.appendChild(cur);
+    const css = document.createElement('style');
+    css.textContent = '.strip button.hov{opacity:1}.plus.l.hov,.plus.r.hov{opacity:1}nav a.hov{color:#fff}';
+    document.head.appendChild(css);
+
+    const easeIO = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    const centre = sel => () => { const r = document.querySelector(sel).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+    // scripted "user" (same beats as the old real-time recording)
+    const GLIDES = [
+      { s0: 0.2, s1: 2.0, to: () => [1260, 780] },                       // enter from bottom right
+      { s0: 2.2, s1: 2.8, to: centre('.tile[data-i="1"]') },             // hover slide-2 tile (follows it)
+      { s0: 3.6, s1: 4.2, to: centre('#next') },                         // to "+"
+      { s0: 6.4, s1: 7.0, to: centre('.strip button[data-i="6"]') },     // to thumb 7
+      { s0: 8.4, s1: 9.4, to: () => [1596, 996] },                       // leave
+    ];
+    const CLICKS = [3.0, 4.4, 5.4, 7.2];
+    const EVENTS = [
+      ...Array.from({ length: 9 }, (_, i) => ({ t: 0.3 + i * 0.17, fn: () => { if (mode === 'carousel') { posAnim = null; vel += 70 * 0.0045; } } })),
+      { t: 3.0, fn: () => open(1) },
+      { t: 4.4, fn: () => go(active + 1) },
+      { t: 5.4, fn: () => go(active + 1) },
+      { t: 7.2, fn: () => go(6) },
+      { t: 8.0, fn: () => close() },
+    ];
+    let cx, cy, ev, gl, born = new WeakMap(), inited = false;
+
+    function syncAnimations(final) {
+      for (const a of document.getAnimations()) {
+        if (!born.has(a)) { born.set(a, vnow); a.pause(); }
+        a.currentTime = Math.max(0, (vnow - born.get(a)) * 1000);
+      }
+    }
+    function reset() {
+      vnow = 0; timers = []; ev = 0; gl = GLIDES.map(() => null);
+      document.getAnimations().forEach(a => a.cancel());
+      mode = 'carousel'; active = 0; pos = 0; vel = 0; posAnim = null;
+      $('num').innerHTML = '<i>1</i>'; shown = 0;
+      capLines.forEach(l => l.classList.remove('in', 'out'));
+      stripOn = -1; setStrip(0);
+      hero.el.style.display = 'none'; hero.anim = null; $('shade').style.opacity = 0;
+      $('heroA').style.opacity = ''; $('heroB').style.opacity = '0';
+      $('heroA').removeAttribute('src'); $('heroB').removeAttribute('src');
+      document.querySelectorAll('.hov').forEach(e => e.classList.remove('hov'));
+      tiles.forEach(t => { t.el.style.visibility = ''; t.anim = null; t.s = 1; t.rect = carRect(t.i, 0); t.el.classList.remove('on'); place(t.el, t.rect); });
+      body.className = 'carousel';
+      cx = 1580; cy = 980;
+      document.getAnimations().forEach(a => a.cancel());            // snap anything the reset itself triggered
+      born = new WeakMap();
+    }
+    function step() {
+      vnow = Math.round((vnow + STEP) * 240) / 240;                  // stay exactly on the 1/240 grid
+      const ms = vnow * 1000 + 1e-6;
+      while (ev < EVENTS.length && EVENTS[ev].t <= vnow + 1e-9) EVENTS[ev++].fn();
+      for (let k = 0; k < timers.length; k++) if (timers[k].at <= ms) { const f = timers[k].fn; timers.splice(k--, 1); f(); }
+      tick(vnow * 1000, STEP);
+      // cursor
+      GLIDES.forEach((g, k) => {
+        if (vnow < g.s0 - 1e-9) return;
+        if (!gl[k]) gl[k] = { x0: cx, y0: cy, done: false };
+        if (gl[k].done) return;
+        const e = easeIO(Math.min(1, (vnow - g.s0) / (g.s1 - g.s0)));
+        const [tx, ty] = g.to();
+        cx = gl[k].x0 + (tx - gl[k].x0) * e; cy = gl[k].y0 + (ty - gl[k].y0) * e;
+        if (vnow >= g.s1 - 1e-9) gl[k].done = true;
+      });
+      hover();
+      syncAnimations();
+    }
+    function hover() {                                                 // emulate :hover for the drawn cursor
+      const el = document.elementFromPoint(cx, cy);
+      const h = el && el.closest('.strip button, .plus.l, .plus.r, nav a');
+      document.querySelectorAll('.hov').forEach(e => { if (e !== h) e.classList.remove('hov'); });
+      if (h) h.classList.add('hov');
+    }
+    function drawCursor() {
+      let s = 1, dark = false;
+      for (const c of CLICKS) {                                        // .12s press-in, release after 90ms
+        if (vnow >= c && vnow < c + 0.09) { s = 1 - .25 * Math.min(1, (vnow - c) / .12); dark = true; }
+        else if (vnow >= c + 0.09 && vnow < c + 0.21) { const p = 1 - .25 * Math.min(1, .09 / .12); s = p + (1 - p) * ((vnow - c - .09) / .12); }
+      }
+      cur.style.left = cx + 'px'; cur.style.top = cy + 'px';
+      cur.style.transform = `scale(${s})`;
+      cur.style.background = dark ? 'rgba(20,20,18,.7)' : 'rgba(20,20,18,.45)';
+      cur.style.opacity = vnow < 9.4 ? 1 : Math.max(0, 1 - (vnow - 9.4) / 0.3);
+      syncAnimations();
+    }
+    const raf2 = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    window.seek = async function (t) {
+      const target = Math.round(t * 240) / 240;
+      if (!inited || target < vnow - 1e-9) { reset(); inited = true; }
+      while (vnow < target - 1e-9) step();
+      drawCursor();
+      await document.fonts.ready;
+      await Promise.all([...document.images].filter(i => i.getAttribute('src')).map(i => i.decode().catch(() => {})));
+      syncAnimations();
+      await raf2();
+      return { t: vnow, mode, active: active + 1, counter: shown + 1 };
+    };
+    window.DURATION = 10;
+  }
+
+  // ---------- ?demo : replays the reference sequence (drag → open 6 → close → 8 → open → close → back to 4 → open 3)
+  if (/[?&]demo/.test(location.search)) {
+    const at = (s, f) => setTimeout(f, s * 1000);
+    at(.3, () => glideTo(4, 1700));
+    at(2.2, () => open(5));
+    at(3.7, () => close());
+    at(4.7, () => glideTo(7, 600));
+    at(5.4, () => open(7));
+    at(6.4, () => close());
+    at(7.4, () => glideTo(3, 1500));
+    at(9.2, () => open(2));
+  }
+  window.__gallery = { open, close, go, glideTo, get mode() { return mode; }, get active() { return active; } };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Kelana — Jurufoto</title>
+<meta name="description" content="Studio Kelana: portfolio fotografi perjalanan di sekitar Malaysia.">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-intro">
+<header id="hdr">
+  <a class="logo" href="./" aria-label="Studio Kelana, laman utama"><b>STUDIO KELANA</b><span>JURUFOTO</span></a>
+  <nav aria-label="Utama">
+    <span class="nv nv-about" data-k="0">TENTANG</span>
+    <button class="nv nv-proj" data-k="1" type="button">PROJEK</button>
+    <span class="nv-grid"><button class="nv" data-k="2" type="button" id="nGrid">GRID</button><button class="nv mono" data-k="3" type="button" id="nMono" aria-pressed="false">MONO</button></span>
+    <span class="nv nv-contact" data-k="4">HUBUNGI</span>
+  </nav>
+</header>
+<div id="rule" aria-hidden="true"></div>
+
+<main>
+  <section id="index" aria-label="Indeks projek">
+    <ol id="list"></ol>
+    <p id="idxLabel" aria-hidden="true">INDEKS</p>
+    <p id="idxCount" aria-hidden="true"></p>
+  </section>
+
+  <div id="bar" aria-live="polite">
+    <button id="back" type="button">KEMBALI KE PROJEK</button>
+    <button id="next" type="button">SETERUSNYA <span id="nextName"></span></button>
+    <span id="title"></span>
+    <span id="count"></span>
+  </div>
+
+  <div id="stage"></div>
+  <div id="probe" aria-hidden="true"></div>
+
+  <section id="grid" aria-label="Grid foto"><div id="gwrap"></div></section>
+  <div id="lb" role="dialog" aria-modal="true" aria-label="Paparan foto" hidden><div id="lbBox"></div></div>
+
+  <div id="loader" aria-hidden="true"><div id="ldBox"><i id="ldLine"></i></div></div>
+</main>
+<div id="cursor" aria-hidden="true"><svg viewBox="0 0 16 22" width="14" height="19"><path d="M1 1v17l4.4-4.1 2.9 6.7 2.6-1.1-2.9-6.6H14z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+<script src="app.js"></script>
+</body>
+</html>
