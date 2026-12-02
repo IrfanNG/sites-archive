@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaset — Studio Reka Kuala Lumpur</title>
+<meta name="description" content="Kaset ialah studio reka web rekaan di Kuala Lumpur. Portfolio dalam bentuk kotak VHS.">
+<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- tepi kulit kotak yang haus: jalur putih dipecah oleh hingar + diherotkan -->
+    <filter id="wear" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.3 0.05" numOctaves="4" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -2.15" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in" result="e"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="2" result="d"/>
+      <feDisplacementMap in="e" in2="d" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="globe" viewBox="0 0 48 26">
+      <ellipse cx="24" cy="13" rx="22" ry="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <ellipse cx="24" cy="13" rx="10" ry="11.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M2 13h44M5 7h38M5 19h38M24 1.5v23" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="24" cy="13" r="4.2" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="tv">
+  <div class="screen" id="screen">
+    <div class="room" aria-hidden="true"></div>
+
+    <header class="bar top">
+      <a class="c1" href="#" id="home">UTAMA</a>
+      <span class="c2" id="tc" aria-label="Kod masa">00:01:00</span>
+      <a class="logo" href="#" aria-label="Kaset — utama">
+        <span class="mark"><i></i><i></i><i></i><i></i><i></i><i></i><b>Kaset</b></span>
+        <span class="yr"><span>TAHUN</span><span>2026</span></span>
+      </a>
+      <nav class="c4" aria-label="Utama">
+        <a href="#">PROFIL</a><a href="#">BERITA</a><a href="#">HUBUNGI</a>
+      </nav>
+    </header>
+
+    <section class="stage" id="stage" aria-label="Karya — guna roda tetikus, seret atau kekunci anak panah" tabindex="0"></section>
+
+    <div class="caption" id="caption" aria-live="polite">
+      <p class="ln name"></p>
+      <p class="ln desc"></p>
+    </div>
+
+    <footer class="bar bot">
+      <span class="c1" id="clock">16:07 MYT</span>
+      <button class="c2" id="bw" type="button" aria-pressed="false">HITAM PUTIH [TUTUP]</button>
+      <span class="ln cat" id="cat"></span>
+      <span class="c4 src" id="src">SUMBER: MACBOOK 14"</span>
+      <a class="c5" href="mailto:hai@kaset.my">E-MEL</a>
+    </footer>
+
+    <div class="fx scan" aria-hidden="true"></div>
+    <div class="fx vig" aria-hidden="true"></div>
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <svg viewBox="0 0 20 22" width="20" height="22"><path d="M6.2 1.2c.9 0 1.6.7 1.6 1.6v7.1l.6-.1V8.6c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5v1.2l.5-.1v-.6c0-.8.7-1.4 1.5-1.4s1.4.6 1.4 1.4v1.1l.4-.1c0-.8.6-1.3 1.4-1.3s1.4.6 1.4 1.4v5.2c0 3.2-2.4 5.9-5.7 5.9H10c-1.9 0-3.4-.9-4.5-2.4L1.6 13c-.5-.7-.4-1.6.3-2.1.6-.4 1.5-.3 2 .3l.7 1V2.8c0-.9.7-1.6 1.6-1.6z" fill="#fff" stroke="#111" stroke-width="1.1"/></svg>
+      <span>[MAIN PITA]</span>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

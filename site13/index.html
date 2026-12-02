@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorong Neon — Indeks Malam ’26</title>
+<meta name="description" content="Lorong Neon: lapan poster malam dari Kuala Lumpur, Melaka, George Town dan Ipoh — indeks angka dan graf radial.">
+<link rel="preload" href="fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+<header class="chrome" id="chrome">
+  <a class="brand" href="#indeks"><b>Lorong Neon</b><span>Indeks Malam ’26</span></a>
+  <nav aria-label="Bahagian">
+    <a href="#indeks" data-sec="indeks">Indeks</a>
+    <a href="#graf" data-sec="graf">Graf</a>
+    <a href="#kredit" data-sec="kredit">Kredit</a>
+  </nav>
+</header>
+
+<main>
+  <!-- A: angka gergasi + karusel poster menegak (sticky, dipandu skrol) -->
+  <section id="indeks" class="idx" aria-label="Indeks poster">
+    <div class="stage" id="idxStage" tabindex="0" aria-roledescription="karusel" aria-label="Indeks poster — guna skrol atau kekunci anak panah">
+      <div class="bignum" id="bignum" aria-hidden="true"><span class="n n0"></span><span class="n n1"></span></div>
+      <div class="track" id="track"></div>
+      <div class="labels" id="labels" aria-hidden="true"></div>
+      <ol class="rail" id="rail" aria-label="Lompat ke poster"></ol>
+      <p class="hint" id="idxHint">Skrol · ↑ ↓ · klik poster untuk buka dalam graf</p>
+      <p class="sr" id="idxLive" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- B: graf radial (sfera) yang mengembang ikut skrol, klik nod = panel poster -->
+  <section id="graf" class="graf" aria-label="Graf radial poster">
+    <div class="stage" id="grafStage">
+      <div class="panel" id="panel" role="dialog" aria-modal="false" aria-labelledby="panelTitle" hidden>
+        <div class="panel-art" id="panelArt"></div>
+        <dl class="meta" id="panelMeta"></dl>
+        <h2 class="sr" id="panelTitle"></h2>
+        <button class="close" id="panelClose" type="button" aria-label="Tutup poster">Tutup ×</button>
+      </div>
+      <canvas id="sphere" aria-hidden="true"></canvas>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="graf-head">
+        <p><b>Graf malam</b> 44 titik · 8 bingkai · 4 bandar</p>
+        <button type="button" id="replay">Kembangkan semula</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="kredit" class="kredit" aria-label="Kredit">
+    <div class="kredit-in">
+      <h2>Lorong Neon</h2>
+      <p>Kolektif poster rekaan dari Kuala Lumpur. Lapan bingkai, satu siri malam: Jalan Alor, Lebuh Kimberley, LRT Bandaraya, Changkat, Hang Lekir, Jonker, Bukit Bintang, Jelatek.</p>
+      <h3>Kredit foto (Wikimedia Commons)</h3>
+      <ul id="credits"></ul>
+      <p class="fine">Nama kolektif dan poster adalah rekaan. Foto ialah karya jurugambar masing-masing di bawah lesen yang dinyatakan; tipografi dan blok warna ditindih semasa paparan.</p>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

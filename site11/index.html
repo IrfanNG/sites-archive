@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>seri. — Lampu arca dari bengkel kecil di Ipoh</title>
+<meta name="description" content="seri. — lampu meja arca bergaya retro. Jenama rekaan untuk demo reka bentuk.">
+<link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-full-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <main id="panel" aria-label="Koleksi lampu">
+    <div class="lines" aria-hidden="true"><i class="h"></i><i class="v v1"></i><i class="v v2"></i><i class="v v3"></i></div>
+    <header class="head" id="head">
+      <a class="logo" href="./">seri.</a>
+      <p class="tag">Lampu arca berjiwa retro<br>dari bengkel kecil di Ipoh</p>
+      <h1 class="title">Bentuk<br>yang <em>berseri</em></h1>
+      <a class="pill shop" href="#koleksi" id="shop">LIHAT KOLEKSI</a>
+      <button class="toggle" id="toggle" type="button" aria-label="Tukar mod gelap" aria-pressed="false"><span class="knob"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 3.2v2.4M12 18.4v2.4M3.2 12h2.4M18.4 12h2.4M5.8 5.8l1.7 1.7M16.5 16.5l1.7 1.7M5.8 18.2l1.7-1.7M16.5 7.5l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.2a8 8 0 1 0 4.3 12.6A7 7 0 0 1 15.5 4.2z"/></svg></span></button>
+    </header>
+    <ol class="grid" id="koleksi"></ol>
+  </main>
+
+  <section id="detail" aria-hidden="true">
+    <div class="clip" id="clip">
+      <div class="photo" id="dphoto"><img class="im day" alt=""><img class="im lit" alt=""></div>
+      <div class="scrim"></div>
+      <div class="lines" aria-hidden="true"><i class="h"></i><i class="v v1"></i><i class="v v2"></i><i class="v v3"></i></div>
+      <header class="head on-photo" aria-hidden="true">
+        <span class="logo">seri.</span>
+        <p class="tag">Lampu arca berjiwa retro<br>dari bengkel kecil di Ipoh</p>
+        <p class="title">Bentuk<br>yang <em>berseri</em></p>
+        <span class="toggle ghost"><span class="knob"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 3.2v2.4M12 18.4v2.4M3.2 12h2.4M18.4 12h2.4M5.8 5.8l1.7 1.7M16.5 16.5l1.7 1.7M5.8 18.2l1.7-1.7M16.5 7.5l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M15.5 4.2a8 8 0 1 0 4.3 12.6A7 7 0 0 1 15.5 4.2z"/></svg></span></span>
+      </header>
+      <button class="pill back" id="back" type="button"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6.2 2.2 3.4 5l2.8 2.8"/></svg>SEMUA LAMPU</button>
+      <div class="meta">
+        <p class="kind" id="dkind"></p>
+        <h2 class="name" id="dname"></h2>
+      </div>
+      <p class="desc" id="ddesc"></p>
+      <div class="thumbwrap">
+        <p class="thumblabel">PERINCIAN</p>
+        <button class="thumb" id="thumb" type="button" aria-label="Lihat perincian"><span class="tin" id="tin"><img class="im day" alt=""><img class="im lit" alt=""></span><span class="arrow"><svg class="ne" viewBox="0 0 10 10"><path d="M3 7 7 3M3.6 3H7v3.4"/></svg><svg class="e" viewBox="0 0 10 10"><path d="M2 5h6M5.4 2.4 8 5 5.4 7.6"/></svg></span></button>
+      </div>
+      <p class="scroll">Tatal untuk teroka <span>↓</span></p>
+    </div>
+  </section>
+
+  <div id="cursor" aria-hidden="true"><i class="ring"></i><i class="dot"></i></div>
+</div>
+<p class="credit">Jenama “seri.” adalah rekaan. Foto: Wikimedia Commons (lihat <a href="notes/kredit.txt">kredit</a>).</p>
+<script src="app.js"></script>
+</body>
+</html>

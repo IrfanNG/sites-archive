@@ -1,23 +1,29 @@
 # sites-archive
 
-Backup of every website design built with Hermes + Claude/Codex.
+Backup of every website and component built with Hermes + Claude + Codex.
 
-| folder | concept |
+| folder | notes |
 |---|---|
-| site2 | Ten shots, one roll — orbit gallery, desktop recording |
-| site3 | Warisan Kopi — kopitiam landing, filmstrip |
-| site4 | Tenun Tiga — spiral gallery |
-| site5 | SERAI — cosmetics product page (cart drawer) |
-| site6 | JALANAN — streetwear product cloud (drawn plates) |
-| site7 | unfinished attempt (kept for reference) |
-| site8 | Kebun Sela — market product cloud (Codex build) |
-| site9 | Studio Kelana — dark editorial portfolio |
-| site10 | gallery with a twist — centre card, scattered thumbs, wipe |
+| site10 | site10 — nota rujukan (ref-gallerytwist) |
+| site11 | site11 — nota rujukan (ref-lamp) |
+| site12 | site12 — nota rujukan (ref-vhs) |
+| site13 | site13 — nota bacaan rujukan (dibaca dari video/frame sahaja) |
+| site14 | site14 — nota bacaan rujukan (ditulis sebelum kod) |
+| site15 | site15: ukuran rujukan (ditulis sebelum kod) |
+| site16 | site16 — nota ukuran (ditulis SEBELUM kod) |
+| site2 | static site |
+| site3 | static site |
+| site4 | static site |
+| site5 | static site |
+| site6 | static site |
+| site7 | static site |
+| site8 | site8 — nota ukuran dari `assets/ref-cloud/reference.mp4` |
+| site9 | site9 — nota ukuran dari `assets/ref-signature/reference.mp4` |
 
 Each folder is static: open `index.html`, or serve it with
-`python3 -m http.server` from the folder.
+`python3 -m http.server` from inside the folder.
 
 Excluded on purpose: 60fps master captures (`rec/*-60.mp4`), reference frame
-dumps, `node_modules`. Delivery copies (`rec/*-post.mp4`) are included.
+dumps, `node_modules`. Delivery copies (`rec/*-post*.mp4`) are included.
 
 Re-sync with `~/.hermes/scripts/sites_backup.sh`.

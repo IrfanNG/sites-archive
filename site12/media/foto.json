@@ -1,0 +1,65 @@
+[
+ {
+  "src": "media/lorong.jpg",
+  "w": 1920,
+  "h": 1223,
+  "alt": "Penari breakdance di dataran Kuala Lumpur pada waktu malam, penonton duduk mencangkung",
+  "md5": "67bb5ca9fea5e4b799fa85937f0fb8ca",
+  "commons": "https://commons.wikimedia.org/wiki/File:Kuala_lumpur_nightlife_(49057746383).jpg",
+  "license": "CC BY 2.0"
+ },
+ {
+  "src": "media/monorel.jpg",
+  "w": 1920,
+  "h": 1280,
+  "alt": "Landasan monorel dan jalan raya Kuala Lumpur waktu malam",
+  "md5": "6e41fff5b0256ecb28c750758ac2417d",
+  "commons": "https://commons.wikimedia.org/wiki/File:KL_Monorail_@_Hang_Tuah_(3)_20230709_(53332350814).jpg",
+  "license": "CC BY-SA 2.0"
+ },
+ {
+  "src": "media/tenun.jpg",
+  "w": 500,
+  "h": 630,
+  "alt": "Wanita Melayu menenun songket di Alor Setar, Kedah (foto hitam putih)",
+  "md5": "74bc271fbe3bc0750ee971e3f6fef7a1",
+  "commons": "https://commons.wikimedia.org/wiki/File:Wanita_Melayu,_Alor_Star,_Kedah_Menenun_Songket.png",
+  "license": "CC0"
+ },
+ {
+  "src": "media/lrt.jpg",
+  "w": 1280,
+  "h": 1739,
+  "alt": "Dalam gerabak LRT laluan Kelana Jaya",
+  "md5": "3785480ff0f09ebfd1a5b469e32b55ac",
+  "commons": "https://commons.wikimedia.org/wiki/File:Kelana_Jaya_Line_(train_interior).jpg",
+  "license": "CC BY-SA 2.5"
+ },
+ {
+  "src": "media/ampang.jpg",
+  "w": 1920,
+  "h": 1537,
+  "alt": "Jejak lampu kereta di Jalan Ampang waktu malam",
+  "md5": "24d241b4b53864d1456f478a7c55022f",
+  "commons": "https://commons.wikimedia.org/wiki/File:Jalan_Ampang_at_night..jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "src": "media/tehtarik.jpg",
+  "w": 1280,
+  "h": 1510,
+  "alt": "Lelaki menarik teh di kedai kopi",
+  "md5": "ffb2225b1de385353d83dd4ea900d564",
+  "commons": "https://commons.wikimedia.org/wiki/File:Teh_tarik_man_pulling_tea.jpg",
+  "license": "CC BY-SA 2.0"
+ },
+ {
+  "src": "media/bungaraya.jpg",
+  "w": 1920,
+  "h": 1440,
+  "alt": "Bunga raya di FELDA Sungai Sayong, Johor",
+  "md5": "d4cd8a020ebad65ca017763ad1bee06e",
+  "commons": "https://commons.wikimedia.org/wiki/File:Hibiscus_rosa-sinensis_at_FELDA_Sungai_Sayong,_Johor_20250401_125621.jpg",
+  "license": "CC0"
+ }
+]

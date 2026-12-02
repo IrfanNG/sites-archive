@@ -1,0 +1,65 @@
+[
+ {
+  "src": "media/cendawan-siang.jpg",
+  "w": 1920,
+  "h": 1920,
+  "alt": "Lampu meja cendawan oren berkilat, dipadam, atas meja kayu",
+  "md5": "5d949b39a1bdd58242bf6b92c3b3d9c9",
+  "commons": "https://commons.wikimedia.org/wiki/File:Orange_Nessino_table_lamp_by_Artemide_02.jpg",
+  "license": "CC BY 4.0"
+ },
+ {
+  "src": "media/cendawan-malam.jpg",
+  "w": 1920,
+  "h": 1920,
+  "alt": "Lampu meja cendawan oren yang sama, menyala dalam bilik gelap",
+  "md5": "81c264c35d5b631456370916e2d0a3c9",
+  "commons": "https://commons.wikimedia.org/wiki/File:Orange_Nessino_table_lamp_by_Artemide_04.jpg",
+  "license": "CC BY 4.0"
+ },
+ {
+  "src": "media/titis-siang.jpg",
+  "w": 1440,
+  "h": 1920,
+  "alt": "Candelier titisan kaca putih tergantung di ruang tangga, dipadam",
+  "md5": "a81736db3ae471e6bad59c784c47d1de",
+  "commons": "https://commons.wikimedia.org/wiki/File:Lamp_at_Lielahti_Manor.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "src": "media/titis-malam.jpg",
+  "w": 1440,
+  "h": 1920,
+  "alt": "Candelier titisan kaca yang sama, menyala",
+  "md5": "412f4402c1dcf3c5ad32baab6f85cf22",
+  "commons": "https://commons.wikimedia.org/wiki/File:Lamp_at_Lielahti_Manor_switched_on.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "src": "media/labu-siang.jpg",
+  "w": 1440,
+  "h": 1920,
+  "alt": "Lampu meja kaca susu berbentuk labu dengan corak bunga kecil, dipadam",
+  "md5": "0d2732247084b16e362991fad93d5cf5",
+  "commons": "https://commons.wikimedia.org/wiki/File:2026.06.05_USSR_Milk_Glass_Table_Lamp_02.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "src": "media/labu-malam.jpg",
+  "w": 1440,
+  "h": 1920,
+  "alt": "Lampu meja kaca susu yang sama, menyala",
+  "md5": "95261169799dc0fc233a9af558af1cd0",
+  "commons": "https://commons.wikimedia.org/wiki/File:2026.06.05_USSR_Milk_Glass_Table_Lamp_01.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "src": "media/pelita-siang.jpg",
+  "w": 1439,
+  "h": 1920,
+  "alt": "Pelita minyak tanah antik kaca biru kobalt",
+  "md5": "38595a6121a28c785c3d29e6e1173090",
+  "commons": "https://commons.wikimedia.org/wiki/File:2024.06.10_Antique_Kerosene_Cobalt_Lamp.jpg",
+  "license": "CC BY-SA 4.0"
+ }
+]

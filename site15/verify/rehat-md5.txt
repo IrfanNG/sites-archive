@@ -1,0 +1,9 @@
+bingkai 268 (t=4.467) y=1345 rakaman 96901f7dea71248f91336ccae570f127 biasa 96901f7dea71248f91336ccae570f127 SAMA
+bingkai 424 (t=7.067) y=2781 rakaman 93f8a525d00c3b84f6fee18421d5e85c biasa 93f8a525d00c3b84f6fee18421d5e85c SAMA
+bingkai 490 (t=8.167) y=3330 rakaman 3c17e3a30c77f824aebaecd1d8ba0b52 biasa 3c17e3a30c77f824aebaecd1d8ba0b52 SAMA
+bingkai 556 (t=9.267) y=3878 rakaman a6927b06740a330f3c0303abec01de9b biasa a6927b06740a330f3c0303abec01de9b SAMA
+bingkai 622 (t=10.367) y=4426 rakaman 3fdec92a3fc8a009681c218491d06273 biasa 3fdec92a3fc8a009681c218491d06273 SAMA
+bingkai 892 (t=14.867) y=7062 rakaman d70aca6c315046832adb59bfe46ab7c5 biasa d70aca6c315046832adb59bfe46ab7c5 SAMA
+bingkai 958 (t=15.967) y=7715 rakaman 213fc2c85a2b05344ea2d7cab4e99a03 biasa 213fc2c85a2b05344ea2d7cab4e99a03 SAMA
+bingkai 1134 (t=18.900) y=8803 rakaman eea3a651185f15b732ab85c6e66a8740 biasa eea3a651185f15b732ab85c6e66a8740 SAMA
+hero rehat (gelang dah berhenti, bukan bingkai rakaman) capture 76c922af63a7a01824b3b07c04eb030e biasa 76c922af63a7a01824b3b07c04eb030e SAMA
