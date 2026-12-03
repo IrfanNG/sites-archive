@@ -1,0 +1,11 @@
+atas t=0 capture c8907ea5b3b1748268386e50e233ebfc biasa c8907ea5b3b1748268386e50e233ebfc rakaman - SAMA
+atas t=0.75 capture c8907ea5b3b1748268386e50e233ebfc biasa c8907ea5b3b1748268386e50e233ebfc rakaman - SAMA
+atas t=1.5 capture c8907ea5b3b1748268386e50e233ebfc biasa c8907ea5b3b1748268386e50e233ebfc rakaman - SAMA
+bawah t=12.5 capture 0fcc3db3a114036fc193b9586fd59f5c biasa 0fcc3db3a114036fc193b9586fd59f5c rakaman - SAMA
+bawah t=13.2 capture 0fcc3db3a114036fc193b9586fd59f5c biasa 0fcc3db3a114036fc193b9586fd59f5c rakaman - SAMA
+bawah t=13.983333333333333 capture 0fcc3db3a114036fc193b9586fd59f5c biasa 0fcc3db3a114036fc193b9586fd59f5c rakaman - SAMA
+tengah t=3.1 y=1409 SAMA
+tengah t=5.4 y=4002 SAMA
+tengah t=6.6 y=5354 SAMA
+tengah t=7.4 y=6256 SAMA
+tengah t=9.9 y=9074 SAMA
