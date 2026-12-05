@@ -1,0 +1,8 @@
+atas t=0 capture 30939b353e545eef6ba19d9ff59a2a2e biasa 30939b353e545eef6ba19d9ff59a2a2e rakaman - SAMA
+atas t=1.0999999999999999 capture 30939b353e545eef6ba19d9ff59a2a2e biasa 30939b353e545eef6ba19d9ff59a2a2e rakaman - SAMA
+bawah t=12.9 capture be9c6d65a3300101108b7311e1f9730c biasa be9c6d65a3300101108b7311e1f9730c rakaman - SAMA
+bawah t=13.983333333333333 capture be9c6d65a3300101108b7311e1f9730c biasa be9c6d65a3300101108b7311e1f9730c rakaman - SAMA
+tengah t=3 y=543 SAMA
+tengah t=5.5 y=1479 SAMA
+tengah t=8 y=2415 SAMA
+tengah t=10.5 y=3351 SAMA

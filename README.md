@@ -13,6 +13,7 @@ Backup of every website and component built with Hermes + Claude + Codex.
 | site16 | site16 — nota ukuran (ditulis SEBELUM kod) |
 | site17 | site17 — nota ukuran rujukan (Olivia12 / UI Bucket) |
 | site18 | site18 — nota ukuran rujukan "Futurer" (kedai aksesori telefon) |
+| site19 | site19 — Teguh (jenama fiksyen) / nota binaan |
 | site2 | static site |
 | site3 | static site |
 | site4 | static site |
