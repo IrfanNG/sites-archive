@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Majlis · Buku Atur Cara — Amir &amp; Aisyah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Italiana&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --maroon-deep:#1a0108;
+      --maroon:#2b030e;
+      --maroon-rich:#420418;
+      --vellum:#faf1dc;
+      --vellum-deep:#f0dfc0;
+      --ink:#360714;
+      --ink-soft:#5e2230;
+      --gold:#d4a866;
+      --gold-bright:#e8c47e;
+      --gold-deep:#8e6425;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;padding:0;min-height:100%;
+      background-color:var(--maroon-deep);
+      color:var(--ink);
+      font-family:'Cormorant Garamond',Georgia,serif;
+      background-image:
+        radial-gradient(circle at 50% 18%,rgba(86,9,32,.65),rgba(20,1,6,.96) 72%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 6L50 28L28 50L6 28Z' fill='none' stroke='%23d4a866' stroke-opacity='.07'/%3E%3C/svg%3E");
+    }
+    /* Bar navigasi pratonton mockup */
+    .mockup-nav{
+      display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
+      padding:10px 12px;
+      background:rgba(20,1,6,.92);
+      border-bottom:1px solid rgba(212,168,102,.28);
+      font:600 11px/1 system-ui,-apple-system,sans-serif;
+      letter-spacing:1.4px;text-transform:uppercase;
+    }
+    .mockup-nav a{
+      color:#dfcaa8;text-decoration:none;padding:6px 10px;border:1px solid transparent;transition:.2s;
+    }
+    .mockup-nav a:hover{color:var(--gold-bright);border-color:rgba(212,168,102,.35)}
+    .mockup-nav a.active{
+      color:#2b030e;background:linear-gradient(120deg,#d4a866,#e8c47e);
+    }
+
+    .stage{
+      max-width:1120px;
+      margin:0 auto;
+      padding:18px 12px 44px;
+    }
+    @media(min-width:960px){
+      .stage{padding:36px 28px 64px}
+    }
+
+    /* Buku Atur Cara */
+    .book{
+      position:relative;
+      background:linear-gradient(175deg,var(--vellum) 0%,#f5e7c9 55%,var(--vellum-deep) 100%);
+      border:2px solid var(--gold);
+      box-shadow:
+        0 28px 70px rgba(0,0,0,.78),
+        0 0 0 7px var(--maroon),
+        0 0 0 8px rgba(212,168,102,.45),
+        inset 0 0 42px rgba(142,100,37,.16);
+      overflow:hidden;
+    }
+    /* Jalur tenunan songket di pinggir atas & bawah */
+    .songket-band{
+      height:22px;
+      background-color:var(--maroon);
+      border-bottom:2px solid var(--gold);
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 22 L11 3 L22 22 L33 3 L44 22' fill='none' stroke='%23e8c47e' stroke-width='1.3'/%3E%3Cpath d='M11 10 L15 16 L11 21 L7 16 Z M33 10 L37 16 L33 21 L29 16 Z' fill='%23d4a866' fill-opacity='.65'/%3E%3Ccircle cx='22' cy='7' r='1.6' fill='%23f6de9c'/%3E%3C/svg%3E");
+      background-repeat:repeat-x;
+      background-position:center;
+    }
+    .songket-band.bottom{
+      border-bottom:0;border-top:2px solid var(--gold);
+      transform:scaleY(-1);
+    }
+
+    /* Penanda buku reben emas */
+    .ribbon-bookmark{
+      position:absolute;top:20px;right:22px;z-index:3;
+      width:30px;height:66px;
+      background:linear-gradient(180deg,#5c0720,#2b030e);
+      border-left:1px solid var(--gold-bright);
+      border-right:1px solid var(--gold-bright);
+      clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
+      display:flex;align-items:flex-start;justify-content:center;
+      padding-top:10px;
+      box-shadow:0 6px 12px rgba(0,0,0,.35);
+    }
+    .ribbon-bookmark span{
+      font:600 9px/1 'Cormorant Garamond',serif;
+      letter-spacing:1.2px;color:var(--gold-bright);
+      writing-mode:vertical-rl;text-transform:uppercase;
+    }
+
+    .book-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      position:relative;
+    }
+    @media(min-width:960px){
+      .book-grid{grid-template-columns:1fr 1fr}
+      /* Kesan lipatan tengah buku pada skrin besar */
+      .book-grid::after{
+        content:"";
+        position:absolute;top:0;bottom:0;left:50%;
+        width:36px;transform:translateX(-50%);
+        background:linear-gradient(90deg,transparent,rgba(66,4,24,.12) 48%,rgba(43,3,14,.22) 50%,rgba(66,4,24,.08) 54%,transparent);
+        pointer-events:none;
+      }
+    }
+
+    .folio{
+      padding:30px 22px 32px;
+      position:relative;
+    }
+    @media(min-width:960px){
+      .folio{padding:46px 46px 48px}
+    }
+    .folio-left{
+      text-align:center;
+      display:flex;flex-direction:column;justify-content:center;align-items:center;
+      border-bottom:1px solid rgba(142,100,37,.35);
+    }
+    @media(min-width:960px){
+      .folio-left{border-bottom:0;border-right:1px solid rgba(142,100,37,.25)}
+    }
+
+    .inner-rule{
+      position:relative;
+      border:1px solid rgba(142,100,37,.45);
+      padding:24px 18px;
+      width:100%;
+    }
+    .inner-rule::before{
+      content:"";position:absolute;inset:4px;
+      border:1px solid rgba(142,100,37,.22);
+      pointer-events:none;
+    }
+
+    .chapter-tag{
+      font:600 10.5px/1.4 system-ui,-apple-system,sans-serif;
+      letter-spacing:3.2px;text-transform:uppercase;
+      color:var(--maroon-rich);
+      margin-bottom:10px;
+    }
+    .crest-svg{width:84px;height:36px;margin:2px auto 12px;display:block;color:var(--gold-deep)}
+    .bismillah{
+      font-style:italic;font-size:17px;color:var(--ink-soft);margin:0 0 14px;
+    }
+    .parents{
+      font-size:19px;font-weight:700;line-height:1.5;color:var(--maroon);
+      margin:0 0 12px;
+    }
+    .invite-copy{
+      font-size:17px;line-height:1.55;color:var(--ink-soft);
+      max-width:34ch;margin:0 auto 14px;
+    }
+    .couple-names{
+      font-family:'Italiana','Playfair Display',Georgia,serif;
+      font-size:clamp(30px,5.2vw,42px);
+      line-height:1.15;
+      color:var(--maroon-rich);
+      margin:6px 0 4px;
+    }
+    .couple-full{
+      font-size:16px;font-style:italic;color:var(--ink-soft);margin-bottom:18px;
+    }
+    .date-seal{
+      display:inline-flex;flex-direction:column;gap:2px;
+      padding:12px 20px;
+      background:linear-gradient(135deg,var(--maroon),var(--maroon-rich));
+      color:var(--vellum);
+      border:1px solid var(--gold);
+      box-shadow:0 8px 20px rgba(43,3,14,.25);
+    }
+    .date-seal strong{
+      font-family:'Playfair Display',serif;font-size:18px;letter-spacing:.6px;color:var(--gold-bright);
+    }
+    .date-seal span{
+      font:600 11px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:#f4e3c3;
+    }
+
+    /* Halaman Kanan: Atur Cara */
+    .folio-right-head{
+      text-align:center;margin-bottom:22px;
+    }
+    .folio-right-head h2{
+      margin:4px 0 2px;
+      font-family:'Playfair Display',Georgia,serif;
+      font-size:30px;font-weight:700;color:var(--maroon);
+    }
+    .folio-right-head p{
+      margin:0;font-style:italic;font-size:17px;color:var(--ink-soft);
+    }
+
+    .program-list{
+      list-style:none;margin:0;padding:0;
+      display:flex;flex-direction:column;gap:4px;
+    }
+    .program-item{
+      display:grid;
+      grid-template-columns:108px 1fr;
+      gap:14px;
+      align-items:start;
+      padding:12px 10px;
+      opacity:0;
+      transform:translateY(14px);
+      transition:opacity .55s ease,transform .55s ease;
+    }
+    .program-item.in{opacity:1;transform:none}
+
+    .time-badge{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;
+      padding:7px 8px;
+      background:linear-gradient(145deg,#edd5a2,#cfa057);
+      color:var(--maroon-deep);
+      border:1px solid var(--gold-deep);
+      font-family:system-ui,-apple-system,sans-serif;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+    }
+    .time-badge b{font-size:14px;letter-spacing:.4px;line-height:1.15}
+    .time-badge span{font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;opacity:.85}
+
+    .event-desc h3{
+      margin:0 0 2px;
+      font-family:'Playfair Display',Georgia,serif;
+      font-size:20px;font-weight:600;color:var(--maroon);
+    }
+    .event-desc p{
+      margin:0;font-size:16.5px;line-height:1.4;color:var(--ink-soft);
+    }
+
+    .ornament-divider{
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      padding:2px 0;
+      opacity:0;transform:scale(.94);
+      transition:opacity .5s ease,transform .5s ease;
+    }
+    .ornament-divider.in{opacity:1;transform:none}
+    .ornament-divider::before,.ornament-divider::after{
+      content:"";height:1px;flex:1;
+      background:linear-gradient(90deg,transparent,rgba(142,100,37,.5),transparent);
+    }
+    .ornament-divider svg{width:34px;height:14px;color:var(--gold-deep);flex-shrink:0}
+
+    .book-actions{
+      margin-top:24px;
+      padding-top:18px;
+      border-top:1px solid rgba(142,100,37,.35);
+      display:grid;grid-template-columns:1fr;gap:10px;
+    }
+    @media(min-width:460px){
+      .book-actions{grid-template-columns:1fr 1fr}
+    }
+    .btn-folio{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:12px 16px;
+      text-decoration:none;cursor:pointer;
+      font:600 12px/1.2 system-ui,-apple-system,sans-serif;
+      letter-spacing:1.6px;text-transform:uppercase;
+      transition:background .2s,transform .15s;
+    }
+    .btn-folio:active{transform:scale(.98)}
+    .btn-maroon{
+      background:var(--maroon);color:var(--gold-bright);
+      border:1px solid var(--gold-deep);
+    }
+    .btn-maroon:hover{background:var(--maroon-rich)}
+    .btn-outline{
+      background:transparent;color:var(--maroon);
+      border:1px solid var(--maroon);
+    }
+    .btn-outline:hover{background:rgba(43,3,14,.08)}
+
+    .salam-drawer{
+      margin-top:12px;
+      padding:14px 16px;
+      background:rgba(43,3,14,.06);
+      border-left:3px solid var(--gold-deep);
+      font-size:16px;line-height:1.5;color:var(--maroon);
+      display:none;
+    }
+    .salam-drawer.open{display:block;animation:fadeSlide .25s ease}
+    @keyframes fadeSlide{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+    .page-no{
+      margin-top:16px;text-align:center;
+      font:600 10px/1 system-ui,-apple-system,sans-serif;
+      letter-spacing:2.4px;color:var(--gold-deep);text-transform:uppercase;
+    }
+    @media(prefers-reduced-motion:reduce){
+      .program-item,.ornament-divider{opacity:1!important;transform:none!important;transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <nav class="mockup-nav" aria-label="Navigasi Mockup">
+    <a href="index.html">← Indeks</a>
+    <a class="active" href="majlis.html">Majlis</a>
+    <a href="lokasi.html">Lokasi</a>
+    <a href="rsvp.html">RSVP</a>
+    <a href="galeri.html">Galeri</a>
+  </nav>
+
+  <main class="stage">
+    <article class="book" aria-label="Buku Atur Cara Walimatulurus">
+      <div class="songket-band" aria-hidden="true"></div>
+      <div class="ribbon-bookmark" aria-hidden="true"><span>12 Dis</span></div>
+
+      <div class="book-grid">
+        <!-- Halaman Kiri: Warkah Jemputan -->
+        <section class="folio folio-left">
+          <div class="inner-rule">
+            <div class="chapter-tag">Folio I · Warkah Undangan</div>
+            <svg class="crest-svg" viewBox="0 0 120 44" fill="none" aria-hidden="true">
+              <path d="M12 22 C28 8, 42 8, 60 22 C78 8, 92 8, 108 22 C92 36, 78 36, 60 22 C42 36, 28 36, 12 22 Z" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="60" cy="22" r="4.5" fill="currentColor"/>
+              <circle cx="32" cy="22" r="2" fill="currentColor"/>
+              <circle cx="88" cy="22" r="2" fill="currentColor"/>
+            </svg>
+            <p class="bismillah">Dengan Nama Allah Yang Maha Pemurah Lagi Maha Penyayang</p>
+            <p class="parents">Haji Ismail &amp; Hajah Salmah<br><span style="font-weight:400;font-style:italic">bersama</span><br>Encik Rahman &amp; Puan Mariam</p>
+            <p class="invite-copy">Dengan penuh rasa kesyukuran dan rendah diri, kami menjemput Dato’ / Datin / Tuan / Puan sekeluarga ke majlis penyatuan kasih anakanda kami</p>
+            <h1 class="couple-names">Amir &amp; Aisyah</h1>
+            <div class="couple-full">Amir bin Ismail &amp; Aisyah binti Rahman</div>
+            <div class="date-seal">
+              <strong>Ahad · 12 Disember 2027</strong>
+              <span>11 Safar 1449H · Dewan Perdana FELDA</span>
+            </div>
+          </div>
+          <div class="page-no">Halaman 01</div>
+        </section>
+
+        <!-- Halaman Kanan: Buku Atur Cara -->
+        <section class="folio folio-right">
+          <div class="folio-right-head">
+            <div class="chapter-tag">Folio II · Susunan Majlis</div>
+            <h2>Buku Atur Cara</h2>
+            <p>Atur cara rasmi sepanjang majlis berlangsung</p>
+          </div>
+
+          <ol class="program-list">
+            <li class="program-item" data-reveal>
+              <div class="time-badge"><b>11:00</b><span>Pagi</span></div>
+              <div class="event-desc">
+                <h3>Ketibaan Tetamu &amp; Jamuan</h3>
+                <p>Penyambutan tetamu di foyer utama beserta hidangan selera Melayu klasik.</p>
+              </div>
+            </li>
+
+            <li class="ornament-divider" data-reveal aria-hidden="true">
+              <svg viewBox="0 0 40 16" fill="none"><path d="M2 8 C10 2, 16 14, 20 8 C24 2, 30 14, 38 8" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="8" r="2.2" fill="currentColor"/></svg>
+            </li>
+
+            <li class="program-item" data-reveal>
+              <div class="time-badge"><b>11:45</b><span>Pagi</span></div>
+              <div class="event-desc">
+                <h3>Majlis Akad Nikah</h3>
+                <p>Ijab dan kabul di ruang pelamin utama, diikuti bacaan doa kesyukuran.</p>
+              </div>
+            </li>
+
+            <li class="ornament-divider" data-reveal aria-hidden="true">
+              <svg viewBox="0 0 40 16" fill="none"><path d="M2 8 C10 2, 16 14, 20 8 C24 2, 30 14, 38 8" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="8" r="2.2" fill="currentColor"/></svg>
+            </li>
+
+            <li class="program-item" data-reveal>
+              <div class="time-badge"><b>12:30</b><span>Tengah Hari</span></div>
+              <div class="event-desc">
+                <h3>Perarakan &amp; Persandingan</h3>
+                <p>Palu kompang mengiringi ketibaan raja sehari ke singgahsana pelamin.</p>
+              </div>
+            </li>
+
+            <li class="ornament-divider" data-reveal aria-hidden="true">
+              <svg viewBox="0 0 40 16" fill="none"><path d="M2 8 C10 2, 16 14, 20 8 C24 2, 30 14, 38 8" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="8" r="2.2" fill="currentColor"/></svg>
+            </li>
+
+            <li class="program-item" data-reveal>
+              <div class="time-badge"><b>1:15</b><span>Petang</span></div>
+              <div class="event-desc">
+                <h3>Santapan Makan Beradab</h3>
+                <p>Jamuan pengantin bersama kedua-dua belah keluarga dan tetamu kehormat.</p>
+              </div>
+            </li>
+
+            <li class="ornament-divider" data-reveal aria-hidden="true">
+              <svg viewBox="0 0 40 16" fill="none"><path d="M2 8 C10 2, 16 14, 20 8 C24 2, 30 14, 38 8" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="8" r="2.2" fill="currentColor"/></svg>
+            </li>
+
+            <li class="program-item" data-reveal>
+              <div class="time-badge"><b>4:00</b><span>Petang</span></div>
+              <div class="event-desc">
+                <h3>Sesi Bergambar &amp; Bersurai</h3>
+                <p>Kenangan keluarga dan sahabat handai sebelum majlis melabuhkan tirai.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="book-actions">
+            <a class="btn-folio btn-maroon" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walimatulurus%20Amir%20%26%20Aisyah&dates=20271212T030000Z/20271212T080000Z&location=Dewan%20Perdana%20FELDA%2C%20Jalan%20Maktab%2C%20Kuala%20Lumpur">Simpan ke Kalendar</a>
+            <button type="button" class="btn-folio btn-outline" id="salam-btn" aria-expanded="false">Salam Kaut &amp; Adab</button>
+          </div>
+
+          <div class="salam-drawer" id="salam-box">
+            <strong>Kehadiran &amp; Doa Anda:</strong> Tiada hadiah yang lebih bermakna selain kehadiran serta doa restu anda buat mempelai. Pakaian disarankan: Baju Melayu / Kebaya / Batik Klasik.
+          </div>
+
+          <div class="page-no">Halaman 02</div>
+        </section>
+      </div>
+
+      <div class="songket-band bottom" aria-hidden="true"></div>
+    </article>
+  </main>
+
+  <script>
+    const els = document.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('in'), idx * 55);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(el => io.observe(el));
+    } else {
+      els.forEach(el => el.classList.add('in'));
+    }
+
+    const salamBtn = document.getElementById('salam-btn');
+    const salamBox = document.getElementById('salam-box');
+    salamBtn.addEventListener('click', () => {
+      const open = salamBox.classList.toggle('open');
+      salamBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  </script>
+</body>
+</html>

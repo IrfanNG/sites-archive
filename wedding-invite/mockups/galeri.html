@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Galeri · Album Dinding — Amir &amp; Aisyah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Italiana&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --wood-dark:#140307;
+      --wood-mid:#25070e;
+      --maroon:#2b030e;
+      --maroon-rich:#420418;
+      --cream:#faf2e1;
+      --cream-soft:#e9d6b5;
+      --gold:#d4a866;
+      --gold-bright:#e8c47e;
+      --gold-dark:#885e22;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;padding:0;min-height:100%;
+      background-color:var(--wood-dark);
+      color:var(--cream);
+      font-family:'Cormorant Garamond',Georgia,serif;
+      /* Dinding kayu gelap + baldu dengan cahaya galeri */
+      background-image:
+        radial-gradient(circle at 50% 10%,rgba(128,18,46,.32),transparent 58%),
+        repeating-linear-gradient(90deg,rgba(255,215,150,.018) 0 1px,transparent 1px 18px,rgba(0,0,0,.18) 18px 20px),
+        linear-gradient(180deg,#1a0409,#120206);
+    }
+    .mockup-nav{
+      display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
+      padding:10px 12px;
+      background:rgba(16,2,6,.95);
+      border-bottom:1px solid rgba(212,168,102,.28);
+      font:600 11px/1 system-ui,-apple-system,sans-serif;
+      letter-spacing:1.4px;text-transform:uppercase;
+    }
+    .mockup-nav a{
+      color:#dfcaa8;text-decoration:none;padding:6px 10px;border:1px solid transparent;transition:.2s;
+    }
+    .mockup-nav a:hover{color:var(--gold-bright);border-color:rgba(212,168,102,.35)}
+    .mockup-nav a.active{
+      color:#2b030e;background:linear-gradient(120deg,#d4a866,#e8c47e);
+    }
+
+    .gallery-wall{
+      max-width:1280px;
+      margin:0 auto;
+      padding:20px 14px 56px;
+      display:flex;flex-direction:column;gap:22px;
+    }
+    @media(min-width:960px){
+      .gallery-wall{padding:36px 32px 72px;gap:28px}
+    }
+
+    /* Kepala Galeri & Butang QR */
+    .wall-header{
+      display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;
+      padding-bottom:16px;
+      border-bottom:1px solid rgba(212,168,102,.32);
+    }
+    .kicker{
+      font:600 10.5px/1.4 system-ui,-apple-system,sans-serif;
+      letter-spacing:3px;text-transform:uppercase;color:var(--gold-bright);
+    }
+    .wall-header h1{
+      margin:4px 0 2px;
+      font-family:'Italiana','Playfair Display',Georgia,serif;
+      font-size:clamp(32px,5vw,48px);font-weight:400;line-height:1.05;color:#fff4dc;
+    }
+    .wall-sub{
+      margin:0;font-style:italic;font-size:18px;color:var(--cream-soft);
+    }
+    .qr-trigger{
+      cursor:pointer;
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 16px;
+      background:linear-gradient(135deg,#3d0516,#23020b);
+      border:1px solid var(--gold);
+      color:var(--gold-bright);
+      font:600 11.5px/1.2 system-ui,-apple-system,sans-serif;
+      letter-spacing:1.6px;text-transform:uppercase;
+      box-shadow:0 6px 18px rgba(0,0,0,.45);
+      transition:.2s;
+    }
+    .qr-trigger:hover{background:#52071e;border-color:#ffe4a6}
+
+    /* Bar Kawalan: Carian Kaca Pembesar + Upload Ringkas */
+    .control-deck{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:18px;
+      align-items:start;
+    }
+    @media(min-width:960px){
+      .control-deck{grid-template-columns:1.15fr .85fr;gap:24px}
+    }
+
+    .search-panel{
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .loupe-search{
+      position:relative;display:flex;align-items:center;
+      background:rgba(36,6,14,.92);
+      border:1px solid rgba(212,168,102,.52);
+      box-shadow:inset 0 2px 10px rgba(0,0,0,.45),0 8px 22px rgba(0,0,0,.35);
+      padding:4px 6px 4px 14px;
+    }
+    .loupe-ico{
+      width:22px;height:22px;color:var(--gold-bright);flex-shrink:0;margin-right:10px;
+    }
+    .loupe-search input{
+      width:100%;border:0;background:transparent;outline:none;
+      color:var(--cream);
+      font:500 16px/1.4 'Cormorant Garamond',Georgia,serif;
+      padding:9px 8px 9px 0;
+    }
+    .loupe-search input::placeholder{color:rgba(233,214,181,.55);font-style:italic}
+
+    .filter-chips{
+      display:flex;flex-wrap:wrap;gap:8px;
+    }
+    .chip{
+      cursor:pointer;
+      padding:6px 12px;
+      background:rgba(43,3,14,.75);
+      border:1px solid rgba(212,168,102,.32);
+      color:var(--cream-soft);
+      font:600 11px/1.2 system-ui,-apple-system,sans-serif;
+      letter-spacing:1.2px;text-transform:uppercase;
+      transition:.2s;
+    }
+    .chip.on,.chip:hover{
+      background:linear-gradient(120deg,#c9964f,#e8c47e);
+      color:#2b030e;border-color:#f8dfa5;
+    }
+
+    /* Borang Muat Naik Gaya Buku Katalog */
+    .ledger-upload{
+      background:linear-gradient(160deg,rgba(43,3,14,.92),rgba(24,2,8,.96));
+      border:1px solid rgba(212,168,102,.48);
+      padding:16px 16px 18px;
+      box-shadow:0 16px 38px rgba(0,0,0,.55),inset 0 0 0 4px rgba(212,168,102,.07);
+    }
+    .ledger-head{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      margin-bottom:10px;padding-bottom:8px;
+      border-bottom:1px solid rgba(212,168,102,.25);
+    }
+    .ledger-head h2{
+      margin:0;font-family:'Playfair Display',serif;font-size:20px;color:var(--gold-bright);
+    }
+    .ledger-head span{
+      font:600 10px/1 system-ui,-apple-system,sans-serif;
+      letter-spacing:1.6px;text-transform:uppercase;color:#d8be98;
+    }
+    .upload-grid{
+      display:grid;grid-template-columns:1fr;gap:9px;
+    }
+    @media(min-width:540px){
+      .upload-grid{grid-template-columns:1fr 1fr}
+      .upload-grid .full{grid-column:1 / -1}
+    }
+    .ledger-input{
+      width:100%;padding:10px 12px;
+      background:#fdf5e3;color:#2b030e;
+      border:1px solid var(--gold);
+      font:500 14px/1.3 system-ui,-apple-system,sans-serif;
+      outline:none;
+    }
+    .ledger-file{
+      width:100%;padding:8px 10px;
+      background:rgba(250,242,225,.08);color:var(--cream);
+      border:1px dashed rgba(212,168,102,.55);
+      font:500 13px/1.3 system-ui,-apple-system,sans-serif;
+    }
+    .ledger-btn{
+      cursor:pointer;
+      padding:11px 16px;
+      background:linear-gradient(115deg,#c9964f,#f1d494,#d4a866);
+      color:#2b030e;border:1px solid #fae3a8;
+      font:700 12px/1.2 system-ui,-apple-system,sans-serif;
+      letter-spacing:1.6px;text-transform:uppercase;
+    }
+    .upload-note{
+      margin:4px 0 0;min-height:1.2em;
+      font:500 12.5px/1.4 system-ui,-apple-system,sans-serif;color:var(--gold-bright);
+    }
+
+    /* Dinding Bingkai Emas Bervariasi */
+    .salon-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+      align-items:start;
+    }
+    @media(min-width:720px){
+      .salon-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+    }
+    @media(min-width:1100px){
+      .salon-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+    }
+
+    .heirloom-frame{
+      margin:0;
+      display:flex;flex-direction:column;align-items:center;gap:10px;
+      cursor:pointer;
+      transition:transform .25s ease;
+    }
+    .heirloom-frame:hover{transform:translateY(-4px)}
+
+    /* Bingkai Emas Antik */
+    .gilded-outer{
+      width:100%;
+      padding:9px;
+      background:linear-gradient(135deg,#8d6122,#f2d594 38%,#9c6f2c 68%,#e6c178);
+      box-shadow:0 18px 36px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,250,225,.65);
+    }
+    .gilded-matte{
+      background:var(--cream);
+      padding:8px;
+      border:2px solid #4a2a0a;
+      box-shadow:inset 0 2px 8px rgba(43,3,14,.28);
+    }
+    .gilded-matte img{
+      width:100%;height:175px;object-fit:cover;display:block;
+      background:#22030b;
+    }
+    @media(min-width:720px){
+      .gilded-matte img{height:215px}
+    }
+
+    /* Variasi Bingkai Kubah (Arch) */
+    .heirloom-frame.arch .gilded-outer,
+    .heirloom-frame.arch .gilded-matte,
+    .heirloom-frame.arch img{
+      border-top-left-radius:120px;
+      border-top-right-radius:120px;
+    }
+    /* Variasi Bingkai Oval */
+    .heirloom-frame.oval .gilded-outer,
+    .heirloom-frame.oval .gilded-matte,
+    .heirloom-frame.oval img{
+      border-radius:50% / 44%;
+    }
+
+    /* Plak Loyang Bawah Gambar */
+    .brass-plaque{
+      min-width:78%;max-width:94%;
+      padding:6px 12px;
+      text-align:center;
+      background:linear-gradient(180deg,#e4be77,#b8843b);
+      color:#24020a;
+      border:1px solid #fbe3aa;
+      box-shadow:0 6px 14px rgba(0,0,0,.55);
+    }
+    .brass-plaque strong{
+      display:block;
+      font-family:'Playfair Display',serif;
+      font-size:13.5px;line-height:1.2;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .brass-plaque span{
+      display:block;
+      font:600 9.5px/1.3 system-ui,-apple-system,sans-serif;
+      letter-spacing:1.2px;text-transform:uppercase;opacity:.82;
+    }
+
+    .empty-wall{
+      grid-column:1 / -1;
+      text-align:center;padding:34px 16px;
+      border:1px dashed rgba(212,168,102,.35);
+      color:var(--cream-soft);font-size:19px;font-style:italic;
+    }
+
+    /* Modal Lightbox & QR */
+    dialog.luxury-modal{
+      margin:auto;padding:16px;border:0;background:transparent;
+      max-width:100vw;max-height:100dvh;width:100%;height:100%;
+    }
+    dialog.luxury-modal:not([open]){display:none}
+    dialog.luxury-modal[open]{display:grid;place-items:center}
+    dialog.luxury-modal::backdrop{
+      background:rgba(12,1,4,.8);
+      backdrop-filter:blur(8px);
+    }
+    .modal-box{
+      width:min(420px,100%);
+      background:linear-gradient(160deg,#3d0415,#1f020a);
+      border:1px solid var(--gold);
+      padding:18px;
+      box-shadow:0 28px 70px rgba(0,0,0,.8);
+      display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
+      color:var(--cream);
+    }
+    .modal-head{
+      width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding-bottom:8px;border-bottom:1px solid rgba(212,168,102,.28);
+    }
+    .modal-close{
+      cursor:pointer;width:32px;height:32px;border-radius:50%;
+      border:1px solid var(--gold);background:#2b030e;color:var(--gold-bright);
+      font-size:16px;display:grid;place-items:center;
+    }
+    .lightbox-img{
+      width:100%;max-height:58vh;object-fit:contain;
+      border:6px solid #d4a866;background:#130105;
+    }
+    .qr-preview{
+      width:240px;height:240px;padding:10px;background:#fff;border-radius:8px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="mockup-nav" aria-label="Navigasi Mockup">
+    <a href="index.html">← Indeks</a>
+    <a href="majlis.html">Majlis</a>
+    <a href="lokasi.html">Lokasi</a>
+    <a href="rsvp.html">RSVP</a>
+    <a class="active" href="galeri.html">Galeri</a>
+  </nav>
+
+  <main class="gallery-wall">
+    <header class="wall-header">
+      <div>
+        <div class="kicker">Dinding Memori · Galeri Majlis</div>
+        <h1>Album Kenangan</h1>
+        <p class="wall-sub">Bingkai detik indah yang dirakam oleh keluarga dan tetamu terhormat.</p>
+      </div>
+      <button type="button" class="qr-trigger" id="open-qr">
+        <span>▦</span><span>Kod QR Album</span>
+      </button>
+    </header>
+
+    <section class="control-deck" aria-label="Carian dan Serahan Foto">
+      <div class="search-panel">
+        <div class="loupe-search">
+          <svg class="loupe-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.8-3.8"/>
+            <circle cx="11" cy="11" r="3.5" stroke-opacity=".45"/>
+          </svg>
+          <input type="search" id="search-input" placeholder="Cari nama tetamu atau tajuk detik…" aria-label="Cari album">
+        </div>
+        <div class="filter-chips" role="group" aria-label="Tapis kategori">
+          <button type="button" class="chip on" data-cat="semua">Semua Bingkai</button>
+          <button type="button" class="chip" data-cat="dewan">Dewan &amp; Tirai</button>
+          <button type="button" class="chip" data-cat="adat">Adat &amp; Pelamin</button>
+          <button type="button" class="chip" data-cat="tetamu">Tetamu</button>
+        </div>
+      </div>
+
+      <form class="ledger-upload" id="upload-form">
+        <div class="ledger-head">
+          <h2>Serah Foto ke Album</h2>
+          <span>Bingkai Emas</span>
+        </div>
+        <div class="upload-grid">
+          <input class="ledger-input" name="nama" type="text" required maxlength="60" placeholder="Nama anda">
+          <input class="ledger-input" name="tajuk" type="text" maxlength="50" placeholder="Tajuk detik (pilihan)">
+          <input class="ledger-file full" name="media" type="file" accept="image/*" required>
+          <button type="submit" class="ledger-btn full">Abadikan Dalam Album</button>
+        </div>
+        <p class="upload-note" id="upload-note"></p>
+      </form>
+    </section>
+
+    <section class="salon-grid" id="album-grid" aria-label="Senarai Foto Berbingkai"></section>
+  </main>
+
+  <!-- Lightbox Bingkai -->
+  <dialog class="luxury-modal" id="lightbox" aria-modal="true" aria-labelledby="lb-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="kicker" id="lb-title">Bingkai Album</span>
+        <button type="button" class="modal-close" id="lb-close" aria-label="Tutup">✕</button>
+      </div>
+      <img class="lightbox-img" id="lb-img" alt="">
+      <div class="brass-plaque" style="width:100%">
+        <strong id="lb-cap"></strong>
+        <span id="lb-author"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Popup Kod QR Mockup -->
+  <dialog class="luxury-modal" id="qr-dialog" aria-modal="true" aria-labelledby="qr-head-title">
+    <div class="modal-box" style="width:min(340px,100%)">
+      <div class="modal-head">
+        <span class="kicker" id="qr-head-title">Kod QR Galeri</span>
+        <button type="button" class="modal-close" id="qr-close" aria-label="Tutup">✕</button>
+      </div>
+      <svg class="qr-preview" viewBox="0 0 120 120" role="img" aria-label="Pratonton Kod QR Galeri">
+        <rect width="120" height="120" fill="#ffffff"/>
+        <g fill="#2b030e">
+          <rect x="10" y="10" width="28" height="28"/><rect x="15" y="15" width="18" height="18" fill="#fff"/><rect x="19" y="19" width="10" height="10"/>
+          <rect x="82" y="10" width="28" height="28"/><rect x="87" y="15" width="18" height="18" fill="#fff"/><rect x="91" y="19" width="10" height="10"/>
+          <rect x="10" y="82" width="28" height="28"/><rect x="15" y="87" width="18" height="18" fill="#fff"/><rect x="19" y="91" width="10" height="10"/>
+          <rect x="46" y="14" width="6" height="6"/><rect x="58" y="14" width="10" height="6"/><rect x="46" y="26" width="12" height="6"/>
+          <rect x="14" y="46" width="6" height="12"/><rect x="26" y="52" width="12" height="6"/><rect x="44" y="44" width="18" height="18" fill="#8e6426"/>
+          <rect x="49" y="49" width="8" height="8" fill="#fff"/><rect x="68" y="44" width="8" height="14"/><rect x="84" y="46" width="18" height="6"/>
+          <rect x="46" y="68" width="12" height="6"/><rect x="66" y="66" width="14" height="14"/><rect x="88" y="68" width="16" height="8"/>
+          <rect x="46" y="84" width="8" height="18"/><rect x="60" y="88" width="14" height="6"/><rect x="82" y="86" width="10" height="10"/><rect x="98" y="94" width="12" height="12"/>
+        </g>
+      </svg>
+      <p style="margin:0;font-size:16px;color:var(--cream-soft)">Imbas untuk muat naik foto terus ke Album Kenangan.</p>
+    </div>
+  </dialog>
+
+  <script>
+    function artSVG(title, motif, bg1, bg2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460">
+        <defs>
+          <radialGradient id="g" cx="50%" cy="40%" r="70%">
+            <stop offset="0%" stop-color="${bg1}"/>
+            <stop offset="100%" stop-color="${bg2}"/>
+          </radialGradient>
+        </defs>
+        <rect width="400" height="460" fill="url(#g)"/>
+        <rect x="18" y="18" width="364" height="424" fill="none" stroke="#d4a866" stroke-opacity=".45" stroke-width="2"/>
+        <path d="M50 370 Q200 280 350 370" fill="none" stroke="#e8c47e" stroke-opacity=".35" stroke-width="2"/>
+        ${motif}
+        <text x="200" y="410" text-anchor="middle" fill="#f7e2b2" font-family="Georgia,serif" font-size="20" font-style="italic">${title.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const items = [
+      {
+        src: 'dewan.png',
+        title: 'Dewan Perdana FELDA',
+        author: 'Fotografer Rasmi',
+        cat: 'dewan',
+        shape: 'arch'
+      },
+      {
+        src: 'langsir.png',
+        title: 'Tirai Songket Maroon',
+        author: 'Dekorasi Utama',
+        cat: 'dewan',
+        shape: 'rect'
+      },
+      {
+        src: artSVG('Pelamin Diraja', '<path d="M110 300 V190 Q200 100 290 190 V300 Z" fill="none" stroke="#e8c47e" stroke-width="3"/><circle cx="200" cy="185" r="34" fill="#d4a866" fill-opacity=".22" stroke="#e8c47e" stroke-width="2"/><path d="M160 285 H240 V255 H160 Z" fill="#d4a866" fill-opacity=".35" stroke="#e8c47e"/>', '#5c0721', '#1a0108'),
+        title: 'Singgahsana Pelamin',
+        author: 'Hajah Salmah',
+        cat: 'adat',
+        shape: 'rect'
+      },
+      {
+        src: artSVG('Cincin & Tepak Sirih', '<circle cx="176" cy="210" r="38" fill="none" stroke="#f0cf89" stroke-width="7"/><circle cx="224" cy="210" r="38" fill="none" stroke="#d4a866" stroke-width="7"/><path d="M176 168 L184 152 L192 168 Z" fill="#fff2d0"/>', '#470619', '#190207'),
+        title: 'Utusan Cincin Pertunangan',
+        author: 'Irfan Hakim',
+        cat: 'adat',
+        shape: 'oval'
+      },
+      {
+        src: artSVG('Bunga Manggar & Kompang', '<circle cx="155" cy="195" r="46" fill="#d4a866" fill-opacity=".22" stroke="#e8c47e" stroke-width="3"/><circle cx="155" cy="195" r="24" fill="none" stroke="#f3d89c" stroke-width="1.5"/><path d="M250 285 V155 M250 155 L225 125 M250 155 L250 115 M250 155 L275 125" stroke="#e8c47e" stroke-width="3" stroke-linecap="round"/>', '#610924', '#21030b'),
+        title: 'Palu Kompang Pengantin',
+        author: 'Keluarga Encik Rahman',
+        cat: 'tetamu',
+        shape: 'arch'
+      },
+      {
+        src: artSVG('Santapan Beradab', '<ellipse cx="200" cy="240" rx="86" ry="26" fill="#d4a866" fill-opacity=".25" stroke="#e8c47e" stroke-width="2"/><path d="M142 230 Q200 140 258 230" fill="none" stroke="#f2d697" stroke-width="2.5"/><circle cx="200" cy="176" r="7" fill="#f2d697"/>', '#52061c', '#180107'),
+        title: 'Hidangan Makan Beradab',
+        author: 'Aina & Syafiq',
+        cat: 'tetamu',
+        shape: 'rect'
+      }
+    ];
+
+    let activeCat = 'semua';
+    let query = '';
+    const grid = document.getElementById('album-grid');
+
+    function renderAlbum() {
+      const q = query.trim().toLowerCase();
+      const list = items.filter(it => {
+        const catOk = activeCat === 'semua' || it.cat === activeCat;
+        const qOk = !q || it.title.toLowerCase().includes(q) || it.author.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      grid.replaceChildren();
+      if (!list.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-wall';
+        empty.textContent = 'Tiada bingkai sepadan dengan carian anda.';
+        grid.append(empty);
+        return;
+      }
+      for (const it of list) {
+        const fig = document.createElement('figure');
+        fig.className = 'heirloom-frame ' + (it.shape || 'rect');
+        fig.tabIndex = 0;
+        fig.innerHTML = `
+          <div class="gilded-outer">
+            <div class="gilded-matte">
+              <img src="${it.src}" alt="${it.title}">
+            </div>
+          </div>
+          <figcaption class="brass-plaque">
+            <strong>${it.title}</strong>
+            <span>Oleh ${it.author}</span>
+          </figcaption>`;
+        const openLb = () => {
+          document.getElementById('lb-img').src = it.src;
+          document.getElementById('lb-img').alt = it.title;
+          document.getElementById('lb-cap').textContent = it.title;
+          document.getElementById('lb-author').textContent = 'Dirakam oleh ' + it.author;
+          document.getElementById('lightbox').showModal();
+        };
+        fig.addEventListener('click', openLb);
+        fig.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(); } });
+        grid.append(fig);
+      }
+    }
+
+    document.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        activeCat = btn.dataset.cat;
+        renderAlbum();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      query = e.target.value;
+      renderAlbum();
+    });
+
+    document.getElementById('upload-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const form = e.target;
+      const nama = form.elements.nama.value.trim();
+      const tajuk = form.elements.tajuk.value.trim() || 'Kenangan Majlis';
+      const file = form.elements.media.files[0];
+      if (!nama || !file) return;
+      const url = URL.createObjectURL(file);
+      items.unshift({ src: url, title: tajuk, author: nama, cat: 'tetamu', shape: 'arch' });
+      form.reset();
+      document.getElementById('upload-note').textContent = `Bingkai "${tajuk}" berjaya digantung ke dinding album.`;
+      activeCat = 'semua';
+      document.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b.dataset.cat === 'semua'));
+      renderAlbum();
+    });
+
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lb-close').onclick = () => lb.close();
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+    const qrDlg = document.getElementById('qr-dialog');
+    document.getElementById('open-qr').onclick = () => qrDlg.showModal();
+    document.getElementById('qr-close').onclick = () => qrDlg.close();
+    qrDlg.addEventListener('click', e => { if (e.target === qrDlg) qrDlg.close(); });
+
+    renderAlbum();
+  </script>
+</body>
+</html>

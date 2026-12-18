@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lokasi · Peta Undangan — Amir &amp; Aisyah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Italiana&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --maroon-deep:#190108;
+      --maroon:#2b030e;
+      --maroon-rich:#420418;
+      --cream:#faf2e1;
+      --cream-soft:#e8d3b0;
+      --gold:#d4a866;
+      --gold-bright:#e8c47e;
+      --gold-deep:#8b6123;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;padding:0;min-height:100%;
+      background-color:var(--maroon-deep);
+      color:var(--cream);
+      font-family:'Cormorant Garamond',Georgia,serif;
+      background-image:
+        radial-gradient(circle at 20% 20%,rgba(110,12,40,.45),transparent 55%),
+        radial-gradient(circle at 80% 80%,rgba(66,4,24,.7),transparent 55%),
+        linear-gradient(rgba(212,168,102,.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(212,168,102,.04) 1px,transparent 1px);
+      background-size:100% 100%,100% 100%,44px 44px,44px 44px;
+    }
+    .mockup-nav{
+      display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
+      padding:10px 12px;
+      background:rgba(20,1,6,.94);
+      border-bottom:1px solid rgba(212,168,102,.28);
+      font:600 11px/1 system-ui,-apple-system,sans-serif;
+      letter-spacing:1.4px;text-transform:uppercase;
+    }
+    .mockup-nav a{
+      color:#dfcaa8;text-decoration:none;padding:6px 10px;border:1px solid transparent;transition:.2s;
+    }
+    .mockup-nav a:hover{color:var(--gold-bright);border-color:rgba(212,168,102,.35)}
+    .mockup-nav a.active{
+      color:#2b030e;background:linear-gradient(120deg,#d4a866,#e8c47e);
+    }
+
+    .folio-shell{
+      max-width:1240px;
+      margin:0 auto;
+      padding:18px 14px 42px;
+    }
+    @media(min-width:960px){
+      .folio-shell{padding:38px 32px 60px}
+    }
+
+    .atlas-plate{
+      position:relative;
+      background:linear-gradient(155deg,rgba(43,3,14,.94),rgba(23,1,7,.98));
+      border:1px solid rgba(212,168,102,.55);
+      padding:22px 16px;
+      box-shadow:0 30px 75px rgba(0,0,0,.72),inset 0 0 0 5px rgba(212,168,102,.08);
+    }
+    @media(min-width:960px){
+      .atlas-plate{padding:38px 40px}
+    }
+
+    /* Ukiran sudut emas */
+    .corner{
+      position:absolute;width:44px;height:44px;color:var(--gold-bright);pointer-events:none;
+    }
+    .corner.tl{top:8px;left:8px}
+    .corner.tr{top:8px;right:8px;transform:scaleX(-1)}
+    .corner.bl{bottom:8px;left:8px;transform:scaleY(-1)}
+    .corner.br{bottom:8px;right:8px;transform:scale(-1,-1)}
+
+    .atlas-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media(min-width:960px){
+      .atlas-grid{
+        grid-template-columns:1.25fr .85fr;
+        gap:34px;
+      }
+    }
+
+    /* Bingkai Peta Antik + Peta Sebenar */
+    .map-stage{
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .map-toolbar{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    }
+    .coord-pill{
+      font:600 11px/1.2 system-ui,-apple-system,sans-serif;
+      letter-spacing:1.8px;text-transform:uppercase;
+      color:var(--gold-bright);
+      padding:6px 12px;
+      border:1px solid rgba(212,168,102,.42);
+      background:rgba(20,1,6,.65);
+    }
+    .tint-btn{
+      cursor:pointer;
+      background:rgba(66,4,24,.75);
+      color:var(--cream);
+      border:1px solid rgba(212,168,102,.5);
+      padding:6px 12px;
+      font:600 11px/1.2 system-ui,-apple-system,sans-serif;
+      letter-spacing:1.4px;text-transform:uppercase;
+      transition:.2s;
+    }
+    .tint-btn:hover{border-color:var(--gold-bright);color:var(--gold-bright)}
+
+    .map-bevel{
+      position:relative;
+      padding:10px;
+      background:linear-gradient(135deg,#9f7231,#f1d494 45%,#8c6122);
+      box-shadow:0 18px 42px rgba(0,0,0,.6);
+    }
+    .map-bevel-inner{
+      position:relative;
+      background:#1a0108;
+      border:2px solid #2b030e;
+      overflow:hidden;
+      min-height:300px;
+      height:100%;
+    }
+    @media(min-width:960px){
+      .map-bevel{flex:1;display:flex;flex-direction:column}
+      .map-bevel-inner{flex:1;min-height:430px}
+    }
+    .map-bevel-inner iframe{
+      width:100%;height:100%;min-height:300px;border:0;display:block;
+      transition:filter .35s ease;
+    }
+    @media(min-width:960px){
+      .map-bevel-inner iframe{min-height:430px}
+    }
+    .map-bevel-inner.vintage iframe{
+      filter:sepia(.34) contrast(1.06) brightness(.92) saturate(.88);
+    }
+    .map-badge{
+      position:absolute;left:12px;bottom:12px;z-index:2;
+      background:rgba(28,2,9,.9);
+      border:1px solid var(--gold);
+      padding:7px 12px;
+      font-size:15px;color:var(--cream);
+      display:inline-flex;align-items:center;gap:8px;
+      box-shadow:0 8px 20px rgba(0,0,0,.55);
+      pointer-events:none;
+    }
+    .pin-dot{
+      width:10px;height:10px;border-radius:50%;
+      background:var(--gold-bright);
+      box-shadow:0 0 0 4px rgba(232,196,126,.28);
+      flex-shrink:0;
+    }
+
+    /* Panel Kanan: Kompas & Alamat Klasik */
+    .info-panel{
+      display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+      padding:10px 4px;
+    }
+    .compass-wrap{
+      display:flex;align-items:center;gap:16px;
+      padding-bottom:14px;
+      border-bottom:1px solid rgba(212,168,102,.32);
+    }
+    .compass{
+      width:78px;height:78px;flex-shrink:0;color:var(--gold-bright);
+    }
+    .compass-needle{
+      transform-origin:50px 50px;
+      animation:needleFloat 5s ease-in-out infinite;
+    }
+    @keyframes needleFloat{
+      0%,100%{transform:rotate(-7deg)}
+      50%{transform:rotate(9deg)}
+    }
+    .kicker{
+      font:600 10.5px/1.4 system-ui,-apple-system,sans-serif;
+      letter-spacing:2.8px;text-transform:uppercase;color:var(--gold-bright);
+    }
+    h1{
+      margin:4px 0 0;
+      font-family:'Italiana','Playfair Display',Georgia,serif;
+      font-size:clamp(28px,4.5vw,40px);
+      font-weight:400;line-height:1.1;color:#fff4dc;
+    }
+
+    .address-plaque{
+      padding:16px 18px;
+      background:rgba(250,242,225,.04);
+      border-left:3px solid var(--gold);
+      border-top:1px solid rgba(212,168,102,.2);
+      border-right:1px solid rgba(212,168,102,.2);
+      border-bottom:1px solid rgba(212,168,102,.2);
+    }
+    .address-plaque h2{
+      margin:0 0 6px;
+      font-family:'Playfair Display',serif;
+      font-size:21px;color:var(--gold-bright);
+    }
+    .address-plaque p{
+      margin:0;
+      font-size:19px;line-height:1.5;color:var(--cream);
+    }
+
+    .landmarks{
+      list-style:none;margin:0;padding:0;
+      display:flex;flex-direction:column;gap:10px;
+    }
+    .landmarks li{
+      display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+      padding-bottom:8px;
+      border-bottom:1px dashed rgba(212,168,102,.24);
+      font-size:17px;color:var(--cream-soft);
+    }
+    .landmarks li strong{
+      font-family:system-ui,-apple-system,sans-serif;
+      font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+      color:var(--gold);flex-shrink:0;
+    }
+
+    .nav-actions{
+      display:grid;grid-template-columns:1fr;gap:10px;
+      padding-top:4px;
+    }
+    @media(min-width:440px){
+      .nav-actions{grid-template-columns:1fr 1fr}
+    }
+    .btn-nav{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:14px 14px;
+      text-decoration:none;
+      font:600 12px/1.2 system-ui,-apple-system,sans-serif;
+      letter-spacing:1.6px;text-transform:uppercase;
+      transition:transform .15s,box-shadow .2s,background .2s;
+    }
+    .btn-nav:active{transform:scale(.98)}
+    .btn-gmaps{
+      background:linear-gradient(125deg,#c9964f,#f2d593,#d4a866);
+      color:#2b030e;
+      border:1px solid #fbe4ae;
+      box-shadow:0 10px 24px rgba(0,0,0,.45);
+    }
+    .btn-gmaps:hover{box-shadow:0 14px 28px rgba(212,168,102,.25)}
+    .btn-waze{
+      background:rgba(43,3,14,.92);
+      color:var(--gold-bright);
+      border:1px solid var(--gold);
+    }
+    .btn-waze:hover{background:#420418}
+
+    @media(prefers-reduced-motion:reduce){
+      .compass-needle{animation:none!important}
+    }
+  </style>
+</head>
+<body>
+  <nav class="mockup-nav" aria-label="Navigasi Mockup">
+    <a href="index.html">← Indeks</a>
+    <a href="majlis.html">Majlis</a>
+    <a class="active" href="lokasi.html">Lokasi</a>
+    <a href="rsvp.html">RSVP</a>
+    <a href="galeri.html">Galeri</a>
+  </nav>
+
+  <main class="folio-shell">
+    <section class="atlas-plate" aria-label="Peta Undangan Lokasi Majlis">
+      <!-- Ukiran sudut emas -->
+      <svg class="corner tl" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M2 46 V10 Q2 2 10 2 H46" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8 34 V14 Q8 8 14 8 H34" stroke="currentColor" stroke-width="1" stroke-opacity=".7"/>
+        <path d="M12 12 C18 12, 18 20, 12 20 C12 14, 20 14, 20 12 Z" fill="currentColor"/>
+      </svg>
+      <svg class="corner tr" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M2 46 V10 Q2 2 10 2 H46" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8 34 V14 Q8 8 14 8 H34" stroke="currentColor" stroke-width="1" stroke-opacity=".7"/>
+        <path d="M12 12 C18 12, 18 20, 12 20 C12 14, 20 14, 20 12 Z" fill="currentColor"/>
+      </svg>
+      <svg class="corner bl" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M2 46 V10 Q2 2 10 2 H46" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8 34 V14 Q8 8 14 8 H34" stroke="currentColor" stroke-width="1" stroke-opacity=".7"/>
+        <path d="M12 12 C18 12, 18 20, 12 20 C12 14, 20 14, 20 12 Z" fill="currentColor"/>
+      </svg>
+      <svg class="corner br" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M2 46 V10 Q2 2 10 2 H46" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8 34 V14 Q8 8 14 8 H34" stroke="currentColor" stroke-width="1" stroke-opacity=".7"/>
+        <path d="M12 12 C18 12, 18 20, 12 20 C12 14, 20 14, 20 12 Z" fill="currentColor"/>
+      </svg>
+
+      <div class="atlas-grid">
+        <!-- Bingkai Peta Sebenar -->
+        <div class="map-stage">
+          <div class="map-toolbar">
+            <span class="coord-pill">3.1731° U · 101.7166° T</span>
+            <button type="button" class="tint-btn" id="toggle-tint" aria-pressed="true">Tukar Paparan: Peta Klasik</button>
+          </div>
+          <div class="map-bevel">
+            <div class="map-bevel-inner vintage" id="map-wrap">
+              <iframe
+                title="Peta Lokasi Dewan Perdana FELDA"
+                src="https://www.google.com/maps?q=Dewan%20Perdana%20FELDA%2C%20Jalan%20Maktab%2C%20Kuala%20Lumpur&z=16&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+              <div class="map-badge"><span class="pin-dot"></span><span>Dewan Perdana FELDA · Jalan Maktab</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Maklumat Lokasi & Kompas -->
+        <div class="info-panel">
+          <div>
+            <div class="compass-wrap">
+              <svg class="compass" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="1.2" stroke-opacity=".75"/>
+                <circle cx="50" cy="50" r="36" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity=".6"/>
+                <text x="50" y="13" text-anchor="middle" fill="currentColor" font-size="9" font-family="serif" font-weight="bold">U</text>
+                <text x="50" y="94" text-anchor="middle" fill="currentColor" font-size="8" font-family="serif">S</text>
+                <text x="89" y="53" text-anchor="middle" fill="currentColor" font-size="8" font-family="serif">T</text>
+                <text x="11" y="53" text-anchor="middle" fill="currentColor" font-size="8" font-family="serif">B</text>
+                <g class="compass-needle">
+                  <polygon points="50,18 55,50 50,45 45,50" fill="#e8c47e"/>
+                  <polygon points="50,82 55,50 50,55 45,50" fill="#8b6123"/>
+                  <circle cx="50" cy="50" r="4" fill="#2b030e" stroke="#e8c47e" stroke-width="1.5"/>
+                </g>
+              </svg>
+              <div>
+                <div class="kicker">Peta Undangan</div>
+                <h1>Dewan Perdana FELDA</h1>
+              </div>
+            </div>
+
+            <div class="address-plaque" style="margin-top:16px">
+              <h2>Alamat Majlis</h2>
+              <p>Anjung Merak, Dewan Perdana FELDA,<br>Jalan Maktab, Off Jalan Semarak,<br>54000 Kuala Lumpur</p>
+            </div>
+
+            <ul class="landmarks" style="margin-top:16px">
+              <li><span>Akses LRT Terdekat</span><strong>LRT Damai · 5 Minit</strong></li>
+              <li><span>Kemudahan Parkir</span><strong>Bawah Tanah Dewan</strong></li>
+              <li><span>Masa Ketibaan</span><strong>11:00 PG – 4:00 PTG</strong></li>
+            </ul>
+          </div>
+
+          <div class="nav-actions">
+            <a class="btn-nav btn-gmaps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Dewan%20Perdana%20FELDA%2C%20Jalan%20Maktab%2C%20Kuala%20Lumpur">
+              <span>Petunjuk Arah · Maps</span>
+            </a>
+            <a class="btn-nav btn-waze" target="_blank" rel="noopener" href="https://www.waze.com/ul?q=Dewan%20Perdana%20FELDA%2C%20Jalan%20Maktab%2C%20Kuala%20Lumpur&navigate=yes">
+              <span>Pandu Arah · Waze</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const toggleBtn = document.getElementById('toggle-tint');
+    const mapWrap = document.getElementById('map-wrap');
+    toggleBtn.addEventListener('click', () => {
+      const vintage = mapWrap.classList.toggle('vintage');
+      toggleBtn.setAttribute('aria-pressed', vintage ? 'true' : 'false');
+      toggleBtn.textContent = vintage ? 'Tukar Paparan: Peta Klasik' : 'Tukar Paparan: Peta Sebenar';
+    });
+  </script>
+</body>
+</html>

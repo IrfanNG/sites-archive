@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mockup 4 Tab — Walimatulurus Amir &amp; Aisyah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Italiana&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --maroon-deep:#1a0108;
+      --maroon:#2b030e;
+      --maroon-rich:#420418;
+      --cream:#faf2e1;
+      --cream-soft:#ecd9b8;
+      --gold:#d4a866;
+      --gold-bright:#e8c47e;
+      --gold-dark:#8d6428;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;padding:0;min-height:100%;
+      background-color:var(--maroon-deep);
+      color:var(--cream);
+      font-family:'Cormorant Garamond',Georgia,serif;
+      background-image:
+        radial-gradient(circle at 50% 0%,rgba(120,14,44,.48),transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d4a866' stroke-opacity='.09' stroke-width='1'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 14 L50 32 L32 50 L14 32 Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .shell{
+      max-width:1180px;
+      margin:0 auto;
+      padding:28px 18px 48px;
+    }
+    .hero{
+      text-align:center;
+      padding:28px 20px 32px;
+      border:1px solid rgba(212,168,102,.35);
+      background:linear-gradient(160deg,rgba(66,4,24,.88),rgba(27,2,9,.94));
+      position:relative;
+      margin-bottom:28px;
+      box-shadow:0 24px 60px rgba(0,0,0,.55);
+    }
+    .hero::before{
+      content:"";
+      position:absolute;inset:7px;
+      border:1px solid rgba(232,196,126,.22);
+      pointer-events:none;
+    }
+    .kicker{
+      font:600 11px/1.6 system-ui,-apple-system,sans-serif;
+      letter-spacing:3.2px;
+      text-transform:uppercase;
+      color:var(--gold-bright);
+    }
+    h1{
+      margin:8px 0 6px;
+      font-family:'Italiana','Playfair Display',Georgia,serif;
+      font-size:clamp(34px,6vw,58px);
+      font-weight:400;
+      color:#fff4dc;
+      letter-spacing:.6px;
+    }
+    .sub{
+      max-width:640px;margin:0 auto;
+      font-size:19px;line-height:1.5;color:var(--cream-soft);
+      font-style:italic;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:18px;
+    }
+    @media(min-width:760px){
+      .shell{padding:42px 32px 64px}
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+    }
+    .card{
+      display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+      padding:24px 22px;
+      text-decoration:none;color:inherit;
+      background:linear-gradient(155deg,rgba(43,3,14,.95),rgba(24,1,7,.98));
+      border:1px solid rgba(212,168,102,.42);
+      position:relative;
+      transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+    }
+    .card:hover{
+      transform:translateY(-3px);
+      border-color:var(--gold-bright);
+      box-shadow:0 18px 42px rgba(0,0,0,.6),0 0 0 1px rgba(232,196,126,.25);
+    }
+    .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .num{
+      font:600 11px/1 system-ui,-apple-system,sans-serif;
+      letter-spacing:2.4px;text-transform:uppercase;
+      color:var(--gold);
+      border-bottom:1px solid rgba(212,168,102,.4);
+      padding-bottom:4px;
+    }
+    .tag{
+      font:600 11px/1.2 system-ui,-apple-system,sans-serif;
+      letter-spacing:1.2px;text-transform:uppercase;
+      color:#2b030e;
+      background:linear-gradient(120deg,#d4a866,#f4d694);
+      padding:5px 10px;
+    }
+    .card h2{
+      margin:4px 0 6px;
+      font-family:'Playfair Display',Georgia,serif;
+      font-size:28px;font-weight:600;
+      color:#fff2d4;
+    }
+    .card p{margin:0;font-size:18px;line-height:1.5;color:var(--cream-soft)}
+    .card-foot{
+      display:flex;align-items:center;justify-content:space-between;
+      padding-top:12px;
+      border-top:1px solid rgba(212,168,102,.2);
+      font:600 12px/1 system-ui,-apple-system,sans-serif;
+      letter-spacing:1.8px;text-transform:uppercase;
+      color:var(--gold-bright);
+    }
+    .footer-note{
+      margin-top:28px;text-align:center;
+      font:500 13px/1.6 system-ui,-apple-system,sans-serif;
+      color:rgba(236,217,184,.72);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="kicker">Pratonton Reka Bentuk · Melayu Tradisional Klasik</div>
+      <h1>Amir &amp; Aisyah</h1>
+      <p class="sub">Empat konsep berbeza untuk setiap tab undangan — direka khusus agar setiap bahagian memiliki jiwa, tekstur dan pengalaman tersendiri pada skrin mudah alih (390px) mahupun desktop (1440px).</p>
+    </header>
+
+    <main class="grid">
+      <a class="card" href="majlis.html">
+        <div>
+          <div class="card-top"><span class="num">Tab 01 · majlis.html</span><span class="tag">Buku Atur Cara</span></div>
+          <h2>Majlis — Buku Atur Cara</h2>
+          <p>Halaman kertas krim bersepuh bingkai songket, penanda waktu emas, dan atur cara berserta ukiran awan larat dengan animasi skrol.</p>
+        </div>
+        <div class="card-foot"><span>Buka Mockup Majlis</span><span>→</span></div>
+      </a>
+
+      <a class="card" href="lokasi.html">
+        <div>
+          <div class="card-top"><span class="num">Tab 02 · lokasi.html</span><span class="tag">Peta Undangan</span></div>
+          <h2>Lokasi — Peta Undangan</h2>
+          <p>Bingkai peta antik berukir sudut emas, kompas mawar berputar, peta Google Maps sebenar berpenapis klasik serta butang Google Maps &amp; Waze.</p>
+        </div>
+        <div class="card-foot"><span>Buka Mockup Lokasi</span><span>→</span></div>
+      </a>
+
+      <a class="card" href="rsvp.html">
+        <div>
+          <div class="card-top"><span class="num">Tab 03 · rsvp.html</span><span class="tag">Kad Jawapan</span></div>
+          <h2>RSVP — Kad Jawapan</h2>
+          <p>Kad balas krim tebal di atas baldu maroon dengan monogram A&amp;A beremboss, pilihan Hadir/Tidak Hadir gaya cop rasmi, serta butang meterai lilin.</p>
+        </div>
+        <div class="card-foot"><span>Buka Mockup RSVP</span><span>→</span></div>
+      </a>
+
+      <a class="card" href="galeri.html">
+        <div>
+          <div class="card-top"><span class="num">Tab 04 · galeri.html</span><span class="tag">Album Kenangan</span></div>
+          <h2>Galeri — Album Dinding</h2>
+          <p>Dinding kayu jati &amp; baldu gelap dengan bingkai gambar emas bervariasi, carian kaca pembesar, muat naik gaya buku katalog &amp; popup QR.</p>
+        </div>
+        <div class="card-foot"><span>Buka Mockup Galeri</span><span>→</span></div>
+      </a>
+    </main>
+
+    <p class="footer-note">Mockup statik berasingan · Tidak mengubah laman utama atau tab live sedia ada.</p>
+  </div>
+</body>
+</html>
