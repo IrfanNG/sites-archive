@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESOK — Sambut hari esok | Kewangan Moden Malaysia</title>
+<meta name="description" content="ESOK — platform kewangan moden Malaysia. Pendahuluan tunai, kad kredit, talian kredit dan alat pengurusan wang dengan kos telus dan RM0 caj lewat.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306271f'/%3E%3Cpath d='M7 13l5-3v12l-5 3zM14 10l5-3v12l-5 3zM21 7l5-3v12l-5 3z' fill='%23c6fe3c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home" data-motion="on">
+
+<!-- Shared SVG Icon Symbols -->
+<svg class="svg-defs" aria-hidden="true" width="0" height="0">
+  <symbol id="mark" viewBox="0 0 28 24">
+    <path d="M1 8.5L7.5 5v14L1 22.5zM10.5 5.5L17 2v14l-6.5 3.5zM20 2.5L26.5-1v14L20 16.5z" fill="currentColor"/>
+  </symbol>
+  <symbol id="ic-chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10.5h18M7 14.5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.8-7.5 9.5-4.4-1.7-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.4-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5L5.5 13h6l-1 8.5 8-10.5h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 9.5v5M17.5 9.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-gauge" viewBox="0 0 24 24"><path d="M5.2 16.8a8.5 8.5 0 1 1 13.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 13l3.6-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="13.5" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="ic-piggy" viewBox="0 0 24 24"><path d="M18.5 11.5c0-3.3-2.9-5.5-6.5-5.5-3.4 0-6 2.1-6.4 5H4v2.8h1.8c.6 1.5 1.8 2.6 3.2 3.2V19h2.2v-1.2h2.4V19H16v-2c1.5-.8 2.5-2.1 2.8-3.7h1.4v-1.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="15" cy="10.2" r="1" fill="currentColor"/></symbol>
+  <symbol id="ic-pie" viewBox="0 0 24 24"><path d="M12 3.5A8.5 8.5 0 1 0 20.5 12H12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 3.8A8.5 8.5 0 0 1 20.2 9.5H14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 20 20"><rect x="5" y="2.2" width="10" height="15.6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="14.8" r=".9" fill="currentColor"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6-5-2.6-5 2.6.9-5.6-4-4 5.6-.8z" fill="currentColor"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 20 20"><path d="M4.2 10.4l3.6 3.6 8-8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-arrow-l" viewBox="0 0 20 20"><path d="M15.5 10H4.5M9.5 5L4.5 10l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-arrow-r" viewBox="0 0 20 20"><path d="M4.5 10h11M10.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ADAPTIVE FLOATING PILL NAVBAR -->
+<header class="nav-wrap" id="navWrap">
+  <nav class="nav-pill theme-white" id="navPill" aria-label="Navigasi utama">
+    <div class="nav-left">
+      <button class="nav-badge" id="navBadge" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">
+        <svg id="navBadgeIcon" width="20" height="20"><use href="#mark"/></svg>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <div class="nav-dd">
+          <button class="nav-link dd-btn" type="button" aria-expanded="false" data-dd="produk">
+            <span>Produk</span><svg width="14" height="14"><use href="#ic-chev"/></svg>
+          </button>
+          <div class="dd-menu" id="dd-produk" role="menu">
+            <button type="button" data-goto-slide="0"><strong>Kad Kredit</strong><span>Had berkembang bersama anda</span></button>
+            <button type="button" data-goto-slide="1"><strong>Pendahuluan Tunai</strong><span>Sehingga RM1,500 melalui DuitNow</span></button>
+            <button type="button" data-goto-slide="2"><strong>Talian Kredit</strong><span>Fleksibel sehingga RM5,000</span></button>
+            <button type="button" data-goto-sec="alat"><strong>Pengurusan Wang</strong><span>AutoSimpan, skor &amp; bajet</span></button>
+          </div>
+        </div>
+
+        <button class="nav-link" type="button" id="navHowBtn" data-switch-page="how">Cara ia berfungsi</button>
+        <button class="nav-link" type="button" data-goto-sec="yuran">Yuran</button>
+
+        <div class="nav-dd">
+          <button class="nav-link dd-btn" type="button" aria-expanded="false" data-dd="syarikat">
+            <span>Syarikat</span><svg width="14" height="14"><use href="#ic-chev"/></svg>
+          </button>
+          <div class="dd-menu" id="dd-syarikat" role="menu">
+            <button type="button" data-goto-sec="komuniti"><strong>Tentang Esok</strong><span>Misi kewangan telus Malaysia</span></button>
+            <button type="button" data-goto-sec="sebab"><strong>Keselamatan</strong><span>Dilindungi penyulitan bank</span></button>
+            <button type="button" data-switch-page="how"><strong>Kelayakan</strong><span>Penilaian aliran tunai holistik</span></button>
+            <button type="button" data-goto-sec="footer"><strong>Pusat Bantuan</strong><span>Sokongan harian 8 pagi – 10 malam</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="nav-logo" type="button" id="navLogoBtn" data-switch-page="home" aria-label="ESOK Halaman Utama">
+      <svg class="logo-mark" width="22" height="19" aria-hidden="true"><use href="#mark"/></svg>
+      <span>ESOK</span>
+    </button>
+
+    <div class="nav-right">
+      <button class="btn-signin" type="button" data-open-modal="signin">Log masuk</button>
+      <button class="btn-signup" type="button" data-open-modal="signup">Daftar</button>
+      <button class="mob-toggle" id="mobToggle" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Dropdown Drawer -->
+  <div class="mob-drawer" id="mobDrawer" hidden>
+    <button type="button" data-switch-page="home">Halaman Utama</button>
+    <button type="button" data-switch-page="how">Cara ia berfungsi</button>
+    <button type="button" data-goto-sec="produk">Produk</button>
+    <button type="button" data-goto-sec="yuran">Yuran &amp; Kos</button>
+    <button type="button" data-goto-sec="alat">Alat Kewangan</button>
+    <div class="mob-drawer-actions">
+      <button class="btn-outline-dark" type="button" data-open-modal="signin">Log masuk</button>
+      <button class="btn-lime" type="button" data-open-modal="signup">Daftar sekarang</button>
+    </div>
+  </div>
+</header>
+
+<!-- ====================================================================== -->
+<!-- PAGE 1: UTAMA (HOME)                                                   -->
+<!-- ====================================================================== -->
+<main id="page-home" class="page-view active">
+
+  <!-- SECTION 1: HERO -->
+  <section class="hero" id="hero" data-nav-theme="white" data-nav-icon="mark">
+    <div class="hero-media">
+      <img src="media/hero.jpg" alt="Wanita tersenyum menyemak kewangan di telefon pintar" width="1600" height="1171">
+      <div class="hero-fade" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-inner container">
+      <div class="hero-content">
+        <h1 class="hero-title">Sambut<br>hari esok</h1>
+        <p class="hero-sub">Masa depan kewangan anda, mengikut rentak anda.<br>Lebih akses. Lebih kawalan. Lebih kemungkinan.</p>
+        <div class="hero-cta">
+          <button class="btn-lime btn-lg" type="button" data-open-modal="signup">Mula sekarang</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Layer Stepped Rising Waves (exact hero bottom detail from f_001/f_003) -->
+    <div class="hero-waves" id="heroWaves" aria-hidden="true">
+      <svg class="wave-layer wave-back" viewBox="0 0 1440 130" preserveAspectRatio="none">
+        <path d="M0 92 C110 88 210 22 360 12 L360 72 C470 68 570 16 720 8 L720 68 C830 64 930 18 1080 10 L1080 70 C1190 66 1290 22 1440 12 L1440 130 L0 130 Z" fill="#134d3c"/>
+      </svg>
+      <svg class="wave-layer wave-mid" viewBox="0 0 1440 115" preserveAspectRatio="none">
+        <path d="M0 84 C120 78 215 26 360 18 L360 72 C480 66 575 20 720 12 L720 68 C840 62 935 22 1080 14 L1080 70 C1200 64 1295 24 1440 16 L1440 115 L0 115 Z" fill="#0d3d2f"/>
+      </svg>
+      <svg class="wave-layer wave-front" viewBox="0 0 1440 82" preserveAspectRatio="none">
+        <path d="M0 64 C130 58 225 22 360 16 L360 56 C490 50 585 18 720 12 L720 54 C850 48 945 20 1080 14 L1080 54 C1210 48 1305 22 1440 16 L1440 82 L0 82 Z" fill="#06271f"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SECTION 2: DARK GREEN PRODUCT CAROUSEL -->
+  <section class="products-band" id="produk" data-nav-theme="lime" data-nav-icon="ic-card">
+    <div class="container">
+      <div class="band-head reveal">
+        <h2 class="display-xl light">Wang untuk hari ini.<br><span class="text-lime">Kredit untuk esok.</span></h2>
+        <p class="sub-center light-muted">Semuanya bermula dengan memahami pilihan anda. Semak kos,<br>terma dan jadual bayaran sebelum anda bersetuju.</p>
+      </div>
+    </div>
+
+    <div class="carousel-shell" id="productCarousel">
+      <div class="carousel-track" id="carouselTrack">
+
+        <!-- SLIDE 0: KAD KREDIT -->
+        <article class="p-slide is-active" data-slide="0">
+          <div class="p-slide-left">
+            <span class="p-eyebrow">Kad kredit</span>
+            <h3>Kad yang berkembang bersama anda</h3>
+            <ul class="p-checks">
+              <li><svg width="18" height="18"><use href="#ic-check"/></svg><span>Semak tawaran tanpa menjejaskan skor kredit</span></li>
+              <li><svg width="18" height="18"><use href="#ic-check"/></svg><span>Guna terus dalam telefon sebaik sahaja diluluskan</span></li>
+              <li><svg width="18" height="18"><use href="#ic-check"/></svg><span>Bayaran tepat masa membantu menaikkan had kredit</span></li>
+            </ul>
+            <div class="p-actions">
+              <button class="btn-white" type="button" data-open-modal="signup">Mula sekarang</button>
+              <button class="link-under light" type="button" data-switch-page="how">Terokai kad kredit</button>
+            </div>
+          </div>
+          <div class="p-slide-visual cards-fan" aria-hidden="true">
+            <div class="credit-card cc-cream">
+              <div class="cc-brand"><svg width="18" height="15"><use href="#mark"/></svg><span>ESOK</span></div>
+              <div class="cc-wave"></div>
+            </div>
+            <div class="credit-card cc-dark">
+              <div class="cc-brand"><svg width="18" height="15"><use href="#mark"/></svg><span>ESOK</span></div>
+              <div class="cc-label">Harian · DuitNow</div>
+              <div class="cc-wave"></div>
+            </div>
+            <div class="credit-card cc-lime">
+              <div class="cc-brand"><svg width="18" height="15"><use href="#mark"/></svg><span>ESOK</span></div>
+              <div class="cc-chip"></div>
+              <div class="cc-wave"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 1: PENDAHULUAN TUNAI -->
+        <article class="p-slide" data-slide="1">
+          <div class="p-slide-left">
+            <span class="p-eyebrow">Pendahuluan tunai</span>
+            <h3>Sehingga RM1,500, sebelum hari gaji</h3>
+            <ul class="p-checks">
+              <li><svg width="18" height="18"><use href="#ic-check"/></svg><span>Pindahan pantas melalui DuitNow ke akaun bank utama</span></li>
+              <li><svg width="18" height="18"><use href="#ic-check"/></svg><span>Satu kos tetap yang dipaparkan sebelum anda setuju</span></li>
+              <li><svg width="18" height="18"><use href="#ic-check"/></svg><span>RM0 caj lewat dan tiada faedah berganda</span></li>
+            </ul>
+            <div class="p-actions">
+              <button class="btn-white" type="button" data-open-modal="signup">Mula sekarang</button>
+              <button class="link-under light" type="button" data-goto-sec="yuran">Lihat pecahan kos</button>
+            </div>
+          </div>
+          <div class="p-slide-visual phone-stage" aria-hidden="true">
+            <div class="phone-mock">
+              <div class="phone-top-tag">Pendahuluan tunai</div>
+              <div class="phone-big">RM1,000</div>
+              <div class="phone-sub">Tersedia ke Maybank ••4821</div>
+              <div class="phone-pill-row">
+                <span class="mini-pill lime">Kos tetap RM45</span>
+                <span class="mini-pill">Caj lewat RM0</span>
+              </div>
+              <div class="phone-list">
+                <div><span>Tarikh bayar</span><strong>25 Januari</strong></div>
+                <div><span>Jumlah bayar</span><strong>RM1,045</strong></div>
+              </div>
+              <div class="phone-btn">Sahkan pindahan</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: TALIAN KREDIT -->
+        <article class="p-slide" data-slide="2">
+          <div class="p-slide-left">
+            <span class="p-eyebrow">Talian kredit</span>
+            <h3>Sehingga RM5,000, sedia bila perlu</h3>
+            <ul class="p-checks">
+              <li><svg width="18" height="18"><use href="#ic-check"/></svg><span>Terbuka untuk pelbagai latar belakang sejarah kredit</span></li>
+              <li><svg width="18" height="18"><use href="#ic-check"/></svg><span>Pecahkan bayaran sehingga empat tarikh gaji</span></li>
+              <li><svg width="18" height="18"><use href="#ic-check"/></svg><span>Bina rekod kredit positif dengan setiap bayaran</span></li>
+            </ul>
+            <div class="p-actions">
+              <button class="btn-white" type="button" data-open-modal="signup">Mula sekarang</button>
+              <button class="link-under light" type="button" data-switch-page="how">Cara ia berfungsi</button>
+            </div>
+          </div>
+          <div class="p-slide-visual phone-stage" aria-hidden="true">
+            <div class="phone-mock">
+              <div class="phone-top-tag">Talian kredit</div>
+              <div class="phone-big">RM650</div>
+              <div class="phone-sub">Diguna daripada RM2,500</div>
+              <div class="slant-bars">
+                <i class="on"></i><i></i><i></i><i></i>
+              </div>
+              <div class="phone-list">
+                <div><span>25 Januari</span><strong>RM163</strong></div>
+                <div><span>25 Februari</span><strong>RM163</strong></div>
+              </div>
+              <div class="phone-btn">Bayar awal</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Carousel Controls -->
+      <div class="carousel-ctrl">
+        <button class="c-arrow" id="carPrev" type="button" aria-label="Slaid sebelumnya"><svg width="18" height="18"><use href="#ic-arrow-l"/></svg></button>
+        <div class="c-dots" id="carDots" role="tablist" aria-label="Pilih produk">
+          <button class="is-on" type="button" data-dot="0" aria-label="Kad kredit" aria-selected="true"></button>
+          <button type="button" data-dot="1" aria-label="Pendahuluan tunai" aria-selected="false"></button>
+          <button type="button" data-dot="2" aria-label="Talian kredit" aria-selected="false"></button>
+        </div>
+        <button class="c-arrow" id="carNext" type="button" aria-label="Slaid seterusnya"><svg width="18" height="18"><use href="#ic-arrow-r"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: FIVE REASONS TO SLEEP BETTER -->
+  <section class="reasons-sec cream-bg" id="sebab" data-nav-theme="dark" data-nav-icon="ic-shield">
+    <div class="container">
+      <div class="reasons-head reveal">
+        <h2 class="display-lg">Lima sebab<br>untuk tidur lebih lena</h2>
+        <p class="reasons-sub">Anda lebih daripada sekadar angka. Pendapatan, tabiat perbelanjaan, rekod bayaran dan matlamat anda semuanya penting.</p>
+      </div>
+
+      <div class="bento-row-1">
+        <article class="b-card b-lime b-wide reveal">
+          <div class="b-art art-tr" data-art="check" aria-hidden="true"></div>
+          <div class="b-copy">
+            <h3>Semua skor<br>layak memohon</h3>
+            <p>Kami menilai aliran masuk dan keluar akaun anda, supaya kesilapan lama tidak menentukan seluruh cerita anda.</p>
+          </div>
+        </article>
+
+        <article class="b-card b-dark reveal">
+          <div class="b-art art-top" data-art="bolt" aria-hidden="true"></div>
+          <div class="b-copy">
+            <h3>Wang dalam beberapa minit</h3>
+            <p>Pindahan DuitNow standard disertakan. Pilih opsyen segera jika hari ini tidak boleh menunggu.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="bento-row-2">
+        <article class="b-card b-blue reveal">
+          <div class="b-art art-top-sm" data-art="calendar" aria-hidden="true"></div>
+          <div class="b-copy">
+            <h3>Anda pilih tarikh gaji</h3>
+            <p>Bayar semula pada tarikh yang mengikut kitaran gaji anda, bukan jadual kami.</p>
+          </div>
+        </article>
+
+        <article class="b-card b-lime reveal">
+          <div class="b-art art-top-sm" data-art="bell" aria-hidden="true"></div>
+          <div class="b-copy">
+            <h3>Peringatan awal,<br>bukan denda lewat</h3>
+            <p>Kami ingatkan anda dua hari lebih awal. Caj lewat memang tidak wujud di sini.</p>
+          </div>
+        </article>
+
+        <article class="b-card b-lav reveal">
+          <div class="b-art art-top-sm" data-art="trophy" aria-hidden="true"></div>
+          <div class="b-copy">
+            <h3>Tabiat baik diberi ganjaran</h3>
+            <p>Bayaran tepat pada masanya membina rekod anda dan berpeluang menaikkan had kredit anda.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4A: STORY ARC PART 1 — SAME YOU. [WAVY EXPANDING PHOTO] NEW DAY. -->
+  <section class="expand-sec" id="cerita-1" data-nav-theme="blue" data-nav-icon="ic-bolt">
+    <div class="expand-sticky" id="expandSticky">
+      <div class="expand-words" id="expandWords" aria-hidden="false">
+        <span class="ew-left" id="ewLeft">Anda yang sama.</span>
+        <span class="ew-spacer"></span>
+        <span class="ew-right" id="ewRight">Hari yang baharu.</span>
+      </div>
+
+      <div class="expand-frame" id="expandFrame">
+        <img src="media/family.jpg" alt="Ibu dan anak tersenyum ceria di ruang tamu yang cerah pada waktu pagi" width="1600" height="1066">
+        <div class="expand-scrim" id="expandScrim"></div>
+
+        <div class="expand-overlay-center" id="expCenter">
+          <h2>Bangun dengan<br>lebih pilihan</h2>
+        </div>
+
+        <div class="expand-overlay-sides container" id="expSides">
+          <div class="exp-left-title">Sedia<br>sebelum<br>hari gaji</div>
+          <div class="exp-right-copy">
+            <p>Masa lalu tidak menentukan masa depan kewangan anda. Beritahu apa yang anda perlukan dan lihat pilihan yang layak untuk anda.</p>
+            <button class="btn-white" type="button" data-open-modal="signup">Mula sekarang</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stepped rising cream wave masking bottom of Part 1 -->
+      <svg class="story-wave-cut" id="storyWaveCut" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 98 C120 92 220 20 360 10 L360 98 C480 92 580 20 720 10 L720 98 C840 92 940 20 1080 10 L1080 98 C1200 92 1300 20 1440 10 L1440 120 L0 120 Z" fill="#f4f5ed"/>
+      </svg>
+
+      <div class="story-dots dark-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4B: STORY ARC PART 2 — THE FULL COST, FIRST (INTERACTIVE) -->
+  <section class="cost-sec cream-bg" id="yuran" data-nav-theme="dark" data-nav-icon="ic-cash">
+    <div class="container cost-grid">
+      <div class="cost-left reveal">
+        <h2 class="display-xl">Kos penuh,<br>sejak awal</h2>
+        <p class="cost-lead">Setiap tawaran memaparkan jumlah, kos dan tarikh bayaran sebelum anda bersetuju. Pilih jadual yang sesuai dengan minggu gaji anda.</p>
+        <p class="cost-body">Tiada cetakan halus untuk dirungkai dan tiada kejutan pada hari gaji. Tukar jumlah mengikut keperluan dan jumlah keseluruhan berubah serta-merta, supaya anda sentiasa tahu apa yang keluar dari akaun anda dan bila.</p>
+
+        <div class="cost-chips" id="costChips" role="tablist" aria-label="Pecahan kos penuh">
+          <button class="chip" type="button" data-cost="get" role="tab" aria-selected="false"><span>Anda terima</span> <strong>RM1,000</strong></button>
+          <button class="chip is-active" type="button" data-cost="cost" role="tab" aria-selected="true"><span>Kos</span> <strong>RM45</strong></button>
+          <button class="chip" type="button" data-cost="repay" role="tab" aria-selected="false"><span>Jumlah bayar</span> <strong>RM1,045</strong></button>
+          <button class="chip" type="button" data-cost="due" role="tab" aria-selected="false"><span>Tarikh</span> <strong>25 Januari</strong></button>
+          <button class="chip" type="button" data-cost="late" role="tab" aria-selected="false"><span>Caj lewat</span> <strong>RM0</strong></button>
+        </div>
+
+        <button class="btn-dark btn-lg" type="button" data-open-modal="signup">Mula sekarang</button>
+      </div>
+
+      <div class="cost-right">
+        <div class="cost-stage" id="costStage">
+          <span class="float-tag tag-dark" id="costTagTop">Satu kadar tetap</span>
+          <div class="cost-art-slot" id="costArtSlot" data-art="calc" aria-hidden="true"></div>
+          <span class="float-tag tag-lav" id="costTagBot">Tiada faedah</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-dots light-dots" aria-hidden="true"><i></i><i class="on"></i><i></i></div>
+  </section>
+
+  <!-- SECTION 4C: STORY ARC PART 3 — ROOM TO GROW (ORBITING HALFTONE COINS) -->
+  <section class="grow-sec white-bg" id="berkembang" data-nav-theme="lav" data-nav-icon="ic-gauge">
+    <div class="container grow-grid">
+      <div class="grow-orbit-stage" id="orbitStage">
+        <div class="grow-portrait">
+          <img src="media/grow.jpg" alt="Wanita tersenyum ceria melihat ke hadapan" width="1000" height="1000">
+        </div>
+        <div class="orbit-coin" data-orbit="0" data-art="orbitBlue" aria-hidden="true"></div>
+        <div class="orbit-coin" data-orbit="1" data-art="orbitLime" aria-hidden="true"></div>
+        <div class="orbit-coin" data-orbit="2" data-art="orbitOrange" aria-hidden="true"></div>
+        <div class="orbit-coin" data-orbit="3" data-art="orbitOrange" aria-hidden="true"></div>
+        <div class="orbit-coin" data-orbit="4" data-art="orbitLime" aria-hidden="true"></div>
+        <div class="orbit-coin" data-orbit="5" data-art="orbitOrange" aria-hidden="true"></div>
+      </div>
+
+      <div class="grow-copy reveal">
+        <h2 class="display-xl">Ruang untuk<br>berkembang</h2>
+        <p>Bayar tepat pada masanya dan had anda boleh meningkat bersama anda. Kami akan beritahu bila ia naik, dan sebabnya.</p>
+        <button class="btn-dark btn-lg" type="button" data-open-modal="signup">Mula sekarang</button>
+      </div>
+    </div>
+
+    <div class="story-dots light-dots" aria-hidden="true"><i></i><i></i><i class="on"></i></div>
+  </section>
+
+  <!-- SECTION 5: SMALL TOOLS THAT WORK WHILE YOU SLEEP -->
+  <section class="tools-sec cream-bg" id="alat" data-nav-theme="dark" data-nav-icon="ic-piggy">
+    <div class="container">
+      <div class="band-head reveal">
+        <h2 class="display-lg">Alat kecil yang bekerja<br>semasa anda tidur</h2>
+        <p class="sub-center">Simpanan automatik, pemantauan skor dan bajet semuanya tersedia dalam satu aplikasi.<br>Tetapkan sekali sahaja, kemudian semak bila-bila masa anda mahu.</p>
+      </div>
+
+      <div class="tools-grid">
+        <!-- Tool 1: AutoSimpan -->
+        <article class="tool-card reveal">
+          <div class="tool-top t-lime">
+            <div class="tool-art" data-art="handCoins" aria-hidden="true"></div>
+            <div class="tool-ui">
+              <div class="ui-head"><span>✈ Percutian Langkawi</span><em class="ui-badge">64%</em></div>
+              <div class="ui-val"><strong>RM2,560</strong> <span>daripada RM4,000 disimpan</span></div>
+              <div class="ui-segs" aria-hidden="true">
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="ui-foot">↗ RM50 dipindah setiap Jumaat</div>
+            </div>
+          </div>
+          <div class="tool-body">
+            <h3>AutoSimpan</h3>
+            <p>Tetapkan sasaran anda. Kami asingkan sedikit demi sedikit apabila bajet mingguan anda mengizinkan.</p>
+          </div>
+        </article>
+
+        <!-- Tool 2: Pemantauan skor kredit -->
+        <article class="tool-card reveal">
+          <div class="tool-top t-blue">
+            <div class="tool-art" data-art="scoreDial" aria-hidden="true"></div>
+            <div class="tool-ui">
+              <div class="ui-head"><span>◷ Skor kredit</span><em class="ui-badge">3 bulan</em></div>
+              <div class="ui-val"><strong>718</strong> <em class="ui-lime-pill">↗ 18 mata</em></div>
+              <svg class="ui-chart" viewBox="0 0 240 62" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="scoreGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#a7d6f2" stop-opacity=".55"/>
+                    <stop offset="100%" stop-color="#a7d6f2" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M6 52 C42 50 56 38 82 44 C108 50 116 28 148 34 C178 39 194 22 226 14 L226 60 L6 60 Z" fill="url(#scoreGrad)"/>
+                <path d="M6 52 C42 50 56 38 82 44 C108 50 116 28 148 34 C178 39 194 22 226 14" stroke="#06271f" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="226" cy="14" r="5.5" fill="#c6fe3c" stroke="#06271f" stroke-width="2.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="tool-body">
+            <h3>Pemantauan skor kredit</h3>
+            <p>Lihat perubahan skor anda secara masa nyata, lengkap dengan satu langkah jelas untuk seterusnya.</p>
+          </div>
+        </article>
+
+        <!-- Tool 3: Bajet peribadi -->
+        <article class="tool-card reveal">
+          <div class="tool-top t-lav">
+            <div class="tool-art" data-art="coinStack" aria-hidden="true"></div>
+            <div class="tool-ui">
+              <div class="ui-head"><span>◷ Selamat dibelanja</span><em class="ui-badge">8 hari lagi</em></div>
+              <div class="ui-val"><strong>RM740</strong></div>
+              <div class="ui-bars">
+                <div class="ub-row">
+                  <div><span>Barang dapur</span><b>RM290 baki</b></div>
+                  <div class="ub-track"><i style="width:68%;background:#1e7a56"></i></div>
+                </div>
+                <div class="ub-row">
+                  <div><span>Pengangkutan</span><b>RM130 baki</b></div>
+                  <div class="ub-track"><i style="width:44%;background:#5ca3d6"></i></div>
+                </div>
+                <div class="ub-row">
+                  <div><span>Rumah &amp; bil</span><b>RM320 baki</b></div>
+                  <div class="ub-track"><i style="width:76%;background:#8e6be8"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tool-body">
+            <h3>Bajet peribadi</h3>
+            <p>Ketahui baki yang selamat dibelanja, dan tetapkan had yang benar-benar sesuai dengan gaya hidup anda.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="tools-cta">
+        <button class="btn-dark" type="button" data-switch-page="how">Terokai alat kewangan</button>
+        <button class="btn-dark" type="button" data-open-modal="signup">Muat turun aplikasi</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: REAL PEOPLE. REAL MORNINGS. -->
+  <section class="stats-sec cream-bg" id="komuniti" data-nav-theme="lime" data-nav-icon="ic-pie">
+    <div class="container">
+      <div class="band-head reveal">
+        <h2 class="display-lg">Orang sebenar.<br>Pagi yang tenang.</h2>
+        <p class="sub-center">Beberapa angka, dan janji di sebaliknya.</p>
+      </div>
+
+      <div class="stats-grid" id="statsGrid">
+        <!-- Stat 1: Rating -->
+        <article class="st-card st-white reveal">
+          <div class="st-top">
+            <div class="st-num" id="statRating" data-target="4.8">4.8</div>
+            <div class="st-stars" aria-label="4.8 daripada 5 bintang">
+              <svg width="20" height="20"><use href="#ic-star"/></svg>
+              <svg width="20" height="20"><use href="#ic-star"/></svg>
+              <svg width="20" height="20"><use href="#ic-star"/></svg>
+              <svg width="20" height="20"><use href="#ic-star"/></svg>
+              <svg width="20" height="20"><use href="#ic-star"/></svg>
+            </div>
+          </div>
+          <div class="st-label">Purata penarafan aplikasi</div>
+        </article>
+
+        <!-- Stat 2: Members + rolling phrase -->
+        <article class="st-card st-blue reveal">
+          <div class="st-top">
+            <div class="st-num" id="statMembers" data-target="250">250K+</div>
+            <div class="st-sub">ahli bangun dengan</div>
+          </div>
+          <div class="roller-box" aria-live="polite">
+            <div class="roller-track" id="rollerTrack">
+              <span>hari gaji<br>yang tenang</span>
+              <span>permulaan<br>yang baharu</span>
+              <span>kewangan<br>lebih jelas</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Stat 3: Promise + Pause/Play + Progress Bar -->
+        <article class="st-card st-lime reveal">
+          <div class="st-top">
+            <div class="st-kicker">Janji kami</div>
+            <div class="promise-text" id="promiseText">Kami tidak akan caj denda lewat.</div>
+          </div>
+          <div class="promise-foot">
+            <button class="pause-btn" id="promisePauseBtn" type="button" aria-label="Jeda atau mainkan janji" aria-pressed="false">
+              <span class="pause-glyph" id="pauseGlyph">❚❚</span>
+            </button>
+            <div class="promise-bar"><i id="promiseFill"></i></div>
+          </div>
+        </article>
+
+        <!-- Stat 4: RM0 + App store pills -->
+        <article class="st-card st-dark reveal">
+          <div class="st-top">
+            <div class="st-num light">RM0</div>
+            <div class="st-sub light-muted">caj lewat, untuk semua produk</div>
+          </div>
+          <div class="app-btns">
+            <button class="app-pill" type="button" data-open-modal="signup"><svg width="16" height="16"><use href="#ic-phone"/></svg><span>Aplikasi iPhone</span></button>
+            <button class="app-pill" type="button" data-open-modal="signup"><svg width="16" height="16"><use href="#ic-phone"/></svg><span>Aplikasi Android</span></button>
+          </div>
+        </article>
+      </div>
+
+      <div class="stats-cta">
+        <button class="btn-dark btn-lg" type="button" data-open-modal="signup">Sertai Esok</button>
+        <p class="stats-note">Angka contoh untuk pratonton reka bentuk Malaysia.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ====================================================================== -->
+<!-- PAGE 2: CARA IA BERFUNGSI (HOW IT WORKS — EXACT SECOND PAGE IN VIDEO)  -->
+<!-- ====================================================================== -->
+<main id="page-how" class="page-view" hidden>
+
+  <!-- HOW HERO (ELECTRIC LIME) -->
+  <section class="how-hero" id="how-hero" data-nav-theme="dark" data-nav-icon="mark">
+    <div class="how-art-left" data-art="pin" aria-hidden="true"></div>
+    <div class="how-art-right" data-art="signpost" aria-hidden="true"></div>
+
+    <div class="container how-hero-inner">
+      <span class="how-eyebrow">Cara lebih bijak untuk melangkah</span>
+      <h1 class="display-xl">Alat kewangan<br>yang bergerak bersama anda.</h1>
+      <p class="how-sub">Perjalanan kewangan anda tidak sama seperti orang lain. Esok menggabungkan akses tunai, peluang membina kredit dan alat pengurusan wang untuk membantu anda maju mengikut rentak sendiri.</p>
+      <div class="how-hero-cta">
+        <button class="btn-dark btn-lg" type="button" data-open-modal="signup">Mula sekarang</button>
+        <button class="link-under dark" type="button" data-goto-sec="how-products">Terokai produk kami</button>
+      </div>
+    </div>
+
+    <svg class="how-wave-cut" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 98 C120 92 220 20 360 10 L360 98 C480 92 580 20 720 10 L720 98 C840 92 940 20 1080 10 L1080 98 C1200 92 1300 20 1440 10 L1440 120 L0 120 Z" fill="#f4f5ed"/>
+    </svg>
+  </section>
+
+  <!-- MORE THAN A NUMBER -->
+  <section class="how-sec cream-bg" id="how-number" data-nav-theme="blue" data-nav-icon="ic-gauge">
+    <div class="container">
+      <div class="band-head reveal">
+        <h2 class="display-lg">Anda lebih daripada<br>sekadar angka.</h2>
+        <p class="sub-center">Skor kredit tidak menceritakan keseluruhan kisah kewangan anda. Pendapatan, tabiat perbelanjaan, rekod bayaran dan matlamat anda semuanya penting.</p>
+        <p class="sub-center sub-gap">Esok bertujuan memberi pelanggan yang layak akses kepada peluang kewangan melalui pemahaman yang lebih menyeluruh terhadap situasi kewangan mereka.</p>
+      </div>
+
+      <div class="how-3grid">
+        <article class="how-card b-blue reveal">
+          <div class="how-card-art" data-art="mag" aria-hidden="true"></div>
+          <h3>Lihat peluang anda</h3>
+          <p>Fahami produk kewangan dan tawaran yang mungkin layak untuk anda.</p>
+        </article>
+
+        <article class="how-card b-lime reveal">
+          <div class="how-card-art" data-art="checklist" aria-hidden="true"></div>
+          <h3>Buat keputusan tepat</h3>
+          <p>Semak kos, terma dan jadual bayaran balik sebelum membuat komitmen.</p>
+        </article>
+
+        <article class="how-card b-lav reveal">
+          <div class="how-card-art" data-art="bars" aria-hidden="true"></div>
+          <h3>Bina masa hadapan</h3>
+          <p>Gunakan alat kewangan yang membantu memupuk tabiat wang yang lebih sihat.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE STEPS -->
+  <section class="how-sec cream-bg sep-top" id="how-steps" data-nav-theme="dark" data-nav-icon="mark">
+    <div class="container">
+      <div class="band-head reveal">
+        <h2 class="display-lg">Tiga langkah.<br>Gambaran kewangan lebih jelas.</h2>
+      </div>
+
+      <div class="steps-3grid">
+        <article class="step-card b-lime reveal">
+          <span class="step-num">1</span>
+          <div class="step-art" data-art="step1" aria-hidden="true"></div>
+          <h3>Cipta akaun anda</h3>
+          <p>Kongsi sedikit tentang diri anda dan pautkan maklumat bank secara selamat melalui FPX untuk memahami situasi kewangan anda.</p>
+        </article>
+
+        <article class="step-card b-blue reveal">
+          <span class="step-num">2</span>
+          <div class="step-art" data-art="step2" aria-hidden="true"></div>
+          <h3>Terokai pilihan anda</h3>
+          <p>Temui produk kewangan dan alat bajet yang tersedia untuk anda berdasarkan kelayakan semasa.</p>
+        </article>
+
+        <article class="step-card b-lav reveal">
+          <span class="step-num">3</span>
+          <div class="step-art" data-art="step3" aria-hidden="true"></div>
+          <h3>Bergerak mengikut rentak anda</h3>
+          <p>Pilih produk yang paling sesuai untuk keperluan anda. Pantau aktiviti, urus bayaran balik dan capai sasaran anda.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUR PRODUCTS GRID -->
+  <section class="how-sec cream-bg sep-top" id="how-products" data-nav-theme="lav" data-nav-icon="ic-card">
+    <div class="container">
+      <div class="band-head reveal">
+        <h2 class="display-lg">Semuanya bermula dengan<br>memahami pilihan anda.</h2>
+      </div>
+
+      <div class="prod-2x2">
+        <article class="prod-card b-blue reveal">
+          <div class="prod-copy">
+            <h3>Pendahuluan<br>Tunai</h3>
+            <p>Akses dana yang layak apabila perbelanjaan mengejut tidak dapat menunggu hari gaji.</p>
+            <button class="link-under dark" type="button" data-goto-slide="1">Terokai Pendahuluan Tunai</button>
+          </div>
+          <div class="prod-art" data-art="prodCash" aria-hidden="true"></div>
+        </article>
+
+        <article class="prod-card b-lav reveal">
+          <div class="prod-copy">
+            <h3>Kad Kredit</h3>
+            <p>Terokai pilihan kad kredit yang direka untuk menyokong perbelanjaan harian dan pembinaan kredit bertanggungjawab.</p>
+            <button class="link-under dark" type="button" data-goto-slide="0">Terokai Kad Kredit</button>
+          </div>
+          <div class="prod-art" data-art="prodKey" aria-hidden="true"></div>
+        </article>
+
+        <article class="prod-card b-lime reveal">
+          <div class="prod-copy">
+            <h3>Talian Kredit</h3>
+            <p>Akses had kredit yang layak dengan terma bayaran balik yang diterangkan dengan jelas.</p>
+            <button class="link-under dark" type="button" data-goto-slide="2">Terokai Talian Kredit</button>
+          </div>
+          <div class="prod-art" data-art="prodLoc" aria-hidden="true"></div>
+        </article>
+
+        <article class="prod-card b-blue reveal">
+          <div class="prod-copy">
+            <h3>Pengurusan<br>Wang</h3>
+            <p>Fahami corak perbelanjaan anda, bina sasaran simpanan dan buat keputusan kewangan yang lebih bijak.</p>
+            <button class="link-under dark" type="button" data-goto-sec="alat">Terokai Alat Kewangan</button>
+          </div>
+          <div class="prod-art" data-art="prodMoney" aria-hidden="true"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW CTA BANNER -->
+  <section class="how-cta-sec cream-bg sep-top" id="how-cta" data-nav-theme="dark" data-nav-icon="mark">
+    <div class="container">
+      <div class="how-cta-box reveal">
+        <div class="how-cta-art" data-art="rocket" aria-hidden="true"></div>
+        <div class="how-cta-copy">
+          <h2>Langkah kewangan anda<br>bermula di sini.</h2>
+          <p>Gambaran lebih jelas. Pilihan lebih bijak. Langkah lebih yakin ke hadapan.</p>
+          <button class="btn-dark btn-lg" type="button" data-open-modal="signup">Mula bersama Esok</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ====================================================================== -->
+<!-- SHARED SIGNATURE STEPPED-WAVE FOOTER                                   -->
+<!-- ====================================================================== -->
+<footer class="site-footer" id="footer" data-nav-theme="dark" data-nav-icon="mark">
+  <svg class="footer-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 98 C100 94 140 18 205 10 L205 98 C305 94 345 18 410 10 L410 98 C510 94 550 18 615 10 L615 98 C715 94 755 18 820 10 L820 98 C920 94 960 18 1025 10 L1025 98 C1125 94 1165 18 1230 10 L1230 98 C1330 94 1375 18 1440 10 L1440 120 L0 120 Z" fill="#06271f"/>
+  </svg>
+
+  <div class="footer-body">
+    <div class="container footer-grid">
+      <div class="f-brand">
+        <button class="f-logo" type="button" data-switch-page="home">
+          <svg width="24" height="20" aria-hidden="true"><use href="#mark"/></svg>
+          <span>ESOK</span>
+        </button>
+        <p>Lebih akses. Lebih kawalan.<br>Lebih kemungkinan.</p>
+      </div>
+
+      <div class="f-col">
+        <h4>Produk</h4>
+        <button type="button" data-goto-slide="1">Pendahuluan tunai</button>
+        <button type="button" data-goto-slide="0">Kad kredit</button>
+        <button type="button" data-goto-slide="2">Talian kredit</button>
+        <button type="button" data-goto-sec="alat">Pengurusan wang</button>
+      </div>
+
+      <div class="f-col">
+        <h4>Pelajari</h4>
+        <button type="button" data-switch-page="how">Cara ia berfungsi</button>
+        <button type="button" data-switch-page="how">Kelayakan</button>
+        <button type="button" data-goto-sec="yuran">Yuran</button>
+        <button type="button" data-goto-sec="sebab">Keselamatan</button>
+        <button type="button" data-goto-sec="komuniti">Blog</button>
+        <button type="button" data-open-modal="signup">Pusat bantuan</button>
+      </div>
+
+      <div class="f-col">
+        <h4>Syarikat</h4>
+        <button type="button" data-goto-sec="komuniti">Tentang kami</button>
+        <button type="button" data-open-modal="signup">Kerjaya</button>
+        <button type="button" data-goto-sec="yuran">Terma</button>
+        <button type="button" data-goto-sec="sebab">Privasi</button>
+        <button type="button" data-goto-sec="alat">Ilustrasi</button>
+        <button type="button" data-goto-sec="hero">Aset jenama</button>
+      </div>
+
+      <div class="f-actions">
+        <button class="btn-emerald" type="button" data-open-modal="signin">Log masuk</button>
+        <button class="btn-lime" type="button" data-open-modal="signup">Daftar</button>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <button class="motion-toggle" id="motionToggle" type="button" role="switch" aria-checked="true">
+        <span class="mt-track"><span class="mt-knob"></span></span>
+        <span class="mt-label">Gerakan halaman <strong id="motionStateText">dihidupkan</strong></span>
+      </button>
+      <p class="f-copy">© 2026 Esok Fintech Sdn. Bhd. · Kuala Lumpur · Jenama fiksyen untuk demonstrasi reka bentuk.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- INTERACTIVE SIGN UP / SIGN IN MODAL -->
+<div class="modal-backdrop" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Tutup">×</button>
+    <div class="modal-brand"><svg width="20" height="17"><use href="#mark"/></svg><span>ESOK</span></div>
+    <h3 id="modalTitle">Semak kelayakan anda dalam 2 minit</h3>
+    <p class="modal-sub" id="modalSub">Tiada kesan pada skor kredit CCRIS/CTOS anda. Lihat jumlah dan kos tetap dahulu.</p>
+
+    <div class="modal-tabs" role="tablist">
+      <button class="is-on" type="button" data-modal-tab="signup">Daftar akaun</button>
+      <button type="button" data-modal-tab="signin">Log masuk</button>
+    </div>
+
+    <form id="authForm" class="modal-form">
+      <label>
+        <span>Nombor telefon Malaysia</span>
+        <input type="tel" name="phone" placeholder="+60 12-345 6789" required>
+      </label>
+      <label id="modalBankField">
+        <span>Bank utama (DuitNow / FPX)</span>
+        <select name="bank">
+          <option value="Maybank">Maybank2u</option>
+          <option value="CIMB">CIMB Clicks</option>
+          <option value="Public Bank">Public Bank</option>
+          <option value="RHB">RHB Now</option>
+          <option value="Bank Islam">Bank Islam</option>
+          <option value="GXBank">GXBank</option>
+        </select>
+      </label>
+      <button class="btn-lime btn-full" type="submit" id="modalSubmit">Teruskan semakan</button>
+    </form>
+
+    <div class="modal-done" id="modalDone" hidden>
+      <div class="done-badge">✓</div>
+      <h4>Pautan semakan dihantar!</h4>
+      <p id="modalDoneMsg">Kami telah menghantar kod pengesahan ke telefon anda. Tiada komitmen sehingga anda sahkan tawaran.</p>
+      <button class="btn-dark btn-full" type="button" id="modalDoneClose">Kembali ke halaman</button>
+    </div>
+  </div>
+</div>
+
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -15,6 +15,7 @@ Backup of every website and component built with Hermes + Claude + Codex.
 | site18 | site18 — nota ukuran rujukan "Futurer" (kedai aksesori telefon) |
 | site19 | site19 — Teguh (jenama fiksyen) / nota binaan |
 | site2 | static site |
+| site20 | site20 — ESOK (fintech Malaysia / klon rujukan Morrow) |
 | site3 | static site |
 | site4 | static site |
 | site5 | static site |
