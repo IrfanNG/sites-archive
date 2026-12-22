@@ -1,0 +1,9 @@
+Kredit Aset & Fon — site22
+
+1. Fon Tempatan (OFL — Tiada CDN Luaran):
+   - Inter (400, 500, 600, 700, 800) — SIL Open Font License 1.1 (`fonts/Inter-OFL.txt`)
+
+2. Fotografi Produk Studio (Dijana setempat secara sintetik melalui Nano Banana):
+   - media/prod-kasut.jpg — Larian 02 (kasut larian putih dengan tapak jingga)
+   - media/prod-jam.jpg — Pelabuhan 40 (jam tangan selam keluli dengan bezel biru kobalt)
+   - media/prod-fon.jpg — Gema Studio (fon kepala tanpa wayar merah jambu ros)

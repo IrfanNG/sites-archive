@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BENTUK — Koleksi Objek Studio</title>
+  <meta name="description" content="Koleksi objek rekaan harian pilihan oleh BENTUK Studio Kuala Lumpur dengan pratinjau matriks zarah interaktif." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="gallery" aria-label="Koleksi produk pilihan">
+    <section class="card-grid" id="cardGrid">
+      <!-- Card 1: Larian 02 -->
+      <article class="product-card" data-card="0" data-accent="#FA6735" style="--card-accent:#FA6735;" tabindex="0" aria-label="Larian 02 — Kasut larian, RM 780">
+        <div class="card-stage">
+          <canvas class="particle-canvas" aria-hidden="true"></canvas>
+          <img class="sr-only-img" src="media/prod-kasut.jpg" alt="Larian 02 — Kasut larian putih dengan tapak jingga" />
+          <span class="card-badge">Baharu</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="card-titles">
+              <h2 class="card-name">Larian 02</h2>
+              <p class="card-sub">Kasut larian</p>
+            </div>
+            <span class="card-price">RM 780</span>
+          </div>
+          <button class="card-cta" type="button" data-open="0">
+            <span class="cta-label">Lihat produk</span>
+            <span class="cta-circle" aria-hidden="true">
+              <svg class="cta-arrow" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 2: Pelabuhan 40 -->
+      <article class="product-card" data-card="1" data-accent="#2646CF" style="--card-accent:#2646CF;" tabindex="0" aria-label="Pelabuhan 40 — Jam tangan selam, RM 3,890">
+        <div class="card-stage">
+          <canvas class="particle-canvas" aria-hidden="true"></canvas>
+          <img class="sr-only-img" src="media/prod-jam.jpg" alt="Pelabuhan 40 — Jam tangan selam keluli dengan bezel biru kobalt" />
+          <span class="card-badge">Terhad</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="card-titles">
+              <h2 class="card-name">Pelabuhan 40</h2>
+              <p class="card-sub">Jam tangan selam</p>
+            </div>
+            <span class="card-price">RM 3,890</span>
+          </div>
+          <button class="card-cta" type="button" data-open="1">
+            <span class="cta-label">Lihat produk</span>
+            <span class="cta-circle" aria-hidden="true">
+              <svg class="cta-arrow" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 3: Gema Studio -->
+      <article class="product-card" data-card="2" data-accent="#C85D6F" style="--card-accent:#C85D6F;" tabindex="0" aria-label="Gema Studio — Fon kepala tanpa wayar, RM 2,190">
+        <div class="card-stage">
+          <canvas class="particle-canvas" aria-hidden="true"></canvas>
+          <img class="sr-only-img" src="media/prod-fon.jpg" alt="Gema Studio — Fon kepala tanpa wayar merah jambu ros" />
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="card-titles">
+              <h2 class="card-name">Gema Studio</h2>
+              <p class="card-sub">Fon kepala tanpa wayar</p>
+            </div>
+            <span class="card-price">RM 2,190</span>
+          </div>
+          <button class="card-cta" type="button" data-open="2">
+            <span class="cta-label">Lihat produk</span>
+            <span class="cta-circle" aria-hidden="true">
+              <svg class="cta-arrow" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Quick-View Product Drawer/Modal (hidden at rest, opens on "Lihat produk" click) -->
+  <div class="qv-backdrop" id="qvBackdrop" hidden>
+    <div class="qv-dialog" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+      <button class="qv-close" id="qvClose" type="button" aria-label="Tutup paparan produk">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="qv-media">
+        <img id="qvImg" src="" alt="" />
+        <span class="qv-badge" id="qvBadge" hidden></span>
+      </div>
+      <div class="qv-content">
+        <p class="qv-eyebrow" id="qvSub"></p>
+        <div class="qv-head">
+          <h3 class="qv-title" id="qvTitle"></h3>
+          <span class="qv-price" id="qvPrice"></span>
+        </div>
+        <p class="qv-desc" id="qvDesc"></p>
+
+        <div class="qv-options">
+          <span class="qv-opt-label" id="qvOptLabel">Pilihan</span>
+          <div class="qv-opt-row" id="qvOptRow"></div>
+        </div>
+
+        <ul class="qv-specs" id="qvSpecs"></ul>
+
+        <div class="qv-actions">
+          <button class="qv-buy" id="qvBuy" type="button">
+            <span>Tambah ke beg</span>
+            <span class="qv-buy-price" id="qvBuyPrice"></span>
+          </button>
+          <p class="qv-shipping">Penghantaran percuma Semenanjung &amp; Sabah/Sarawak · FPX &amp; DuitNow</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Virtual pointer cursor used ONLY in ?capture deterministic 60fps recording mode -->
+  <div class="capture-cursor" id="captureCursor" aria-hidden="true">
+    <svg viewBox="0 0 28 32" fill="none">
+      <path d="M3 2.5L23.2 15.6L14.4 17.5L10.3 25.7L3 2.5Z" fill="#141414" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <script src="shader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

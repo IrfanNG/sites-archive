@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rangkai — Fikir melampaui yang biasa | AI Penaakulan Malaysia</title>
+<meta name="description" content="Rangkai 1 — AI yang menimbang pilihan anda secara telus dan menunjukkan apa yang mengubah jawapannya.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='11' r='5.5' fill='none' stroke='%230e0f10' stroke-width='2.6'/%3E%3Ccircle cx='11.2' cy='19.5' r='5.5' fill='none' stroke='%230e0f10' stroke-width='2.6'/%3E%3Ccircle cx='20.8' cy='19.5' r='5.5' fill='none' stroke='%230e0f10' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Shared SVG Symbols -->
+<svg class="svg-defs" aria-hidden="true" width="0" height="0">
+  <symbol id="trefoil" viewBox="0 0 32 32">
+    <circle cx="16" cy="10.8" r="5.6" fill="none" stroke="currentColor" stroke-width="2.55"/>
+    <circle cx="10.9" cy="19.6" r="5.6" fill="none" stroke="currentColor" stroke-width="2.55"/>
+    <circle cx="21.1" cy="19.6" r="5.6" fill="none" stroke="currentColor" stroke-width="2.55"/>
+  </symbol>
+  <symbol id="ic-arrow-down" viewBox="0 0 16 16">
+    <path d="M8 3.2v9.4M4.3 9.2L8 12.9l3.7-3.7" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-arrow-up" viewBox="0 0 16 16">
+    <path d="M8 12.8V3.4M4.3 6.8L8 3.1l3.7 3.7" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-arrow-ne" viewBox="0 0 16 16">
+    <path d="M4.6 11.4L11.4 4.6M6 4.6h5.4V10" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-fork" viewBox="0 0 22 14">
+    <path d="M1 7h7.5L13 3h7M8.5 7L13 11h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-pulse" viewBox="0 0 22 14">
+    <path d="M1 7h4.5l2.2-4.8L11 11.8l2.5-6.6 1.8 1.8H21" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-check-circle" viewBox="0 0 22 22">
+    <circle cx="11" cy="11" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M7.2 11.2l2.6 2.6 5-5.2" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<!-- FIXED 3D WEBGL GLOSSY RAINBOW TUBES CANVAS (HERO -> REASONS -> PORTAL) -->
+<canvas id="tubesCanvas" class="tubes-canvas" aria-hidden="true"></canvas>
+
+<!-- FULL-SCREEN RADIAL BLACK CIRCLE PORTAL (TOP-LEVEL SO POSITION:FIXED NEVER CLIPS) -->
+<div class="portal-disc" id="portalDisc" aria-hidden="true"></div>
+
+<!-- FIXED TOP NAVIGATION (fades naturally with light sections) -->
+<header class="top-nav" id="topNav">
+  <a href="#model" class="brand-lockup" data-scroll-to="model">
+    <svg width="26" height="26" aria-hidden="true"><use href="#trefoil"/></svg>
+    <span>Rangkai</span>
+  </a>
+
+  <nav class="nav-center" aria-label="Navigasi utama">
+    <button type="button" data-scroll-to="model">Model</button>
+    <button type="button" data-scroll-to="cara-berfungsi">Cara ia berfungsi</button>
+    <button type="button" data-scroll-to="contoh">Contoh</button>
+  </nav>
+
+  <button type="button" class="pill-btn nav-cta" data-scroll-to="contoh">
+    <span>Cuba demo</span>
+    <svg width="14" height="14" aria-hidden="true"><use href="#ic-arrow-ne"/></svg>
+  </button>
+</header>
+
+<!-- ====================================================================== -->
+<!-- SECTION 1 + 2 + PORTAL: SCROLL-CHOREOGRAPHED LIGHT EXPERIENCE          -->
+<!-- ====================================================================== -->
+<section class="story-track" id="model">
+
+  <!-- HERO (100vh) -->
+  <div class="hero-stage" id="heroStage">
+    <div class="hero-inner" id="heroInner">
+      <div class="hero-eyebrow">
+        <span class="rgb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Memperkenalkan Rangkai 1</span>
+      </div>
+
+      <h1 class="hero-title">
+        Fikir melampaui<br>
+        yang <em class="serif-it">biasa.</em>
+      </h1>
+
+      <p class="hero-sub">
+        AI yang menimbang pilihan anda dan<br>
+        menunjukkan apa yang mengubah jawapannya.
+      </p>
+
+      <button type="button" class="pill-btn hero-cta" data-scroll-to="cara-berfungsi">
+        <span>Lihat cara ia berfikir</span>
+        <svg width="14" height="14" aria-hidden="true"><use href="#ic-arrow-down"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- HOW IT REASONS (STICKY 3-STEP SCROLL + PORTAL COLLAPSE) -->
+  <div class="reasons-track" id="cara-berfungsi">
+    <div class="reasons-sticky" id="reasonsSticky">
+      <div class="reasons-content" id="reasonsContent">
+        <div class="reasons-eyebrow">
+          <svg width="20" height="13" aria-hidden="true"><use href="#ic-fork"/></svg>
+          <span>RANGKAI 1</span>
+          <span class="slash">/</span>
+          <span>MEMILIH DEWAN</span>
+        </div>
+
+        <h2 class="reasons-title">
+          Bagaimana ia <em class="serif-it">menaakul</em>
+        </h2>
+
+        <div class="step-tabs" id="reasonTabs" role="tablist" aria-label="Langkah penaakulan">
+          <button type="button" class="step-tab is-active" data-step="0" role="tab" aria-selected="true">
+            <span class="hl-bg hl-pink" aria-hidden="true"></span>
+            <span class="tab-txt">Bilangan tetamu</span>
+          </button>
+          <button type="button" class="step-tab" data-step="1" role="tab" aria-selected="false">
+            <span class="hl-bg hl-green" aria-hidden="true"></span>
+            <span class="tab-txt">Jumlah kos</span>
+          </button>
+          <button type="button" class="step-tab" data-step="2" role="tab" aria-selected="false">
+            <span class="hl-bg hl-yellow" aria-hidden="true"></span>
+            <span class="tab-txt">Titik pulang</span>
+          </button>
+        </div>
+
+        <div class="reason-copy-wrap" id="reasonCopyWrap" aria-live="polite">
+          <p class="reason-copy is-active" data-step-copy="0">
+            Berapa ramai tetamu yang hadir?<br>
+            Kedua-dua dewan mengenakan caj setiap tetamu.
+          </p>
+          <p class="reason-copy" data-step-copy="1">
+            Dewan Seri berharga RM4,800 tambah RM32 setiap tetamu.<br>
+            Balai Harmoni berharga RM2,400 tambah RM56 setiap tetamu.
+          </p>
+          <p class="reason-copy" data-step-copy="2">
+            Pada 100 tetamu, kedua-dua dewan berharga RM8,000.<br>
+            Melebihi 100 tetamu, Dewan Seri lebih jimat.
+          </p>
+        </div>
+
+        <div class="portal-anchor">
+          <button type="button" class="pill-btn portal-btn" id="portalBtn" data-scroll-to="contoh">
+            <span class="portal-btn-label" id="portalBtnLabel">
+              <span>Cuba kiraan</span>
+              <svg width="14" height="14" aria-hidden="true"><use href="#ic-arrow-down"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ====================================================================== -->
+<!-- SECTION 3: DARK INTERACTIVE EXAMPLE (DEWAN / CETAKAN / PENGHANTARAN)   -->
+<!-- ====================================================================== -->
+<section class="dark-sec" id="contoh">
+  <div class="dark-inner" id="darkInner">
+
+    <div class="dark-top">
+      <div class="dark-eyebrow">
+        <svg width="20" height="13" aria-hidden="true"><use href="#ic-pulse"/></svg>
+        <span>CONTOH INTERAKTIF</span>
+      </div>
+
+      <div class="scenario-tabs" id="scenarioTabs" role="tablist" aria-label="Pilih senario">
+        <button type="button" class="sc-tab is-active" data-sc="dewan" role="tab" aria-selected="true">Dewan</button>
+        <button type="button" class="sc-tab" data-sc="cetakan" role="tab" aria-selected="false">Cetakan</button>
+        <button type="button" class="sc-tab" data-sc="kurier" role="tab" aria-selected="false">Penghantaran</button>
+      </div>
+    </div>
+
+    <div class="dark-main">
+      <!-- Left column: Headline + Interactive Slider -->
+      <div class="dark-left">
+        <h2 class="dark-title" id="darkTitle">
+          Dewan mana<br>
+          <em class="serif-it lime">lebih jimat?</em>
+        </h2>
+
+        <div class="slider-block">
+          <div class="slider-head">
+            <label for="calcSlider" id="sliderLabel">Bilangan tetamu</label>
+            <output for="calcSlider" id="sliderVal" class="slider-val">60</output>
+          </div>
+
+          <div class="slider-wrap">
+            <div class="slider-rail" aria-hidden="true"><div class="slider-fill" id="sliderFill"></div></div>
+            <input type="range" id="calcSlider" min="40" max="200" step="1" value="60" aria-label="Bilangan tetamu">
+          </div>
+
+          <div class="slider-bounds">
+            <span id="sliderMin">40</span>
+            <span id="sliderMax">200</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column: 2 Glossy 3D Bars + Live Formula + Verdict -->
+      <div class="dark-right">
+        <div class="bar-item">
+          <div class="bar-head">
+            <span class="bar-name" id="optAName">Dewan Seri</span>
+            <span class="bar-price" id="optAPrice">RM6,720</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-3d bar-cool" id="barA" style="width: 60%">
+              <span class="bar-gloss" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="bar-formula" id="optAFormula">RM4,800 tetap + RM32 × 60 tetamu</div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-head">
+            <span class="bar-name" id="optBName">Balai Harmoni</span>
+            <span class="bar-price" id="optBPrice">RM5,760</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-3d bar-warm" id="barB" style="width: 52%">
+              <span class="bar-gloss" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="bar-formula" id="optBFormula">RM2,400 tetap + RM56 × 60 tetamu</div>
+        </div>
+
+        <div class="verdict-box" aria-live="polite">
+          <div class="verdict-main">
+            <svg width="20" height="20" aria-hidden="true"><use href="#ic-check-circle"/></svg>
+            <strong id="verdictTitle">Balai Harmoni jimat RM960</strong>
+          </div>
+          <p class="verdict-sub" id="verdictSub">Harga sama pada 100 tetamu.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dark-foot">
+      <span class="dark-foot-left">Rangkai 1 &nbsp;/&nbsp; Harga ilustrasi</span>
+      <button type="button" class="dark-foot-right" data-scroll-to="footer">
+        <span>Rangkai</span>
+        <svg width="14" height="14" aria-hidden="true"><use href="#ic-arrow-down"/></svg>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- SECTION 4: BAR-ZOOM HALFTONE WIPE -> FLUID DOT-MATRIX AI FOOTER        -->
+<!-- ====================================================================== -->
+<section class="footer-track" id="footer">
+  <div class="footer-sticky" id="footerSticky">
+    <div class="footer-backdrop" id="footerBackdrop" aria-hidden="true"></div>
+
+    <div class="footer-card-frame" id="footerCardFrame">
+      <canvas id="footerFxCanvas" class="footer-fx-canvas" aria-label="Kecerdasan Buatan"></canvas>
+    </div>
+
+    <footer class="site-footer" id="siteFooter">
+      <a href="#model" class="brand-lockup" data-scroll-to="model">
+        <svg width="25" height="25" aria-hidden="true"><use href="#trefoil"/></svg>
+        <span>Rangkai</span>
+      </a>
+
+      <nav class="footer-links" aria-label="Pautan kaki">
+        <button type="button" data-scroll-to="model">Model</button>
+        <button type="button" data-scroll-to="cara-berfungsi">Cara ia berfungsi</button>
+        <button type="button" data-scroll-to="contoh">Contoh</button>
+      </nav>
+
+      <button type="button" class="back-top" data-scroll-to="model">
+        <span>Kembali ke atas</span>
+        <svg width="14" height="14" aria-hidden="true"><use href="#ic-arrow-up"/></svg>
+      </button>
+    </footer>
+  </div>
+</section>
+
+<script src="tubes.js"></script>
+<script src="footer-fx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
