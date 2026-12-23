@@ -18,6 +18,7 @@ Backup of every website and component built with Hermes + Claude + Codex.
 | site20 | site20 — ESOK (fintech Malaysia / klon rujukan Morrow) |
 | site21 | site21 — Rangkai 1 (AI penaakulan Malaysia / klon rujukan Ravel 1) |
 | site22 | site22 — Particle Hover Product Cards (`@Matthias_Oel` Reference Clone) |
+| site23 | site23 — Interactive 3D Furniture Studio Viewer (`@shaah1d` Reference Clone) |
 | site3 | static site |
 | site4 | static site |
 | site5 | static site |

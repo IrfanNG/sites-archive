@@ -1,0 +1,21 @@
+Kredit Aset, Enjin & Fon — site23 (RUANG Studio)
+
+1. Fon Tempatan (OFL — Tiada CDN Luaran):
+   - Inter (400, 500, 600) — SIL Open Font License 1.1 (`fonts/Inter-OFL.txt`)
+
+2. Enjin 3D Tempatan (`vendor/three/`):
+   - Three.js r170 (`three.module.min.js`, `GLTFLoader.js`, `RGBELoader.js`, `BufferGeometryUtils.js`) — MIT License
+
+3. Model 3D & Pencahayaan HDRI (`assets/` — 100% Tempatan):
+   - `Baldu Malam`: Khronos glTF-Sample-Assets `GlamVelvetSofa.glb` (`assets/models/glam_velvet_sofa.glb`)
+     © 2021 Wayfair, LLC (Eric Chadwick) — Creative Commons Attribution 4.0 International (CC-BY 4.0)
+     URL: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa
+   - `Melodi`: Poly Haven `sofa_02` 2K glTF (`assets/models/sofa_02/`) dengan variasi tekstur baldu merah wain gelap & rangka kayu walnut asal
+     Lesen: CC0 1.0 Universal (Domain Awam)
+     URL: https://polyhaven.com/a/sofa_02
+   - Pencahayaan Studio IBL: Poly Haven `studio_small_08_1k.hdr` (`assets/hdri/studio_small_08_1k.hdr`)
+     Lesen: CC0 1.0 Universal (Domain Awam)
+     URL: https://polyhaven.com/a/studio_small_08
+
+4. Enjin Sandaran (Fallback):
+   - `sofa3d.js` — Penjana geometri 3D WebGL2 prosedural tulen dikekalkan sebagai sandaran automatik.
